@@ -13,13 +13,14 @@ Kaimur Valley Innovations Pvt. Ltd.
 │   ├── BillGrid       billgrid.kvinnovations.in
 │   ├── CampusGrid     campusgrid.kvinnovations.in
 │   ├── BhattaGrid     bhattagrid.kvinnovations.in
-│   └── ContractorOS   contractoros.kvinnovations.in
+│   ├── ContractorOS   contractoros.kvinnovations.in
+│   ├── BuildGrid      buildgrid.kvinnovations.in
+│   └── FamGrid        famgrid.kvinnovations.in (portfolio link only)
 └── KVI Infra    Farm architecture, agricultural infrastructure, farm development
 ```
 
-BuildGrid and FamGrid are named in the portfolio with no link while their
-public sites are offline. Set `listed: true` in `src/data/products.js` to link
-them and give them product pages.
+FamGrid links to its live site but has no product page (`page: false`) until
+its README describes it. AthletixGrid is named as In development with no link.
 
 ## Tech stack
 

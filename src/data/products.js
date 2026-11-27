@@ -11,9 +11,8 @@
 // `url` — the product's live public site. Only set when the domain is routed
 //         by kvi-proxy and responds. Never invent URLs.
 // `listed: false` — named in the portfolio but with no link and no product page.
-//         BuildGrid and FamGrid are KVI Tech products whose public sites are
-//         offline (containers stopped since 2026-09-28; HTTP 502 as of
-//         2026-10-19). Set `listed: true` once they are back up.
+// `page: false` — listed (linked to its live site) but with no product page,
+//         because the product's README gives no facts to describe it with.
 // Order here is the order shown everywhere.
 // ---------------------------------------------------------------------------
 
@@ -171,15 +170,43 @@ export const allProducts = [
     listed: true,
   },
   {
+    // Source: the BuildGrid repository README (v0.1.0, tagged 2026-11-14).
+    // Public site verified responding (HTTP 200) on 2026-11-27.
     id: 'buildgrid',
     name: 'BuildGrid',
-    category: 'Interior design operations',
+    category: 'Interior design & project management',
     sector: 'Business & finance',
     summary:
-      'An operations and management platform for interior design businesses — projects, teams, resources and delivery workflows.',
+      'A multi-tenant ERP for interior design and interior execution companies, from lead through project profitability.',
+    audience: 'Interior design and interior execution companies.',
+    intro:
+      'BuildGrid follows an interior project from the first lead to the final margin: client and project records, versioned designs and BOQs, quotations and signed contracts, procurement, site execution and billing, with role-based access for the team and a portal for the client.',
+    workflow: [
+      'Lead',
+      'Client',
+      'Design',
+      'BOQ',
+      'Quotation',
+      'Contract',
+      'Change orders',
+      'Procurement',
+      'Site execution',
+      'Billing',
+      'Profitability',
+    ],
+    modules: [
+      'Lead-to-client CRM and the project, area, room and task hierarchy',
+      'Versioned design revisions with an approval workflow',
+      'BOQ and estimation, quotations and contracts with payment milestones',
+      'Change orders, additional work and deductions',
+      'Vendors, purchase orders, goods receipts and inventory',
+      'Daily progress reports, snag lists, subcontractors and site measurements',
+      'Invoices, payments, expenses and per-project profitability',
+      'Client portal, documents, dashboards, CSV exports and an audit trail',
+    ],
     url: 'https://buildgrid.kvinnovations.in/',
-    status: 'offline',
-    listed: false,
+    status: 'live',
+    listed: true,
   },
   {
     id: 'famgrid',
@@ -188,9 +215,13 @@ export const allProducts = [
     sector: 'Business & finance',
     summary:
       'A platform for families to track and manage their finances, balances and household planning together.',
+    // The FamGrid README is a stub, so there are no sourced facts for a
+    // product page: the portfolio links to the live site only (page: false).
+    // Public site verified responding on 2026-11-27.
     url: 'https://famgrid.kvinnovations.in/',
-    status: 'offline',
-    listed: false,
+    status: 'live',
+    listed: true,
+    page: false,
   },
   {
     // Source: the AthletixGrid repository README (2026-11-17): "Phase 1 (project
@@ -208,7 +239,9 @@ export const allProducts = [
   },
 ]
 
-export const products = allProducts.filter((p) => p.listed)
+export const products = allProducts.filter((p) => p.listed && p.page !== false)
+
+export const hasPage = (p) => p.listed && p.page !== false
 
 export const productBySlug = (slug) => products.find((p) => p.id === slug)
 

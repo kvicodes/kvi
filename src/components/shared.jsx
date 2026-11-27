@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Button, StatusLabel, TextLink, VerticalMark } from './ui.jsx'
-import { adjacentProducts, productPath } from '../data/products.js'
+import { adjacentProducts, hasPage, productPath } from '../data/products.js'
 import { partnerAudiences, contactPath } from '../data/contact.js'
 import { statuses } from '../data/projects.js'
 import { verticalById } from '../data/verticals.js'
@@ -100,7 +100,7 @@ export function Portfolio({ onDark = false }) {
       {adjacentProducts.map((p) => (
         <li key={p.id} className={`grid gap-x-6 gap-y-1 border-t py-5 ${rule} lg:grid-cols-12 lg:items-baseline`}>
           <div className="title lg:col-span-3">
-            {p.listed ? <Link to={productPath(p)} className="hover:underline hover:decoration-1 hover:underline-offset-4">{p.name}</Link> : p.name}
+            {hasPage(p) ? <Link to={productPath(p)} className="hover:underline hover:decoration-1 hover:underline-offset-4">{p.name}</Link> : p.name}
           </div>
           <p className={`text-base lg:col-span-3 ${soft}`}>{p.category}</p>
           <p className="text-base lg:col-span-4">{p.summary}</p>

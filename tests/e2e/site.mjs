@@ -23,10 +23,10 @@ let preview
 const ROUTES = [
   '/', '/about', '/greens', '/infra', '/tech', '/projects', '/products',
   '/products/farmgrid', '/products/billgrid', '/products/campusgrid',
-  '/products/bhattagrid', '/products/contractoros', '/innovation', '/insights', '/contact',
+  '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', '/innovation', '/insights', '/contact',
   '/privacy', '/terms', '/credits',
 ]
-const NOT_FOUND = ['/products/buildgrid', '/products/famgrid', '/products/athletixgrid', '/does-not-exist']
+const NOT_FOUND = ['/products/famgrid', '/products/athletixgrid', '/does-not-exist']
 const KNOWN = new Set(ROUTES)
 const VIEWPORTS = {
   desktop: { viewport: { width: 1440, height: 900 } },
@@ -36,7 +36,7 @@ const VIEWPORTS = {
 const ALLOWED_THIRD_PARTY = new Set()
 // Photo credits link to licences and sources (see /credits).
 const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/licenses\/|mixkit\.co\/free-stock-video\/)/
-const LIVE_PRODUCT_LINKS = ['farmgrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros']
+const LIVE_PRODUCT_LINKS = ['farmgrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid', 'famgrid']
   .map((p) => `https://${p}.kvinnovations.in/`)
 // Unverified claims that must not appear on the site (see docs/content-claims.md).
 // Published files (public/downloads/): every download link must be one of these.
@@ -139,8 +139,8 @@ async function routeChecks(browser) {
       if (info.lang !== 'en-IN') fail(`${tag} html lang=${info.lang}`)
       if (info.a11y.length) fail(`${tag} accessibility: ${info.a11y.join(' | ')}`)
       for (const re of FORBIDDEN_TEXT) if (re.test(info.text)) fail(`${tag} contains forbidden text ${re}`)
-      const offline = info.links.filter((h) => /buildgrid|famgrid/i.test(h))
-      if (offline.length) fail(`${tag} links to an offline product: ${offline.join(', ')}`)
+      const unlisted = info.links.filter((h) => /athletixgrid|\/products\/famgrid/i.test(h))
+      if (unlisted.length) fail(`${tag} links to an unlisted product or page: ${unlisted.join(', ')}`)
       for (const h of info.links) {
         if (h.startsWith('/downloads/')) downloadLinks.add(h)
         else if (h.startsWith('/')) internal.add(h)
@@ -268,10 +268,12 @@ async function interactionChecks(browser) {
   const after = await page.locator('main article').count()
   check(before === 6 && after === 2, 'projects filter narrows 6 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
 
-  // Portfolio names offline products without linking them.
+  // Portfolio: BuildGrid has a product page; FamGrid links only to its live site.
   await page.goto(BASE + '/tech', { waitUntil: 'networkidle' })
   const tech = await page.locator('#portfolio').innerText()
-  check(/BuildGrid/.test(tech) && /FamGrid/.test(tech), 'BuildGrid and FamGrid are named in the portfolio (unlinked)', 'portfolio is missing BuildGrid or FamGrid')
+  const portfolioLinks = await page.locator('#portfolio a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
+  check(/BuildGrid/.test(tech) && portfolioLinks.includes('/products/buildgrid'), 'BuildGrid links to its product page', 'BuildGrid product page link missing')
+  check(/FamGrid/.test(tech) && portfolioLinks.includes('https://famgrid.kvinnovations.in/') && !portfolioLinks.includes('/products/famgrid'), 'FamGrid links to its live site, with no product page', 'FamGrid portfolio links wrong')
   check(/AthletixGrid/.test(tech) && /In development/.test(tech) && !/athletixgrid\.kvinnovations/.test(await page.content()), 'AthletixGrid is named as In development, with no invented link', 'AthletixGrid missing, mislabelled or linked')
 
   // Static per-route metadata for crawlers without JS (skipped if a host does not serve it).

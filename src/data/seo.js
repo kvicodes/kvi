@@ -43,7 +43,7 @@ export const seo = {
     path: '/products',
     title: 'Software Products',
     description:
-      'The KVI Tech software portfolio: FarmGrid for farm operations, and products for billing, education, brick kilns and civil contractors.',
+      'The KVI Tech software portfolio: FarmGrid for farm operations, and products for billing, education, brick kilns, civil contractors, interior design and family finance.',
   },
   innovation: {
     path: '/innovation',
