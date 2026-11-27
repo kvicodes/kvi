@@ -96,7 +96,7 @@ export const media = [
   {
     slot: 'kaimur-range',
     plate: 'contours',
-    alt: 'Sandstone cliffs of the Kaimur Range under a monsoon sky, Bihar',
+    alt: 'Sandstone cliffs of the Kaimur Range under a monsoon sky',
     credit: {
       title: 'Kaimur Range',
       author: 'Indianvagabond (Subhadip Mukherjee)',

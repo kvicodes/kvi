@@ -38,7 +38,7 @@ function Hero() {
     <section className="on-dark on-ink relative overflow-hidden bg-ink text-paper">
       <div className="shell grid min-h-[100svh] gap-8 pb-8 pt-28 lg:grid-cols-12 lg:gap-10 lg:pb-12 lg:pt-32">
         <div className="flex flex-col justify-end lg:col-span-6">
-          <p className="label rise text-sage" style={{ '--d': '100ms' }}>Kaimur Valley Innovations · Bihar, India</p>
+          <p className="label rise text-sage" style={{ '--d': '100ms' }}>Kaimur Valley Innovations · Kaimur, India</p>
           <h1 className="display mt-6 text-[clamp(3.6rem,16vw,7rem)] leading-[0.86] lg:text-[clamp(4rem,8.4vw,9.5rem)]">
             {['Land.', 'Code.', 'Structure.'].map((w, i) => (
               <span key={w} className="line-mask">
@@ -90,7 +90,7 @@ function Introduction() {
   const facts = [
     ['3', 'verticals, one company'],
     [String(liveProductCount), 'KVI Tech products with live sites'],
-    ['Kaimur', 'Bihar, where KVI began'],
+    ['Kaimur', 'India, where KVI began'],
   ]
   return (
     <section aria-labelledby="intro-title" className="band">
@@ -423,7 +423,7 @@ function Vision() {
         <div className="lg:col-span-4">
           <p className="lede text-paper/90">{rooted.body}</p>
           <p className="small mt-6 text-sage">{visionNote}</p>
-          <p className="small mt-3 text-sage/70">The Kaimur Range, Bihar. Photograph: Indianvagabond, CC BY-SA 4.0.</p>
+          <p className="small mt-3 text-sage/70">The Kaimur Range. Photograph: Indianvagabond, CC BY-SA 4.0.</p>
         </div>
         <ul className="lg:col-span-7 lg:col-start-6">
           {vision.map((d, i) => (

@@ -18,7 +18,8 @@ export const company = {
   phone: '+91 87559 48184',
   phoneE164: '+918755948184',
   origin: 'Kaimur',
-  region: 'Bihar, India',
+  // Identity is the place, Kaimur, never the state.
+  region: 'India',
   domain: 'https://kvinnovations.in',
 }
 
@@ -72,7 +73,7 @@ export const sustainabilityNote =
 
 export const rooted = {
   heading: 'Rooted in Kaimur.',
-  body: 'The name comes from the Kaimur region of Bihar, where KVI began. It reflects where the work started and the ground-level, practical approach that shaped it.',
+  body: 'The name comes from Kaimur, where KVI began. It reflects where the work started and the ground-level, practical approach that shaped it.',
 }
 
 export const photoNote =

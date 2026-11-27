@@ -164,7 +164,7 @@ export const featuredProduct = {
   status: 'Pre-launch',
   body: 'A premium aromatic rice offered by KVI Greens, highlighting the distinctive fragrance and culinary heritage of Gobindbhog rice, traditionally used in preparations such as kheer.',
   variety:
-    'Gobindbhog is a short-grain aromatic rice traditionally prized in eastern India. The product takes its name from Mokari village in Kaimur, Bihar, long associated with Gobindbhog rice.',
+    'Gobindbhog is a short-grain aromatic rice traditionally prized in eastern India. The product takes its name from Mokari village in Kaimur, long associated with Gobindbhog rice.',
   packSizes: ['500 g', '1 kg'],
   availability:
     'Not yet on sale. Prices and purchase details will be published here at launch. Distributors, retailers and institutional buyers can register interest now.',

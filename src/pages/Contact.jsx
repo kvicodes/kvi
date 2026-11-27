@@ -25,7 +25,7 @@ export default function Contact() {
             </div>
             <div>
               <dt className="text-sm text-muted">Company</dt>
-              <dd>{company.legalName}, {company.region}</dd>
+              <dd>{company.legalName}, {company.origin}, {company.region}</dd>
             </div>
           </dl>
         </div>
