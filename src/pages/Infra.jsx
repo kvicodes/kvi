@@ -14,12 +14,16 @@ export default function Infra() {
   return (
     <>
       <PageHero
-        tone="light"
+        tone="sand"
+        side
         eyebrow={<VerticalEyebrow id="infra" />}
-        title="Building the foundation of modern farms."
-        lede="KVI Infra plans, designs and develops the physical infrastructure of agricultural operations."
-        art={<SitePlan tone="light" show={['infra']} />}
-      />
+        title="Building the ground that work stands on."
+        lede="KVI Infra plans, designs and develops land and physical infrastructure, beginning with farms and rural sites."
+        art={<Photo slot="construction" eager sizes="(min-width:1024px) 50vw, 100vw" className="h-full w-full" />}
+      >
+        <div className="dimension rise mt-10 w-48 text-copper" style={{ '--d': '700ms' }} aria-hidden="true" />
+        <p className="small rise mt-3 text-muted" style={{ '--d': '700ms' }}>Illustrative photograph, not a KVI project.</p>
+      </PageHero>
 
       <section className="band">
         <div className="shell grid gap-10 lg:grid-cols-12">

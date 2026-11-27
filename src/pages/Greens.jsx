@@ -1,4 +1,3 @@
-import SitePlan from '../components/SitePlan.jsx'
 import Photo from '../components/Photo.jsx'
 import { Button, Reveal, TextLink } from '../components/ui.jsx'
 import { PageHero, Partnerships, VerticalEyebrow } from '../components/shared.jsx'
@@ -15,8 +14,11 @@ export default function Greens() {
         eyebrow={<VerticalEyebrow id="greens" />}
         title="Growing agricultural businesses."
         lede="KVI Greens is the business of growing, producing, processing and commercializing agricultural resources."
-        art={<SitePlan show={['greens']} />}
-      />
+        side
+        art={<Photo slot="crop-rows" eager sizes="(min-width:1024px) 50vw, 100vw" className="h-full w-full" />}
+      >
+        <p className="small rise mt-8 text-sage" style={{ '--d': '700ms' }}>Illustrative photograph, not a KVI farm.</p>
+      </PageHero>
 
       <section className="band-sm">
         <div className="shell grid grid-cols-6 gap-2 lg:gap-3">

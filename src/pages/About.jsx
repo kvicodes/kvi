@@ -1,4 +1,4 @@
-import SitePlan from '../components/SitePlan.jsx'
+import Photo from '../components/Photo.jsx'
 import { Reveal, StatusLabel, TextLink, VerticalMark } from '../components/ui.jsx'
 import { PageHero, Partnerships } from '../components/shared.jsx'
 import { company, operatingChain, rooted } from '../data/company.js'
@@ -30,24 +30,25 @@ export default function About() {
   return (
     <>
       <PageHero
-        title="An operating company built around agriculture."
-        lede={`${company.legalName} is an integrated farm development and agritech company.`}
-        art={<SitePlan />}
+        tone="ink"
+        title="One company, building from the ground up."
+        lede={`${company.legalName} builds businesses across agriculture, software and infrastructure.`}
+        art={<Photo slot="kaimur-range" eager sizes="100vw" className="h-full w-full [&_img]:object-[50%_80%]" />}
       />
 
       <section className="band">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <p className="title lg:col-span-7">
-            KVI operates around one domain: agriculture. We develop agricultural businesses, build their physical infrastructure, and create the digital technology needed to manage and scale them.
+            KVI began in agriculture and has grown outward from it. We develop agricultural businesses, build the physical infrastructure they need, and create the software that runs them, and that now runs businesses in other industries too.
           </p>
           <div className="space-y-8 lg:col-span-4 lg:col-start-9">
             <div>
               <h2 className="text-sm text-muted">Vision</h2>
-              <p className="mt-2 text-lg">To advance agriculture through integrated farm development, technology and infrastructure.</p>
+              <p className="mt-2 text-lg">To build enduring businesses across agriculture, technology and infrastructure, rooted in rural India.</p>
             </div>
             <div>
               <h2 className="text-sm text-muted">Mission</h2>
-              <p className="mt-2 text-lg">To develop productive agricultural businesses by combining operational expertise, digital innovation and purpose-built infrastructure.</p>
+              <p className="mt-2 text-lg">To turn practical problems into working operations by combining field experience, software and purpose-built infrastructure.</p>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// KVI's three verticals: complementary capabilities around one domain,
-// agriculture. They are not independent businesses.
+// KVI's three verticals: three disciplines of one company (land, code and
+// structure). They are capabilities, not independent businesses.
 //
 // `scope` is what each vertical covers. It is not a statement that every item
 // operates commercially today; pages that list it say so.
@@ -13,8 +13,10 @@ export const verticals = [
     to: '/greens',
     category: 'Agriculture, agribusiness and natural resources',
     role: 'What we grow and produce',
+    material: 'Land',
     tagline: 'Growing agricultural businesses.',
     body: 'Developing and operating farms, creating value from agricultural resources, and building sustainable product and supply-chain opportunities.',
+    highlights: ['Farm development and operations', 'Poultry, aquaculture and horticulture', 'Processing and value addition', 'Mokari Gobindbhog Rice, in pre-launch'],
     cta: 'Explore KVI Greens',
     layer: 'greens',
     planNote: 'Crops, orchards, ponds, plantation and nursery',
@@ -23,10 +25,12 @@ export const verticals = [
     id: 'tech',
     name: 'KVI Tech',
     to: '/tech',
-    category: 'Agritech, software, AI and automation',
-    role: 'How we manage, monitor and optimize',
-    tagline: 'Powering agricultural intelligence.',
-    body: 'Building digital platforms, intelligent software and automation systems that improve agricultural operations and business management.',
+    category: 'Software, ERP platforms, AI and automation',
+    role: 'The software that runs the work',
+    material: 'Code',
+    tagline: 'Software that runs real operations.',
+    body: 'Building ERP platforms and digital products for agriculture and the industries around it, from farm operations and billing to colleges, brick kilns and contractors.',
+    highlights: ['ERP and operations platforms', 'Billing, inventory and accounting', 'Farm management with FarmGrid', 'AI and automation, in research'],
     cta: 'Explore KVI Tech',
     layer: 'tech',
     planNote: 'Every unit reporting to one management system',
@@ -35,10 +39,12 @@ export const verticals = [
     id: 'infra',
     name: 'KVI Infra',
     to: '/infra',
-    category: 'Farm architecture, agricultural infrastructure and farm development',
-    role: 'Where and how we build agricultural operations',
-    tagline: 'Building the foundation of modern farms.',
-    body: 'Planning, designing and developing the physical infrastructure required for efficient and commercially viable agricultural operations.',
+    category: 'Land development, farm architecture and agricultural infrastructure',
+    role: 'The ground and what stands on it',
+    material: 'Structure',
+    tagline: 'Building the ground that work stands on.',
+    body: 'Planning, designing and developing land and physical infrastructure, beginning with farms and rural sites: water, access, power and purpose-built structures.',
+    highlights: ['Land development and master planning', 'Farm architecture and structures', 'Water, roads, drainage and utilities', 'Integrated site development'],
     cta: 'Explore KVI Infra',
     layer: 'infra',
     planNote: 'Roads, canal, sheds, polyhouses and utilities',

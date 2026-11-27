@@ -243,6 +243,9 @@ export const products = allProducts.filter((p) => p.listed && p.page !== false)
 
 export const hasPage = (p) => p.listed && p.page !== false
 
+/** KVI Tech products whose public sites are live. */
+export const liveProductCount = allProducts.filter((p) => p.listed && p.status === 'live').length
+
 export const productBySlug = (slug) => products.find((p) => p.id === slug)
 
 export const productPath = (p) => `/products/${p.id}`

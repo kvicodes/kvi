@@ -2,19 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
+import { VerticalMark } from './ui.jsx'
 import { company, whatsappUrl } from '../data/company.js'
 import { hasDarkTop, primaryNav } from '../data/navigation.js'
 
 const NAV_LINK =
   'relative py-2 text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300'
 
+const ACCENT = { greens: 'text-olive', tech: 'text-graphite', infra: 'text-copper' }
+
 /**
- * "Businesses" disclosure menu (desktop). A button toggles a list of real
+ * "Verticals" disclosure menu (desktop). A button toggles a list of real
  * links; hover also opens it, Escape closes it and returns focus to the button,
  * and focus leaving the group closes it. Items are not rendered while closed,
  * so keyboard users never tab into hidden links.
  */
-function BusinessMenu({ item, pathname }) {
+function VerticalsMenu({ item, pathname }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const button = useRef(null)
@@ -42,7 +45,7 @@ function BusinessMenu({ item, pathname }) {
         ref={button}
         type="button"
         aria-expanded={open}
-        aria-controls="businesses-menu"
+        aria-controls="verticals-menu"
         onClick={() => setOpen((o) => !o)}
         className={`${NAV_LINK} inline-flex items-center gap-1.5 ${active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`}
       >
@@ -52,16 +55,25 @@ function BusinessMenu({ item, pathname }) {
         </svg>
       </button>
       {open && (
-        <ul id="businesses-menu" className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 border border-line bg-paper py-2 text-graphite shadow-[0_12px_32px_rgb(0_0_0/0.12)]">
-          {item.children.map((c) => (
-            <li key={c.to}>
-              <Link to={c.to} className="block px-5 py-3 hover:bg-stone focus-visible:bg-stone">
-                <span className="block text-[15px] font-medium">{c.label}</span>
-                <span className="block text-sm text-muted">{c.note}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="absolute left-1/2 top-full z-50 w-[min(46rem,calc(100vw-4rem))] -translate-x-1/2 pt-3">
+          <ul id="verticals-menu" className="pane-in grid grid-cols-3 border border-line bg-paper text-graphite shadow-lift">
+            {item.children.map((c) => (
+              <li key={c.to} className="border-r border-line last:border-r-0">
+                <Link to={c.to} className="group block h-full p-6 transition-colors duration-300 hover:bg-stone focus-visible:bg-stone">
+                  <span className={`label flex items-center gap-2 ${ACCENT[c.id]}`}>
+                    <VerticalMark id={c.id} size={14} />
+                    {c.material}
+                  </span>
+                  <span className="mt-4 block font-serif text-[1.75rem] leading-none">{c.label}</span>
+                  <span className="mt-3 block text-sm text-muted">{c.tagline}</span>
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
+                    Explore <span aria-hidden="true" className="arrow">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )
@@ -107,7 +119,7 @@ export default function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'bg-paper/95 shadow-[0_1px_0_rgb(var(--line))]' : 'bg-transparent'}`}
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'bg-paper/95 shadow-rule' : 'bg-transparent'}`}
       >
         <div className="shell flex h-[4.5rem] items-center justify-between">
           <Logo tone={light ? 'light' : 'dark'} />
@@ -115,15 +127,15 @@ export default function Nav() {
           <nav aria-label="Primary" className={`hidden items-center gap-7 xl:gap-9 lg:flex ${text}`}>
             {primaryNav.map((item) =>
               item.children ? (
-                <BusinessMenu key={item.label} item={item} pathname={pathname} />
+                <VerticalsMenu key={item.label} item={item} pathname={pathname} />
               ) : (
                 <NavLink key={item.to} to={item.to} className={({ isActive }) => `${NAV_LINK} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`}>
                   {item.label}
                 </NavLink>
               ),
             )}
-            <Link to="/contact" className={`btn min-h-[2.5rem] px-4 text-[15px] ${light ? 'btn-line-light' : 'btn-line-dark'}`}>
-              Contact
+            <Link to="/contact" className={`btn min-h-[2.5rem] px-5 text-[15px] ${light ? 'btn-solid-light' : 'btn-solid-dark'}`}>
+              Contact <span aria-hidden="true" className="arrow ml-2">→</span>
             </Link>
           </nav>
 
@@ -168,7 +180,7 @@ export default function Nav() {
                           <li key={c.to}>
                             <NavLink to={c.to} onClick={() => setOpen(false)} className="flex min-h-11 items-baseline justify-between py-2 text-xl">
                               {c.label}
-                              <span className="font-sans text-sm text-sage">{c.note.split(' ').slice(0, 3).join(' ')}</span>
+                              <span className="label font-sans text-sage">{c.material}</span>
                             </NavLink>
                           </li>
                         ))}

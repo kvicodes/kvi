@@ -4,28 +4,58 @@ import { adjacentProducts, hasPage, productPath } from '../data/products.js'
 import { partnerAudiences, contactPath } from '../data/contact.js'
 import { statuses } from '../data/projects.js'
 import { verticalById } from '../data/verticals.js'
+import { company, whatsappUrl } from '../data/company.js'
 
-/** First screen of every internal page. `art` sits behind the right side. */
-export function PageHero({ title, lede, art, tone = 'dark', eyebrow, children }) {
-  const dark = tone === 'dark'
+const HERO_TONE = {
+  dark: { cls: 'on-dark bg-field text-paper', fade: 'var(--field)', soft: 'text-sage' },
+  ink: { cls: 'on-dark on-ink bg-ink text-paper', fade: 'var(--ink)', soft: 'text-sage' },
+  light: { cls: 'bg-stone text-graphite', fade: 'var(--stone)', soft: 'text-muted' },
+  sand: { cls: 'surface-infra drafting', fade: 'var(--sand)', soft: 'text-muted' },
+}
+
+/**
+ * First screen of every internal page. `art` sits behind the text, or beside
+ * it when `side` is set (a right-hand panel on desktop, a band on phones).
+ */
+export function PageHero({ title, lede, art, tone = 'dark', side = false, eyebrow, children }) {
+  const t = HERO_TONE[tone]
+  if (side && art) {
+    return (
+      <section className={`relative overflow-hidden ${t.cls}`}>
+        <div className="grid min-h-[78svh] lg:grid-cols-12">
+          <div className="relative h-[42svh] lg:order-2 lg:col-span-6 lg:h-auto">
+            <div className="shutter absolute inset-0">{art}</div>
+            {/* Keeps the fixed header legible over the picture. */}
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(rgb(${t.fade} / 0.9), rgb(${t.fade} / 0))` }} />
+          </div>
+          <div className="shell flex flex-col justify-end pb-12 pt-10 lg:order-1 lg:col-span-6 lg:max-w-none lg:pb-20 lg:pt-36 lg:pr-12">
+            {eyebrow && <div className={`rise mb-5 flex items-center gap-3 text-base ${t.soft}`}>{eyebrow}</div>}
+            <h1 className="display display-l max-w-[11em]">
+              <span className="line-mask"><span style={{ '--d': '150ms' }}>{title}</span></span>
+            </h1>
+            {lede && <p className="lede rise mt-6 max-w-[42ch]" style={{ '--d': '450ms' }}>{lede}</p>}
+            {children}
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
-    <section className={`relative overflow-hidden ${dark ? 'on-dark bg-field text-paper' : 'bg-stone text-graphite'}`}>
+    <section className={`relative overflow-hidden ${t.cls}`}>
       {art && <div className="absolute inset-0">{art}</div>}
       {art && (
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{
-            background: dark
-              ? 'linear-gradient(0deg, rgb(var(--field)) 12%, rgb(var(--field) / 0.72) 55%, rgb(var(--field) / 0.3) 100%)'
-              : 'linear-gradient(0deg, rgb(var(--stone)) 12%, rgb(var(--stone) / 0.8) 55%, rgb(var(--stone) / 0.3) 100%)',
-          }}
+          style={{ background: `linear-gradient(0deg, rgb(${t.fade}) 12%, rgb(${t.fade} / 0.72) 55%, rgb(${t.fade} / 0.3) 100%)` }}
         />
       )}
       <div className="shell relative flex min-h-[72svh] flex-col justify-end pb-12 pt-32 lg:min-h-[78svh] lg:pb-20">
-        {eyebrow && <div className={`mb-5 flex items-center gap-3 text-base ${dark ? 'text-sage' : 'text-muted'}`}>{eyebrow}</div>}
-        <h1 className="display display-l max-w-[13em]">{title}</h1>
-        {lede && <p className="lede mt-6 max-w-[46ch]">{lede}</p>}
+        {eyebrow && <div className={`rise mb-5 flex items-center gap-3 text-base ${t.soft}`}>{eyebrow}</div>}
+        <h1 className="display display-l max-w-[13em]">
+          <span className="line-mask"><span style={{ '--d': '150ms' }}>{title}</span></span>
+        </h1>
+        {lede && <p className="lede rise mt-6 max-w-[46ch]" style={{ '--d': '450ms' }}>{lede}</p>}
         {children}
       </div>
     </section>
@@ -119,17 +149,34 @@ export function Portfolio({ onDark = false }) {
 
 export function Partnerships() {
   return (
-    <section id="partner" className="band bg-stone">
-      <div className="shell grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="display display-l">Let's build something that grows.</h2>
-          <Button to="/contact" className="mt-10">Start a Conversation</Button>
+    <section id="partner" aria-labelledby="partner-title" className="band bg-stone">
+      <div className="shell grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <p className="label text-muted">Work with KVI</p>
+          <h2 id="partner-title" className="display display-l mt-5 max-w-[9em]">Let's build something that lasts.</h2>
+          <p className="lede mt-8 max-w-[38ch] text-muted">
+            Bring us a farm, a site, a workflow or an idea, and we will tell you plainly whether and how KVI can help.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button to="/contact">Start a Conversation</Button>
+            <Button href={`mailto:${company.email}`} variant="line-dark">Email KVI</Button>
+          </div>
+          <p className="small mt-6 text-muted">
+            <a href={`tel:${company.phoneE164}`} className="tlink font-normal">{company.phone}</a>
+            <span className="mx-3" aria-hidden="true">/</span>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink font-normal">WhatsApp</a>
+          </p>
         </div>
-        <ul className="lg:col-span-4 lg:col-start-9 lg:pt-3">
-          {partnerAudiences.map((a) => (
-            <li key={a.title} className="border-t border-graphite/25 last:border-b">
-              <Link to={contactPath(a.enquiry)} className="block py-3 transition-[padding] duration-300 hover:pl-2 hover:text-copper">
-                {a.title}
+        <ul className="lg:col-span-5 lg:col-start-8 lg:pt-2">
+          {partnerAudiences.map((a, i) => (
+            <li key={a.title} className="border-t border-graphite/20 last:border-b">
+              <Link to={contactPath(a.enquiry)} className="group flex items-baseline gap-5 py-4 transition-colors duration-300 hover:text-copper">
+                <span className="small index-no w-6 shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="flex-1">
+                  <span className="block text-lg font-medium">{a.title}</span>
+                  <span className="small block text-muted">{a.note}</span>
+                </span>
+                <span aria-hidden="true" className="arrow">→</span>
               </Link>
             </li>
           ))}

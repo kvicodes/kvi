@@ -1,3 +1,4 @@
+import { TechGrid } from '../components/Visuals.jsx'
 import { PageHero, Portfolio } from '../components/shared.jsx'
 import { Button, TextLink } from '../components/ui.jsx'
 import { agriProduct, productsNote } from '../data/products.js'
@@ -9,8 +10,10 @@ export default function Products() {
   return (
     <>
       <PageHero
+        tone="ink"
         title="KVI Tech software products."
         lede="FarmGrid is our agricultural platform. The rest of the portfolio serves adjacent industries."
+        art={<TechGrid labels={false} className="absolute right-0 top-0 h-full w-full opacity-60 lg:w-1/2" />}
       />
       <section className="band-sm">
         <div className="shell">

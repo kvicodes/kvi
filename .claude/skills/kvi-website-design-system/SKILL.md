@@ -11,7 +11,7 @@ Read `docs/DESIGN_SYSTEM.md` for tokens and components, `docs/content-claims.md`
 React 19, Vite, React Router, Tailwind 3, plain JSX, npm. Static nginx container behind the shared kvi-proxy Caddy. The host has no Node: run npm in `node:22-alpine` and tests in `mcr.microsoft.com/playwright:v1.63.0-noble`, against a candidate container on localhost (see `.go-live.sh`).
 
 ## Brand
-One group identity: deep forest field (#14211B), paper and stone neutrals, Instrument Serif capitals for display, Geist for text. Verticals are accents only where that vertical speaks: Greens olive, Tech rice-green, Infra copper. KVI Greens, KVI Tech and KVI Infra are capabilities of one company, not separate businesses. KVI Tech products are products, not businesses.
+One group identity, "Land. Code. Structure.": near-black ink (#0E1210), deep forest field (#14211B), ivory paper, stone and sand neutrals, Instrument Serif capitals for display, Geist for text. Each vertical has a surface and an accent only where it speaks: Greens on field with olive/rice, Tech on ink with the signal green (#BEE868), Infra on sand with a drafting grid and copper. KVI Greens, KVI Tech and KVI Infra are capabilities of one company, not separate businesses. KVI Tech products are products, not businesses.
 
 ## Layout
 Pages are thin: `PageHero`, then bands (`.band`, `.band-sm`) inside `.shell`. Put content in `src/data/`, not in JSX. Rules and whitespace structure the page; do not add card grids or boxes.

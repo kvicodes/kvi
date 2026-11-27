@@ -212,35 +212,44 @@ async function interactionChecks(browser) {
 
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   const primary = page.getByRole('navigation', { name: 'Primary' })
-  const businesses = primary.getByRole('button', { name: 'Businesses' })
-  check((await businesses.getAttribute('aria-expanded')) === 'false' && (await primary.getByRole('link', { name: 'KVI Greens' }).count()) === 0, 'Businesses menu starts closed with no focusable links', 'Businesses menu is open or leaks links while closed')
-  await businesses.focus()
+  const menuButton = primary.getByRole('button', { name: 'Verticals' })
+  check((await menuButton.getAttribute('aria-expanded')) === 'false' && (await primary.locator('a[href="/greens"]').count()) === 0, 'Verticals menu starts closed with no focusable links', 'Verticals menu is open or leaks links while closed')
+  await menuButton.focus()
   await page.keyboard.press('Enter')
-  const bizLinks = await primary.locator('#businesses-menu a').count()
+  const menuLinks = await primary.locator('#verticals-menu a').count()
   await page.keyboard.press('Escape')
-  const closedAgain = (await businesses.getAttribute('aria-expanded')) === 'false'
-  check(bizLinks === 3 && closedAgain, 'Businesses menu opens from the keyboard (3 verticals) and closes on Escape', `Businesses menu: ${bizLinks} links, closedAgain=${closedAgain}`)
-  const navItems = await primary.locator('a, button').allTextContents()
-  check(['About', 'Businesses', 'Products', 'Innovation', 'Projects', 'Contact'].every((n) => navItems.some((t) => t.trim() === n)), 'primary nav lists all sections', `primary nav: ${navItems.join(' / ')}`)
+  const closedAgain = (await menuButton.getAttribute('aria-expanded')) === 'false'
+  const focusBack = await menuButton.evaluate((el) => el === document.activeElement)
+  check(menuLinks === 3 && closedAgain && focusBack, 'Verticals menu opens from the keyboard (3 verticals), closes on Escape and returns focus', `Verticals menu: ${menuLinks} links, closedAgain=${closedAgain}, focusBack=${focusBack}`)
+  const navItems = (await primary.locator('a, button').allTextContents()).map((t) => t.replace('→', '').trim())
+  check(['About', 'Verticals', 'Products', 'Projects', 'Innovation', 'Contact'].every((n) => navItems.includes(n)), 'primary nav lists all sections', `primary nav: ${navItems.join(' / ')}`)
 
   // Every briefed homepage headline, in order.
-  const headings = (await page.locator('h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['agriculture is more than production.', 'three capabilities. one agricultural ecosystem.', 'from land to a fully operational farm.', 'building across the agricultural value chain.', 'technology that works behind the farm.', 'building productive systems for the long term.', 'our work. our initiatives. our direction.', "let's build something that grows."]
-  check(wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
+  const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
+  const wanted = ['one company. three disciplines.', 'three verticals.', 'software in use today.', 'from idea to operation.', 'work under way.', 'built from kaimur, for the long term.', "let's build something that lasts."]
+  check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
 
-  await page.getByRole('link', { name: 'Explore Our Ecosystem' }).click()
+  // Hero: three panels link into the three verticals.
+  const panels = await page.locator('main section').first().locator('a[href="/greens"], a[href="/tech"], a[href="/infra"]').count()
+  check(panels === 3, 'hero panels link to Greens, Tech and Infra', `hero vertical panels: ${panels}`)
+
+  await page.getByRole('link', { name: 'Explore the Verticals' }).click()
   await page.waitForTimeout(1400)
   const inView = await page.evaluate(() => {
-    const r = document.getElementById('ecosystem')?.getBoundingClientRect()
+    const r = document.getElementById('verticals')?.getBoundingClientRect()
     return Boolean(r) && r.top < innerHeight && r.bottom > 0
   })
-  check(inView, 'hero "Explore Our Ecosystem" scrolls to #ecosystem', '#ecosystem not in view after hero CTA')
+  check(inView, 'hero "Explore the Verticals" scrolls to #verticals', '#verticals not in view after hero CTA')
 
-  // The ecosystem plan follows the scroll position.
-  await page.evaluate(() => document.querySelector('#ecosystem article:nth-of-type(2)').scrollIntoView({ block: 'center', behavior: 'instant' }))
-  await page.waitForTimeout(400)
-  const techLayer = await page.locator('#ecosystem .sticky').locator('p').innerText()
-  check(/^KVI Tech/.test(techLayer), 'ecosystem plan switches layer with scroll', `ecosystem caption: ${techLayer}`)
+  // Product index: choosing a product updates the detail pane; statuses are true.
+  await page.locator('#products button', { hasText: 'BillGrid' }).hover()
+  await page.waitForTimeout(300)
+  const pane = await page.locator('#products .sticky').innerText()
+  check(/Billing, inventory & accounting/.test(pane) && /Operational/.test(pane), 'product index shows BillGrid details on hover', `product pane: ${pane.slice(0, 120)}`)
+  await page.locator('#products button', { hasText: 'AthletixGrid' }).hover()
+  await page.waitForTimeout(300)
+  const dev = await page.locator('#products .sticky').innerText()
+  check(/In Development/.test(dev) && !/Visit website/.test(dev), 'AthletixGrid shows In Development with no website link', `AthletixGrid pane: ${dev.slice(0, 120)}`)
 
   // Mokari Gobindbhog Rice facts.
   await page.goto(BASE + '/greens', { waitUntil: 'networkidle' })

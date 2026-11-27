@@ -1,4 +1,4 @@
-import SitePlan from '../components/SitePlan.jsx'
+import { TechGrid } from '../components/Visuals.jsx'
 import { Button } from '../components/ui.jsx'
 import { PageHero, Partnerships, Portfolio, VerticalEyebrow } from '../components/shared.jsx'
 import { contactPath } from '../data/contact.js'
@@ -28,7 +28,7 @@ const farmChanges = [
   },
 ]
 
-const STATE_STYLE = { Live: 'text-rice', Research: 'text-sage' }
+const STATE_STYLE = { Live: 'text-signal', Research: 'text-sage' }
 
 export default function Tech() {
   useDocumentMeta(seo.tech)
@@ -36,9 +36,15 @@ export default function Tech() {
     <>
       <PageHero
         eyebrow={<VerticalEyebrow id="tech" />}
-        title="Powering agricultural intelligence."
-        lede="KVI Tech develops the digital ecosystem that runs KVI's agricultural operations and serves other agricultural businesses."
-        art={<SitePlan active="tech" />}
+        tone="ink"
+        side
+        title="Software that runs real operations."
+        lede="KVI Tech builds ERP platforms and digital products: FarmGrid for agriculture, and products for billing, education, brick kilns, contractors and interior design."
+        art={
+          <div className="flex h-full items-center justify-center bg-ink-raised p-6 lg:p-14">
+            <TechGrid className="h-full max-h-[640px] w-full" title="KVI Tech product network: each lit node is a live product" />
+          </div>
+        }
       />
 
       <section className="band">
@@ -51,10 +57,10 @@ export default function Tech() {
         </div>
       </section>
 
-      <section id="farmgrid" className="on-dark band bg-field text-paper">
+      <section id="farmgrid" className="on-dark on-ink band bg-ink text-paper">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="text-base text-rice">{agriProduct.category}</p>
+            <p className="text-base text-signal">{agriProduct.category}</p>
             <h2 className="display display-l mt-3">{agriProduct.name}</h2>
             <p className="lede mt-6 max-w-[46ch]">{agriProduct.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">

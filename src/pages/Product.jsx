@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
 import { Button, TextLink } from '../components/ui.jsx'
 import { PageHero } from '../components/shared.jsx'
+import { TechGrid } from '../components/Visuals.jsx'
 import { contactPath } from '../data/contact.js'
 import { company } from '../data/company.js'
 import { productBySlug, productPath } from '../data/products.js'
@@ -97,8 +98,8 @@ function ProductView({ product: p }) {
 
   return (
     <>
-      <PageHero title={p.name} lede={p.summary}>
-        <p className="mt-6 text-base text-sage">A KVI Tech product. {p.category}.</p>
+      <PageHero tone="ink" title={p.name} lede={p.summary} art={<TechGrid labels={false} className="absolute right-0 top-0 h-full w-full opacity-50 lg:w-1/2" />}>
+        <p className="mt-6 text-base text-signal">A KVI Tech product. {p.category}.</p>
       </PageHero>
 
       <section className="band">

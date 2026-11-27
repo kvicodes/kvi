@@ -1,290 +1,439 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import SitePlan from '../components/SitePlan.jsx'
-import Photo, { FieldFilm } from '../components/Photo.jsx'
-import { StageFrame } from '../components/Drawings.jsx'
-import { Button, Reveal, TextLink, VerticalMark } from '../components/ui.jsx'
-import { Partnerships, Portfolio, ProjectEntry } from '../components/shared.jsx'
-import { buildStages, company, focusAreas, sustainability, sustainabilityNote, valueChain } from '../data/company.js'
-import { agriProduct } from '../data/products.js'
+import Photo from '../components/Photo.jsx'
+import { ConnectionDiagram, InfraSection, TechGrid } from '../components/Visuals.jsx'
+import { Button, Reveal, StatusLabel, TextLink, VerticalMark } from '../components/ui.jsx'
+import { Partnerships, ProjectEntry } from '../components/shared.jsx'
+import { approach, company, rooted, vision, visionNote } from '../data/company.js'
+import { allProducts, hasPage, liveProductCount, productPath } from '../data/products.js'
 import { projects } from '../data/projects.js'
-import { verticals, verticalById } from '../data/verticals.js'
+import { verticalById } from '../data/verticals.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
-import useMediaQuery from '../lib/useMediaQuery.js'
+
+const greens = verticalById('greens')
+const tech = verticalById('tech')
+const infra = verticalById('infra')
+
+/* -------------------------------------------------------------------------
+   1. Hero: three words, three panels. The panels are links into the
+   verticals and widen on hover; on load they open like shutters.
+   ------------------------------------------------------------------------- */
+
+const PANELS = [
+  { v: greens, art: <Photo slot="orchard" eager sizes="(min-width:1024px) 22vw, 33vw" className="drift h-full w-full" /> },
+  {
+    v: tech,
+    art: (
+      <div className="h-full w-full bg-ink-raised">
+        <TechGrid labels={false} fill className="h-full w-full" />
+      </div>
+    ),
+  },
+  { v: infra, art: <Photo slot="construction" eager sizes="(min-width:1024px) 22vw, 33vw" className="drift h-full w-full" /> },
+]
 
 function Hero() {
   return (
-    <section className="on-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-field text-paper">
-      {/* Phone: the plan is its own band above the text. Desktop: full bleed. */}
-      <div className="relative h-[36svh] shrink-0 lg:absolute lg:inset-0 lg:h-auto">
-        <SitePlan animate title="Illustrative site plan of an integrated farm with fields, ponds, roads, buildings and a monitoring network" className="lg:hidden" viewBox="240 120 880 700" />
-        <SitePlan animate className="hidden -scale-x-100 lg:block" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 hidden lg:block"
-          style={{ background: 'linear-gradient(180deg, rgb(var(--field) / 0.5) 0%, rgb(var(--field) / 0.12) 26%, rgb(var(--field) / 0.3) 52%, rgb(var(--field) / 0.93) 94%)' }}
-        />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-field to-transparent lg:hidden" />
-      </div>
-
-      <div className="shell relative flex flex-1 flex-col justify-end pb-8 pt-6 lg:pb-10">
-        <p className="text-sm tracking-[0.14em] text-paper/85 lg:text-base">KAIMUR VALLEY INNOVATIONS</p>
-        <h1 className="display display-xl mt-3">
-          Building the<br />future of<br />farming.
-        </h1>
-        <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end">
-          <p className="lede lg:col-span-6">
-            KVI is building an integrated model for farming: land, infrastructure, operations and software planned, built, run and measured as one system.
-          </p>
-          <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
-            <Button to="/#ecosystem" variant="solid-light" className="max-sm:px-4">Explore Our Ecosystem</Button>
-            <Button to="/about" variant="line-light" className="max-sm:px-4">Discover KVI</Button>
-          </div>
-        </div>
-        <p className="small mt-5 text-sage/80">Illustrative site plan, not a KVI project.</p>
-      </div>
-    </section>
-  )
-}
-
-function Philosophy() {
-  return (
-    <section className="band">
-      <div className="shell">
-        <h2 className="display display-l max-w-[11em]">Agriculture is more than production.</h2>
-        <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-12">
-          <div className="lede space-y-5 lg:col-span-4">
-            <p>We believe the future of agriculture lies in integrating the physical, operational and digital foundations of farming.</p>
-            <p className="text-muted">KVI brings these capabilities together to develop agricultural businesses that are productive, efficient and commercially sustainable.</p>
-          </div>
-          {/* Each stage stands on the one before it, so the column steps inward. */}
-          <ol className="lg:col-span-7 lg:col-start-6">
-            {valueChain.map((step, i) => (
-              <Reveal as="li" key={step.word} delay={i * 70} className="border-t border-line py-4 last:border-b">
-                <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between" style={{ paddingLeft: `${i * 6}%` }}>
-                  <span className="font-serif text-[clamp(2.2rem,4.4vw,4.25rem)] leading-none">{step.word}</span>
-                  <span className="small text-muted md:max-w-[24ch] md:text-right">{step.note}</span>
-                </div>
-              </Reveal>
+    <section className="on-dark on-ink relative overflow-hidden bg-ink text-paper">
+      <div className="shell grid min-h-[100svh] gap-8 pb-8 pt-28 lg:grid-cols-12 lg:gap-10 lg:pb-12 lg:pt-32">
+        <div className="flex flex-col justify-end lg:col-span-6">
+          <p className="label rise text-sage" style={{ '--d': '100ms' }}>Kaimur Valley Innovations · Bihar, India</p>
+          <h1 className="display mt-6 text-[clamp(3.6rem,16vw,7rem)] leading-[0.86] lg:text-[clamp(4rem,8.4vw,9.5rem)]">
+            {['Land.', 'Code.', 'Structure.'].map((w, i) => (
+              <span key={w} className="line-mask">
+                <span style={{ '--d': `${250 + i * 140}ms` }}>{w}</span>
+              </span>
             ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const VERTICAL_STYLE = {
-  greens: 'text-olive',
-  tech: 'text-graphite',
-  infra: 'text-copper',
-}
-
-function VerticalPanel({ v, innerRef, index, compact }) {
-  return (
-    <article ref={innerRef} data-index={index} className={compact ? 'border-t border-line py-10' : 'flex min-h-[74vh] flex-col justify-center'}>
-      {compact && (
-        <div className="-mx-4 mb-7 aspect-[4/3] bg-stone sm:-mx-6">
-          <SitePlan tone="light" active={v.layer} viewBox="280 150 800 600" title={`Illustrative site plan with the ${v.name} layer highlighted: ${v.planNote.toLowerCase()}`} />
-        </div>
-      )}
-      <div className={`flex items-center gap-3 ${VERTICAL_STYLE[v.id]}`}>
-        <VerticalMark id={v.id} />
-        <span className="text-lg font-medium">{v.name}</span>
-      </div>
-      <h3 className="title mt-4 text-[clamp(2rem,3.4vw,3.25rem)]">{v.tagline}</h3>
-      <p className="mt-4 max-w-[44ch]">{v.body}</p>
-      <p className="mt-6"><TextLink to={v.to}>{v.cta}</TextLink></p>
-    </article>
-  )
-}
-
-/**
- * One piece of land, three layers. As the reader scrolls each vertical brings
- * its layer forward on the same drawing, and the last panel shows all three
- * together. That is the point being made: same site, three capabilities.
- */
-function Ecosystem() {
-  const wide = useMediaQuery('(min-width: 1024px)')
-  const [active, setActive] = useState(0)
-  const panels = useRef([])
-
-  useEffect(() => {
-    if (!wide) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number(e.target.dataset.index))
-      },
-      { rootMargin: '-48% 0px -48% 0px' },
-    )
-    panels.current.forEach((el) => el && io.observe(el))
-    return () => io.disconnect()
-  }, [wide])
-
-  const current = verticals[active]
-
-  return (
-    <section id="ecosystem" className="band bg-paper pb-0">
-      <div className="shell">
-        <h2 className="display display-l max-w-[11em]">Three capabilities. One agricultural ecosystem.</h2>
-
-        {!wide && (
-          <div className="mt-12">
-            {verticals.map((v) => <VerticalPanel key={v.id} v={v} compact />)}
+          </h1>
+          <p className="lede rise mt-8 max-w-[34ch] text-paper/90" style={{ '--d': '800ms' }}>
+            KVI builds businesses across agriculture, software and infrastructure: three disciplines of one company, working from the same ground.
+          </p>
+          <div className="rise mt-9 flex flex-wrap gap-3" style={{ '--d': '950ms' }}>
+            <Button to="/#verticals" variant="solid-light" className="max-sm:px-4">Explore the Verticals</Button>
+            <Button to="/contact" variant="line-light" className="max-sm:px-4">Start a Conversation</Button>
           </div>
-        )}
+        </div>
 
-        {wide && (
-          <div className="mt-6 grid grid-cols-12 gap-10">
-            <div className="col-span-5">
-              {verticals.map((v, i) => (
-                <VerticalPanel key={v.id} v={v} index={i} innerRef={(el) => (panels.current[i] = el)} />
-              ))}
-              <div ref={(el) => (panels.current[3] = el)} data-index={3} className="flex min-h-[74vh] flex-col justify-center">
-                <h3 className="title text-[clamp(2rem,3.4vw,3.25rem)]">The same land, working as one operation.</h3>
-                <p className="mt-4 max-w-[44ch]">Greens decides what the land should produce. Infra builds what that production needs. Tech keeps every unit measured and managed.</p>
-              </div>
-            </div>
-            <div className="col-span-7">
-              <div className="sticky top-[12vh] h-[76vh] overflow-hidden bg-stone">
-                <SitePlan tone="light" active={current ? current.layer : 'all'} title="Illustrative site plan showing Greens, Tech and Infra as layers of one farm" />
-                <p className="small absolute bottom-0 left-0 bg-stone px-4 py-3 text-muted">
-                  {current ? `${current.name}: ${current.planNote.toLowerCase()}` : 'All three layers on one illustrative site'}
+        <div className="flex h-[46svh] gap-2 sm:h-[52svh] lg:col-span-6 lg:h-auto lg:min-h-[72svh] lg:gap-3">
+          {PANELS.map(({ v, art }, i) => (
+            <Link
+              key={v.id}
+              to={v.to}
+              aria-label={`${v.name}: ${v.material.toLowerCase()}`}
+              className="shutter group relative flex-1 overflow-hidden transition-[flex-grow] duration-slow ease-survey hover:flex-[1.7] focus-visible:flex-[1.7]"
+              style={{ '--d': `${200 + i * 180}ms` }}
+            >
+              <div className="absolute inset-0">{art}</div>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                <p className="label index-no text-paper/70">0{i + 1}</p>
+                <p className="mt-1 flex items-center gap-2 text-sm font-medium sm:text-base">
+                  <VerticalMark id={v.id} size={13} className="hidden shrink-0 sm:block" />
+                  <span className="truncate">{v.name.replace('KVI ', '')}</span>
                 </p>
               </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
-function HowWeBuild() {
-  return (
-    <section className="on-dark band mt-16 bg-field text-paper lg:mt-24">
-      <div className="shell">
-        <h2 className="display display-l max-w-[11em]">From land to a fully operational farm.</h2>
-      </div>
-      <ol className="rail shell mt-12 flex gap-5 overflow-x-auto pb-4 max-md:flex-col max-md:overflow-visible lg:mt-16 xl:grid xl:grid-cols-6 xl:overflow-visible">
-        {buildStages.map((s, i) => (
-          <li key={s.no} className="flex shrink-0 gap-4 md:w-56 md:flex-col xl:w-auto">
-            <div className="w-24 shrink-0 md:w-full"><StageFrame stage={i + 1} /></div>
-            <div>
-              <p className="small text-sage">Step {s.no}</p>
-              <h3 className="title md:mt-1">{s.title}</h3>
-              <p className="small mt-2 text-paper/80">{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-function FocusAreas() {
-  const [active, setActive] = useState(0)
-  return (
-    <section className="band">
-      <div className="shell">
-        <h2 className="display display-l max-w-[12em]">Building across the agricultural value chain.</h2>
-        <p className="mt-6 max-w-prose text-muted">
-          These are the areas KVI works in and is building towards. They show the direction of our activity, and not every area operates commercially today.
-        </p>
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
-          <ul className="lg:col-span-6">
-            {focusAreas.map((area, i) => (
-              <li key={area.title} className="border-t border-line last:border-b">
-                <div
-                  onMouseEnter={() => setActive(i)}
-                  className="flex items-center gap-4 py-3 lg:py-2.5"
-                >
-                  <Photo slot={area.slot} sizes="96px" className="h-16 w-20 shrink-0 lg:hidden" />
-                  <Link
-                    to={verticalById(area.vertical).to}
-                    onFocus={() => setActive(i)}
-                    className={`font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] leading-tight transition-colors duration-200 ${active === i ? 'lg:text-copper' : ''}`}
-                  >
-                    {area.title}
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
-            <div className="sticky top-28">
-              <Photo key={focusAreas[active].slot} slot={focusAreas[active].slot} sizes="40vw" className="page-enter aspect-[4/5]" />
-              <p className="small mt-3 text-muted">Illustrative: {focusAreas[active].title}</p>
-            </div>
-          </div>
+            </Link>
+          ))}
         </div>
       </div>
+      <p className="shell small -mt-4 pb-6 text-sage/70 lg:text-right">Photographs illustrative, not KVI projects.</p>
     </section>
   )
 }
 
-function Technology() {
-  return (
-    <section className="on-dark band bg-field text-paper">
-      <div className="shell">
-        <h2 className="display display-l max-w-[10em]">Technology that works behind the farm.</h2>
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="lede">KVI Tech builds the digital systems behind KVI's agricultural operations, and for other agricultural businesses.</p>
-            <p className="mt-4 text-sage">Some KVI Tech products serve adjacent industries. FarmGrid is the agricultural platform.</p>
-            <p className="mt-6"><TextLink to="/tech">Explore KVI Tech</TextLink></p>
-          </div>
-          <div className="bg-field-raised p-6 lg:col-span-7 lg:p-10">
-            <p className="small text-rice">{agriProduct.category}</p>
-            <h3 className="display display-m mt-2">{agriProduct.name}</h3>
-            <p className="mt-4 max-w-[52ch]">{agriProduct.summary}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={agriProduct.url} external variant="solid-light" aria-label="FarmGrid website">Visit FarmGrid</Button>
-              <Button to="/products/farmgrid" variant="line-light">Product details</Button>
-            </div>
-          </div>
-        </div>
-        <h3 className="title mt-16 lg:mt-24">Technology portfolio</h3>
-        <div className="mt-6"><Portfolio onDark /></div>
-      </div>
-    </section>
-  )
-}
+/* -------------------------------------------------------------------------
+   2. Introduction: the intersection, said once in words and once in a diagram.
+   ------------------------------------------------------------------------- */
 
-function Sustainability() {
+function Introduction() {
+  const facts = [
+    ['3', 'verticals, one company'],
+    [String(liveProductCount), 'KVI Tech products with live sites'],
+    ['Kaimur', 'Bihar, where KVI began'],
+  ]
   return (
-    <section>
-      <FieldFilm className="aspect-[16/10] max-h-[78vh] w-full lg:aspect-[21/9]" />
-      <div className="band shell grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="display display-m">Building productive systems for the long term.</h2>
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <dl className="grid gap-x-8 sm:grid-cols-2">
-            {sustainability.map((s) => (
-              <div key={s.title} className="border-t border-line py-4">
-                <dt className="font-medium">{s.title}</dt>
-                <dd className="small mt-1 text-muted">{s.body}</dd>
+    <section aria-labelledby="intro-title" className="band">
+      <div className="shell grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="label text-muted">The company</p>
+          <h2 id="intro-title" className="display display-l mt-5 max-w-[10em]">One company. Three disciplines.</h2>
+          <div className="mt-10 max-w-[40ch] space-y-6 font-serif text-[clamp(1.6rem,2.4vw,2.35rem)] leading-[1.2]">
+            <p>KVI works where agriculture, software and infrastructure meet.</p>
+            <p className="text-muted">
+              Greens decides what the land should produce. Infra builds what that work needs. Tech keeps it measured and managed, and its products serve industries well beyond the farm.
+            </p>
+          </div>
+          <dl className="mt-14 grid grid-cols-3 border-t border-line">
+            {facts.map(([n, label]) => (
+              <div key={label} className="border-r border-line pr-3 pt-5 last:border-r-0 sm:pr-6 [&:not(:first-child)]:pl-3 sm:[&:not(:first-child)]:pl-6">
+                <dt className="sr-only">{label}</dt>
+                <dd>
+                  <span className="block font-serif text-[clamp(2rem,4.4vw,4rem)] leading-none">{n}</span>
+                  <span className="small mt-2 block text-muted">{label}</span>
+                </dd>
               </div>
             ))}
           </dl>
-          <p className="small mt-6 text-muted">{sustainabilityNote}</p>
+        </div>
+        <Reveal className="self-center lg:col-span-5">
+          <ConnectionDiagram className="mx-auto w-full max-w-[520px]" />
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   3. The verticals: three surfaces, three compositions.
+   ------------------------------------------------------------------------- */
+
+function Highlights({ items, rule }) {
+  return (
+    <ul className={`mt-8 border-b ${rule}`}>
+      {items.map((h) => (
+        <li key={h} className={`border-t py-3 text-base ${rule}`}>{h}</li>
+      ))}
+    </ul>
+  )
+}
+
+function VerticalHead({ v, index, tone }) {
+  return (
+    <>
+      <p className={`label flex items-center gap-3 ${tone}`}>
+        <span className="index-no">0{index}</span>
+        <span aria-hidden="true" className="h-px w-8 bg-current" />
+        <span>{v.material}</span>
+      </p>
+      <h3 className="mt-6 flex items-center gap-3 text-xl font-medium">
+        <VerticalMark id={v.id} size={20} />
+        {v.name}
+      </h3>
+      <p className="display display-m mt-4 max-w-[11em]">{v.tagline}</p>
+    </>
+  )
+}
+
+function Verticals() {
+  return (
+    <section id="verticals" aria-labelledby="verticals-title">
+      <div className="shell band-sm">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 id="verticals-title" className="display display-l lg:col-span-7">Three verticals.</h2>
+          <p className="lede text-muted lg:col-span-4 lg:col-start-9">Each with its own ground, its own tools and its own way of working, and all of them one KVI.</p>
+        </div>
+      </div>
+
+      {/* Greens: photograph-led, forest surface. */}
+      <article className="on-dark surface-greens">
+        <div className="grid lg:grid-cols-12">
+          <div className="group relative min-h-[56svh] lg:col-span-7 lg:min-h-[88svh]">
+            <Photo slot="aerial-farm" sizes="(min-width:1024px) 58vw, 100vw" className="zoom-frame absolute inset-0" />
+            <p className="small absolute bottom-0 left-0 bg-field/80 px-4 py-2 text-sage">Illustrative photograph</p>
+          </div>
+          <Reveal className="shell flex flex-col justify-center py-16 lg:col-span-5 lg:max-w-none lg:px-14 xl:px-20">
+            <VerticalHead v={greens} index={1} tone="text-rice" />
+            <p className="mt-6 max-w-[42ch] text-paper/85">{greens.body}</p>
+            <Highlights items={greens.highlights} rule="border-line-dark" />
+            <div className="mt-10"><Button to={greens.to} variant="solid-light">{greens.cta}</Button></div>
+          </Reveal>
+        </div>
+      </article>
+
+      {/* Tech: ink surface, the product network as the picture. */}
+      <article className="on-dark on-ink surface-tech">
+        <div className="shell grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <Reveal className="flex flex-col justify-center lg:col-span-5">
+            <VerticalHead v={tech} index={2} tone="text-signal" />
+            <p className="mt-6 max-w-[42ch] text-paper/85">{tech.body}</p>
+            <Highlights items={tech.highlights} rule="border-line-dark" />
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button to={tech.to} variant="solid-light">{tech.cta}</Button>
+              <Button to="/products" variant="line-light">All Products</Button>
+            </div>
+          </Reveal>
+          <div className="lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+            <TechGrid className="w-full" title={`KVI Tech product network: ${allProducts.filter((p) => p.listed).map((p) => p.name).join(', ')}`} />
+          </div>
+        </div>
+      </article>
+
+      {/* Infra: sand surface, drafting grid, photograph and section drawing. */}
+      <article className="surface-infra drafting">
+        <div className="shell grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="order-2 grid grid-cols-6 gap-3 lg:order-1 lg:col-span-7">
+            <div className="group col-span-6 sm:col-span-4">
+              <Photo slot="construction" sizes="(min-width:1024px) 38vw, 66vw" className="zoom-frame aspect-[4/5]" />
+            </div>
+            <div className="col-span-6 grid grid-cols-2 gap-3 sm:col-span-2 sm:flex sm:flex-col">
+              <Photo slot="canal" sizes="(min-width:1024px) 18vw, 33vw" className="aspect-square" />
+              <div className="flex flex-col justify-between border-t border-graphite/25 pt-3 sm:mt-3">
+                <p className="label text-copper">Section A</p>
+                <InfraSection className="mt-3 w-full" title="Section drawing: a store, a channel and a structure on one ground line, with dimension marks" />
+                <p className="small mt-4 text-muted">Illustrative photographs and drawing, not KVI projects.</p>
+              </div>
+            </div>
+          </div>
+          <Reveal className="order-1 flex flex-col justify-center lg:order-2 lg:col-span-5">
+            <VerticalHead v={infra} index={3} tone="text-copper" />
+            <div className="dimension mt-8 w-40 text-copper" aria-hidden="true" />
+            <p className="mt-8 max-w-[42ch]">{infra.body}</p>
+            <Highlights items={infra.highlights} rule="border-graphite/20" />
+            <div className="mt-10"><Button to={infra.to}>{infra.cta}</Button></div>
+          </Reveal>
+        </div>
+      </article>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   4. Products: an index with a detail pane. Every fact comes from products.js.
+   ------------------------------------------------------------------------- */
+
+const STATUS = { live: 'operational', development: 'development' }
+
+function ProductDetail({ p }) {
+  return (
+    <div key={p.id} className="pane-in">
+      <div className="flex flex-wrap items-center gap-3">
+        <StatusLabel status={STATUS[p.status] || 'planned'} />
+        <span className="small text-muted">{p.sector}</span>
+      </div>
+      <p className="title mt-6">{p.category}</p>
+      <p className="lede mt-4 max-w-[40ch] text-muted">{p.summary}</p>
+      {p.workflow && (
+        <ol className="mt-8 flex flex-wrap gap-2 text-sm" aria-label={`${p.name} workflow`}>
+          {p.workflow.map((l) => <li key={l} className="rounded-s bg-stone px-2.5 py-1">{l}</li>)}
+        </ol>
+      )}
+      {!p.workflow && p.modules && (
+        <ul className="mt-8 border-b border-line text-base">
+          {p.modules.slice(0, 4).map((l) => <li key={l} className="border-t border-line py-2.5">{l.split(' — ')[0]}</li>)}
+        </ul>
+      )}
+      <div className="mt-10 flex flex-wrap gap-3">
+        {hasPage(p) && <Button to={productPath(p)}>About {p.name}</Button>}
+        {p.listed && (
+          <Button href={p.url} external variant="line-dark" aria-label={`${p.name} website`}>
+            Visit website <span aria-hidden="true" className="ml-1">↗</span>
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Products() {
+  const [active, setActive] = useState(0)
+  const current = allProducts[active]
+  return (
+    <section id="products" aria-labelledby="products-title" className="band">
+      <div className="shell">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="label text-muted">KVI Tech products</p>
+            <h2 id="products-title" className="display display-l mt-5 max-w-[10em]">Software in use today.</h2>
+          </div>
+          <p className="text-muted lg:col-span-4 lg:col-start-9">
+            Products built by KVI Tech. Status reflects what is true today: live products have public sites; others are named as they stand.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12">
+          <ol className="border-b border-line lg:col-span-6">
+            {allProducts.map((p, i) => {
+              const on = i === active
+              return (
+                <li key={p.id} className="border-t border-line">
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                    aria-pressed={on}
+                    className="group flex w-full items-baseline gap-5 py-4 text-left max-lg:pointer-events-none lg:py-3"
+                  >
+                    <span className="small index-no w-6 shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
+                    <span className={`flex-1 font-serif text-[clamp(1.9rem,3.4vw,3.4rem)] leading-none transition-colors duration-300 ${on ? 'lg:text-graphite' : 'lg:text-graphite/35'} group-hover:text-graphite`}>
+                      {p.name}
+                    </span>
+                    <span className="small hidden text-right text-muted sm:block">{p.status === 'live' ? 'Live' : 'In development'}</span>
+                  </button>
+                  {/* Phones and tablets: the facts sit under each name. */}
+                  <div className="pb-6 pl-11 lg:hidden">
+                    <p className="small text-muted">{p.category}</p>
+                    <p className="mt-2">{p.summary}</p>
+                    <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-base">
+                      {hasPage(p) && <TextLink to={productPath(p)}>About {p.name}</TextLink>}
+                      {p.listed && <TextLink href={p.url} external>Visit website</TextLink>}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
+            <div className="sticky top-28 border-t border-graphite pt-8">
+              <ProductDetail p={current} />
+            </div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function Initiatives() {
+/* -------------------------------------------------------------------------
+   5. Approach: six steps on a rule that fills as the reader arrives.
+   ------------------------------------------------------------------------- */
+
+function Approach() {
   return (
-    <section className="band pt-0">
+    <section aria-labelledby="approach-title" className="on-dark band surface-greens">
       <div className="shell">
-        <h2 className="display display-l max-w-[11em]">Our work. Our initiatives. Our direction.</h2>
-        <div className="mt-12">
-          {projects.slice(0, 4).map((p) => <ProjectEntry key={p.slug} project={p} />)}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="label text-rice">Our approach</p>
+            <h2 id="approach-title" className="display display-l mt-5 max-w-[10em]">From idea to operation.</h2>
+          </div>
+          <p className="lede text-paper/85 lg:col-span-4 lg:col-start-9">
+            KVI does not stop at the plan. The same six steps carry a farm, a structure or a software product from first look to daily use.
+          </p>
         </div>
-        <p className="mt-6"><TextLink to="/projects">View all projects and initiatives</TextLink></p>
+        <ol className="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:mt-24 lg:grid-cols-6">
+          {approach.map((s, i) => (
+            <Reveal as="li" key={s.no} delay={i * 110}>
+              <p className="index-no font-serif text-[clamp(3rem,5vw,4.6rem)] leading-none text-rice">{s.no}</p>
+              <div className="step-rule mt-5" />
+              <h3 className="title mt-5">{s.title}</h3>
+              <p className="small mt-3 text-paper/75">{s.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   6. Work under way: one featured initiative, then the ledger.
+   ------------------------------------------------------------------------- */
+
+function Initiatives() {
+  // Lead with KVI Greens' product: FarmGrid already leads the product index.
+  const lead = projects.find((p) => p.slug === 'mokari-gobindbhog-rice') || projects[0]
+  const rest = projects.filter((p) => p !== lead)
+  const v = verticalById(lead.vertical)
+  return (
+    <section aria-labelledby="work-title" className="band">
+      <div className="shell">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="label text-muted">Projects and initiatives</p>
+            <h2 id="work-title" className="display display-l mt-5">Work under way.</h2>
+          </div>
+          <p className="text-muted lg:col-span-4 lg:col-start-9">
+            Each entry carries its real status. Nothing here is a client project or a completed case study unless it says so.
+          </p>
+        </div>
+
+        <article className="group mt-14 grid gap-8 border-t border-graphite pt-8 lg:mt-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <StatusLabel status={lead.status} />
+            <h3 className="display display-m mt-6">{lead.title}</h3>
+            <p className="small mt-3 inline-flex items-center gap-2 text-muted">
+              <VerticalMark id={v.id} size={13} />
+              {v.name} · {lead.category}
+            </p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="lede">{lead.description}</p>
+            {lead.location && <p className="small mt-3 text-muted">{lead.location}</p>}
+            {lead.link && <p className="mt-6"><TextLink to={lead.link.to}>{lead.link.label}</TextLink></p>}
+          </div>
+        </article>
+
+        <div className="mt-10">
+          {rest.slice(0, 3).map((p) => <ProjectEntry key={p.slug} project={p} />)}
+        </div>
+        <p className="mt-8"><TextLink to="/projects">All projects and initiatives</TextLink></p>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   7. The long view: Kaimur as the image, the directions as the text.
+   ------------------------------------------------------------------------- */
+
+function Vision() {
+  return (
+    <section aria-labelledby="vision-title" className="on-dark on-ink bg-ink text-paper">
+      <div className="relative">
+        <Photo slot="kaimur-range" sizes="100vw" className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[21/9] [&_img]:object-[30%_85%]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+        <div className="shell absolute inset-x-0 bottom-0 pb-10 lg:pb-16">
+          <p className="label text-paper/80">The long view</p>
+          <h2 id="vision-title" className="display display-l mt-5 max-w-[11em]">Built from Kaimur, for the long term.</h2>
+        </div>
+      </div>
+      <div className="shell grid gap-12 pb-20 pt-12 lg:grid-cols-12 lg:pb-28 lg:pt-16">
+        <div className="lg:col-span-4">
+          <p className="lede text-paper/90">{rooted.body}</p>
+          <p className="small mt-6 text-sage">{visionNote}</p>
+          <p className="small mt-3 text-sage/70">The Kaimur Range, Bihar. Photograph: Indianvagabond, CC BY-SA 4.0.</p>
+        </div>
+        <ul className="lg:col-span-7 lg:col-start-6">
+          {vision.map((d, i) => (
+            <Reveal as="li" key={d.title} delay={i * 60} className="flex items-baseline gap-5 border-t border-line-dark py-4 last:border-b">
+              <span className="small index-no w-6 shrink-0 text-sage">{String(i + 1).padStart(2, '0')}</span>
+              <span className="flex-1 font-serif text-[clamp(1.6rem,2.8vw,2.7rem)] leading-tight">{d.title}</span>
+              <VerticalMark id={d.vertical} size={14} className="shrink-0 text-sage" />
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -293,7 +442,6 @@ function Initiatives() {
 export default function Home() {
   useDocumentMeta({
     ...seo.home,
-    description: seo.home.description,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -304,13 +452,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Philosophy />
-      <Ecosystem />
-      <HowWeBuild />
-      <FocusAreas />
-      <Technology />
-      <Sustainability />
+      <Introduction />
+      <Verticals />
+      <Products />
+      <Approach />
       <Initiatives />
+      <Vision />
       <Partnerships />
     </>
   )

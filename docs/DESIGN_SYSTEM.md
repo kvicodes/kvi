@@ -21,6 +21,23 @@ One corporate identity for the group, with each vertical marked by one accent. C
 
 The brief suggested navy for KVI Tech and stone for KVI Infra. The shipped system uses rice-green and copper instead because they hold contrast on field and keep the group looking like one company. Revisit only with a contrast check.
 
+### 2026-11 evolution: Land. Code. Structure.
+The group now presents three disciplines of one company, each with its own surface:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| ink / ink-raised | #0E1210 / #181E1B | near-black: home hero, KVI Tech, footer |
+| sand | #DDD4C0 | KVI Infra surface (with the `.drafting` grid) |
+| concrete | #C4C0B6 | Infra rules and plates |
+| signal | #BEE868 | KVI Tech's one electric note, on ink only |
+| paper | #F6F3EC | warm ivory (was #F4F3ED) |
+
+Surfaces: `.surface-greens` (field), `.surface-tech` (ink, add `on-ink`), `.surface-infra` (sand). Tokens for space (`--space-*`), radii (`--radius-s/-/-m`), shadows (`--shadow-1/2`), widths (`--w-*`) and motion (`--dur-*`, `--ease-*`) live on `:root` in `src/index.css`.
+
+Motion added: `.shutter` (clip-path panel reveal), `.drift` (slow settle on hero photos), `.line-mask` (heading lines rise), `.rise`, `.step-rule` (approach rule fills on reveal), `.grid-node`/`.grid-link` (Tech network), `.arrow`, `.zoom-frame`. All stop under `prefers-reduced-motion`.
+
+Components added: `TechGrid` (live products as a network, from `products.js`), `InfraSection` (section drawing), `ConnectionDiagram` (KVI and its three verticals), in `src/components/Visuals.jsx`. `PageHero` takes `tone` (`dark`, `ink`, `light`, `sand`) and `side` (art as a right-hand panel).
+
 ## Typography
 - Display: Instrument Serif, uppercase, tight leading. Classes `display`, `display-xl`, `display-l`, `display-m`.
 - Text: Geist Variable, 17 px base, 1.6 line height. `lede`, `title`, `small`.
@@ -36,7 +53,7 @@ The brief suggested navy for KVI Tech and stone for KVI Infra. The shipped syste
 sm 480, md 768, lg 1024, xl 1280, 2xl 1680. Desktop navigation from lg.
 
 ## Components
-`Nav` (desktop disclosure + mobile full-screen menu), `Footer`, `Logo`, `PageHero`, `VerticalEyebrow`, `StatusLabel` / `StatusKey` (Operational, In Development, Planned, Research), `ProjectEntry`, `Portfolio`, `Partnerships`, `Button` (solid-dark, solid-light, line-dark, line-light), `TextLink`, `Reveal`, `VerticalMark`, `SitePlan` (the signature drawing), `Photo`, `ContactForm`.
+`Nav` (desktop Verticals disclosure panel + mobile full-screen menu), `Footer`, `Logo`, `PageHero`, `VerticalEyebrow`, `StatusLabel` / `StatusKey` (Operational, In Development, Planned, Research), `ProjectEntry`, `Portfolio`, `Partnerships`, `Button` (solid-dark, solid-light, line-dark, line-light), `TextLink`, `Reveal`, `VerticalMark`, `SitePlan` (the signature drawing), `Photo`, `ContactForm`.
 
 ## States
 Focus: 2 px outline, copper on light, rice on dark, 3 px offset. Buttons: min height 2.5 rem desktop, 44 px touch targets on mobile. Hover is never the only affordance.

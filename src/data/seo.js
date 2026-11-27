@@ -7,13 +7,13 @@ export const seo = {
     path: '/',
     title: '',
     description:
-      'Kaimur Valley Innovations is an integrated farm development and agritech company, combining agricultural operations, farm infrastructure and digital technology.',
+      'Kaimur Valley Innovations builds businesses across agriculture, software and infrastructure: KVI Greens, KVI Tech and KVI Infra, three disciplines of one company.',
   },
   about: {
     path: '/about',
     title: 'About KVI',
     description:
-      'KVI is an operating company built around agriculture. Read our vision, mission and philosophy, and how KVI Greens, KVI Tech and KVI Infra work as one ecosystem.',
+      'Kaimur Valley Innovations began in agriculture and builds across software and infrastructure. Read our vision, mission and how KVI Greens, KVI Tech and KVI Infra work as one company.',
   },
   greens: {
     path: '/greens',
@@ -23,9 +23,9 @@ export const seo = {
   },
   tech: {
     path: '/tech',
-    title: 'KVI Tech: Agritech and Farm Management Technology',
+    title: 'KVI Tech: Software, ERP Platforms and Automation',
     description:
-      'KVI Tech builds farm management software and digital platforms, including FarmGrid, for agricultural operations and related businesses.',
+      'KVI Tech builds ERP platforms and digital products, including FarmGrid, BillGrid, CampusGrid, BhattaGrid, ContractorOS and BuildGrid, for agriculture and adjacent industries.',
   },
   infra: {
     path: '/infra',
@@ -78,11 +78,11 @@ export const seo = {
   insights: {
     path: '/insights',
     title: 'Insights',
-    description: 'Articles and updates from Kaimur Valley Innovations on agriculture, technology and farm infrastructure.',
+    description: 'Articles and updates from Kaimur Valley Innovations on agriculture, technology and infrastructure.',
     robots: 'noindex, follow',
   },
 }
 
 export const BASE_TITLE = 'Kaimur Valley Innovations'
-export const HOME_TITLE = `${BASE_TITLE} | Building the Future of Farming`
+export const HOME_TITLE = `${BASE_TITLE} | Agriculture, Technology and Infrastructure`
 export const fullTitle = (title) => (title ? `${title} | ${BASE_TITLE}` : HOME_TITLE)

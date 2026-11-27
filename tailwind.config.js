@@ -21,7 +21,11 @@ export default {
     },
     extend: {
       colors: {
+        ink: { DEFAULT: v('--ink'), raised: v('--ink-raised') },
         field: { DEFAULT: v('--field'), raised: v('--field-raised') },
+        sand: v('--sand'),
+        concrete: v('--concrete'),
+        signal: v('--signal'),
         olive: v('--olive'),
         sage: v('--sage'),
         stone: v('--stone'),
@@ -42,6 +46,17 @@ export default {
       },
       borderRadius: {
         DEFAULT: '3px',
+        s: '2px',
+        m: '6px',
+      },
+      boxShadow: {
+        rule: 'var(--shadow-1)',
+        lift: 'var(--shadow-2)',
+      },
+      transitionDuration: {
+        fast: '200ms',
+        base: '400ms',
+        slow: '900ms',
       },
       transitionTimingFunction: {
         survey: 'cubic-bezier(0.22, 1, 0.36, 1)',

@@ -11,19 +11,70 @@
    Greens, and those three only appear where a vertical is speaking.
    ========================================================================== */
 :root {
-  --field: 20 33 27;          /* #14211B deep forest charcoal */
+  /* Surfaces */
+  --ink: 14 18 16;            /* #0E1210 near-black: Tech, hero, footer */
+  --ink-raised: 24 30 27;     /* #181E1B */
+  --field: 20 33 27;          /* #14211B deep forest: Greens dark */
   --field-raised: 31 46 38;   /* #1F2E26 */
-  --olive: 88 98 60;          /* #58623C */
-  --sage: 168 176 150;        /* #A8B096 */
-  --stone: 230 228 219;       /* #E6E4DB */
-  --paper: 244 243 237;       /* #F4F3ED */
-  --graphite: 35 38 35;       /* #232623 */
-  --muted: 84 89 80;          /* #545950 */
-  --line: 205 203 191;        /* #CDCBBF */
-  --line-dark: 62 78 69;      /* #3E4E45 */
-  --copper: 143 78 35;        /* #8F4E23 */
-  --copper-light: 217 150 100;/* #D99664 */
-  --rice: 197 206 122;        /* #C5CE7A */
+  --paper: 246 243 236;       /* #F6F3EC warm ivory, page background */
+  --stone: 233 229 219;       /* #E9E5DB alternate band */
+  --sand: 221 212 192;        /* #DDD4C0 Infra light surface */
+  --concrete: 196 192 182;    /* #C4C0B6 Infra rules and plates */
+
+  /* Text */
+  --graphite: 30 33 31;       /* #1E211F */
+  --muted: 84 88 80;          /* #545850 */
+  --sage: 168 176 150;        /* #A8B096 secondary text on dark */
+
+  /* Rules */
+  --line: 208 203 189;        /* #D0CBBD */
+  --line-dark: 56 66 60;      /* #38423C */
+
+  /* Vertical accents: rationed, only where that vertical speaks */
+  --olive: 88 98 60;          /* #58623C Greens */
+  --rice: 197 206 122;        /* #C5CE7A Greens/Tech on dark */
+  --signal: 190 232 104;      /* #BEE868 Tech: the one electric note, on ink only */
+  --copper: 143 78 35;        /* #8F4E23 Infra bronze; focus ring on light */
+  --copper-light: 217 150 100;/* #D99664 Infra on dark */
+
+  /* Type */
+  --font-text: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Space: a 4 px base with a few named steps for bands and gutters */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-band: clamp(4.5rem, 10vw, 10rem);
+  --space-band-sm: clamp(3rem, 6vw, 6rem);
+
+  /* Shape and depth: near-square corners; rules, not shadows, structure pages */
+  --radius-s: 2px;
+  --radius: 3px;
+  --radius-m: 6px;
+  --shadow-1: 0 1px 0 rgb(var(--line));
+  --shadow-2: 0 18px 48px rgb(14 18 16 / 0.16);
+
+  /* Widths */
+  --w-shell: 1560px;
+  --w-prose: 62ch;
+  --w-measure: 46ch;
+
+  /* Motion */
+  --ease-survey: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1400ms;
+
+  /* Breakpoints (reference; media queries cannot read variables):
+     sm 480, md 768, lg 1024, xl 1280, 2xl 1680. Mirrored in tailwind.config.js. */
   color-scheme: light;
 }
 
@@ -265,6 +316,200 @@
   scroll-snap-align: start;
 }
 
+
+/* ==========================================================================
+   Evolution layer: editorial labels, the hero triptych, vertical surfaces,
+   the approach line and the Tech grid. All motion is transform/opacity or
+   clip-path, and all of it stops under prefers-reduced-motion.
+   ========================================================================== */
+
+/* Small tracked capitals: the title-block label of a drawing. */
+.label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.index-no {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Hero triptych: three tall panels open like shutters, left to right. */
+@keyframes shutter {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+.shutter {
+  animation: shutter var(--dur-reveal) var(--ease-draw) both;
+  animation-delay: var(--d, 0ms);
+}
+.shutter .drift {
+  animation: drift 9s var(--ease-survey) both;
+  animation-delay: var(--d, 0ms);
+}
+.rise {
+  animation: rise var(--dur-slow) var(--ease-survey) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Lines of a heading revealed one by one. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-up var(--dur-slow) var(--ease-survey) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Image that zooms gently when its link is hovered or focused. */
+.zoom-frame {
+  overflow: hidden;
+}
+.zoom-frame img,
+.zoom-frame svg {
+  transition: transform 1.2s var(--ease-survey);
+}
+.group:hover .zoom-frame img,
+.group:focus-within .zoom-frame img {
+  transform: scale(1.04);
+}
+
+/* Arrow that nudges forward with its link. */
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-survey);
+}
+.group:hover .arrow,
+a:hover > .arrow,
+a:focus-visible > .arrow {
+  transform: translateX(0.3em);
+}
+
+/* Vertical surfaces. */
+.surface-greens {
+  background: rgb(var(--field));
+  color: rgb(var(--paper));
+}
+.surface-tech {
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+}
+.surface-infra {
+  background: rgb(var(--sand));
+  color: rgb(var(--graphite));
+}
+.on-ink :focus-visible {
+  outline-color: rgb(var(--signal));
+}
+
+/* Infra: drafting marks. A fine grid and a dimension line. */
+.drafting {
+  background-image:
+    linear-gradient(rgb(var(--graphite) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--graphite) / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.dimension {
+  position: relative;
+  height: 1px;
+  background: currentColor;
+}
+.dimension::before,
+.dimension::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: currentColor;
+}
+.dimension::before {
+  left: 0;
+}
+.dimension::after {
+  right: 0;
+}
+
+/* Tech grid: nodes breathe in sequence; links draw once. */
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.grid-node {
+  animation: node-pulse 4.8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.grid-link {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plan-draw 2.4s var(--ease-draw) forwards;
+  animation-delay: var(--d, 0.4s);
+}
+
+/* Approach: a rule that fills as each step comes into view. */
+.step-rule {
+  position: relative;
+  height: 1px;
+  background: rgb(var(--line-dark));
+}
+.step-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--rice));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-survey) var(--reveal-delay, 0ms);
+}
+.is-visible .step-rule::after,
+.no-js .step-rule::after {
+  transform: scaleX(1);
+}
+
+/* Product index: the detail pane changes without a hard cut. */
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.pane-in {
+  animation: pane-in 0.5s var(--ease-survey) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -278,6 +523,14 @@
     opacity: 1;
     transform: none;
   }
+  .shutter,
+  .line-mask > span {
+    clip-path: none;
+    transform: none;
+  }
+  .grid-link {
+    stroke-dashoffset: 0;
+  }
 }
 
 @media print {
@@ -285,4 +538,7 @@
   footer {
     display: none;
   }
+}
+.line-mask > span {
+  text-wrap: balance;
 }

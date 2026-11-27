@@ -10,10 +10,10 @@ export const company = {
   name: 'Kaimur Valley Innovations',
   legalName: 'Kaimur Valley Innovations Pvt. Ltd.',
   shortName: 'KVI',
-  tagline: 'Building the Future of Farming.',
-  positioning: 'An integrated farm development and agritech company',
+  tagline: 'Land. Code. Structure.',
+  positioning: 'A company building across agriculture, technology and infrastructure',
   summary:
-    'Kaimur Valley Innovations (KVI) is an integrated farm development and agritech company. We combine agricultural operations, digital technology and farm infrastructure to build productive agricultural businesses.',
+    'Kaimur Valley Innovations (KVI) builds businesses across agriculture, software and infrastructure. KVI Greens, KVI Tech and KVI Infra are three disciplines of one company, working from the same ground.',
   email: 'kaimurvalleyinnovations@gmail.com',
   phone: '+91 87559 48184',
   phoneE164: '+918755948184',
@@ -77,3 +77,27 @@ export const rooted = {
 
 export const photoNote =
   'Photographs and site plans on this website are illustrative. They do not depict KVI projects unless stated.'
+
+// How KVI builds, in any of the three verticals. A method, not a record of
+// results: no outcomes, timelines or figures are implied.
+export const approach = [
+  { no: '01', title: 'Identify', body: 'Start from a real problem on the ground: a farm, a business or a site that is not working as it could.' },
+  { no: '02', title: 'Research', body: 'Study the operation, the land or the workflow before deciding what to build.' },
+  { no: '03', title: 'Design', body: 'Set out the plan, the structure or the software around how the work is actually done.' },
+  { no: '04', title: 'Build', body: 'Develop it: infrastructure on site, products in code, operations on the farm.' },
+  { no: '05', title: 'Operate', body: 'Run what has been built, and keep the records that show whether it works.' },
+  { no: '06', title: 'Grow', body: 'Improve it, add value, and carry what works into the next venture.' },
+]
+
+// Long-term directions. Stated as direction, not as current operations.
+export const vision = [
+  { title: 'Rural and agricultural development', vertical: 'greens' },
+  { title: 'Digital systems for real operations', vertical: 'tech' },
+  { title: 'Business automation', vertical: 'tech' },
+  { title: 'Land and infrastructure', vertical: 'infra' },
+  { title: 'Product innovation', vertical: 'tech' },
+  { title: 'Sustainable business development', vertical: 'greens' },
+]
+
+export const visionNote =
+  'These are the directions KVI is building towards over the long term. They describe intent, not operations or results today.'

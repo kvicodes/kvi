@@ -5,23 +5,20 @@ import { verticals } from './verticals.js'
 export const primaryNav = [
   { label: 'About', to: '/about' },
   {
-    label: 'Businesses',
-    children: verticals.map((v) => ({ label: v.name, to: v.to, note: v.role })),
+    label: 'Verticals',
+    children: verticals.map((v) => ({ id: v.id, label: v.name, to: v.to, note: v.role, material: v.material, tagline: v.tagline })),
   },
   { label: 'Products', to: '/products' },
-  { label: 'Innovation', to: '/innovation' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Innovation', to: '/innovation' },
 ]
 
 export const footerNav = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Greens', to: '/greens' },
-  { label: 'Tech', to: '/tech' },
-  { label: 'Infra', to: '/infra' },
-  { label: 'Products', to: '/products' },
+  { label: 'About KVI', to: '/about' },
   { label: 'Innovation', to: '/innovation' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Contact', to: '/contact' },
 ]
 

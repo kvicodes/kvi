@@ -31,12 +31,13 @@ export const contactPath = (enquiry, extra = {}) => {
   return `/contact?${params.toString()}#enquiry`
 }
 
+// Kinds of collaboration KVI invites. Each opens the form with the matching
+// enquiry type. These are invitations, not a list of existing partners.
 export const partnerAudiences = [
-  { title: 'Farm owners', enquiry: 'farm-development' },
-  { title: 'Agricultural entrepreneurs', enquiry: 'agri-partnership' },
-  { title: 'Partner farmers', enquiry: 'agri-partnership' },
-  { title: 'Technology partners', enquiry: 'technology' },
-  { title: 'Infrastructure partners', enquiry: 'infrastructure' },
-  { title: 'Agricultural product distributors', enquiry: 'product-partnership' },
-  { title: 'Carbon project stakeholders', enquiry: 'agri-partnership' },
+  { title: 'Business collaboration', note: 'Ventures and joint work across the group', enquiry: 'general' },
+  { title: 'Technology partnerships', note: 'Software, ERP and automation', enquiry: 'technology' },
+  { title: 'Product enquiries', note: 'KVI Tech products and Mokari Gobindbhog Rice', enquiry: 'product-partnership' },
+  { title: 'Agricultural initiatives', note: 'Farm partnerships and development', enquiry: 'agri-partnership' },
+  { title: 'Infrastructure opportunities', note: 'Land, structures and site systems', enquiry: 'infrastructure' },
+  { title: 'Project discussions', note: 'A farm, a site or a system to plan', enquiry: 'farm-development' },
 ]
