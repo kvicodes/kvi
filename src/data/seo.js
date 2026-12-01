@@ -7,43 +7,43 @@ export const seo = {
     path: '/',
     title: '',
     description:
-      'Kaimur Valley Innovations builds businesses across agriculture, software and infrastructure: KVI Greens, KVI Tech and KVI Infra, three disciplines of one company.',
+      'KVI is a farm company from Kaimur, India. We grow on our own land, build farm infrastructure and write the software that runs it, then offer what works to other farms and businesses.',
   },
   about: {
     path: '/about',
     title: 'About KVI',
     description:
-      'Kaimur Valley Innovations began in agriculture and builds across software and infrastructure. Read our vision, mission and how KVI Greens, KVI Tech and KVI Infra work as one company.',
+      'Kaimur Valley Innovations is a farm company from Kaimur, India. Read our vision and mission, and how KVI Greens, KVI Infra and KVI Tech work the same ground.',
   },
   greens: {
     path: '/greens',
-    title: 'KVI Greens: Integrated Farming and Agribusiness',
+    title: 'KVI Greens: What Our Farm Grows',
     description:
-      'KVI Greens covers farm operations, partner farm development, poultry, aquaculture, horticulture, processing, value addition and agricultural supply chains.',
+      'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project with fish ponds, poultry and field crops in Kaimur, India.',
   },
   tech: {
     path: '/tech',
-    title: 'KVI Tech: Software, ERP Platforms and Automation',
+    title: 'KVI Tech: Software Built on Our Own Farm First',
     description:
-      'KVI Tech builds ERP platforms and digital products, including FarmGrid, BillGrid, CampusGrid, BhattaGrid, ContractorOS and BuildGrid, for agriculture and adjacent industries.',
+      'KVI Tech started with FarmGrid, which manages and operates farms. The same approach now powers BillGrid, CampusGrid, BhattaGrid, ContractorOS and BuildGrid.',
   },
   infra: {
     path: '/infra',
-    title: 'KVI Infra: Farm Architecture and Agricultural Infrastructure',
+    title: 'KVI Infra: Farm Infrastructure',
     description:
-      'KVI Infra plans and develops farm master plans, poultry and livestock structures, aquaculture ponds, polyhouses, irrigation and farm utilities.',
+      'KVI Infra plans and builds farm infrastructure, not general construction: master plans, livestock and poultry structures, ponds, polyhouses, irrigation and farm utilities.',
   },
   projects: {
     path: '/projects',
     title: 'Projects and Initiatives',
     description:
-      'KVI projects and initiatives across agricultural development, technology and farm infrastructure, each with a clear operational, in development, planned or research status.',
+      'Work under way at KVI, on the farm, in farm infrastructure and in software, each with a clear operational, in development, planned or research status.',
   },
   products: {
     path: '/products',
     title: 'Software Products',
     description:
-      'The KVI Tech software portfolio: FarmGrid for farm operations, and products for billing, education, brick kilns, civil contractors, interior design and family finance.',
+      'The KVI Tech software portfolio: FarmGrid for farm operations, and products for billing, schools and colleges, brick kilns, civil contractors, interior design and family finance.',
   },
   innovation: {
     path: '/innovation',
@@ -78,11 +78,11 @@ export const seo = {
   insights: {
     path: '/insights',
     title: 'Insights',
-    description: 'Articles and updates from Kaimur Valley Innovations on agriculture, technology and infrastructure.',
+    description: 'Articles and updates from the KVI farm in Kaimur, India.',
     robots: 'noindex, follow',
   },
 }
 
 export const BASE_TITLE = 'Kaimur Valley Innovations'
-export const HOME_TITLE = `${BASE_TITLE} | Agriculture, Technology and Infrastructure`
+export const HOME_TITLE = `${BASE_TITLE} | A farm company from Kaimur, India`
 export const fullTitle = (title) => (title ? `${title} | ${BASE_TITLE}` : HOME_TITLE)

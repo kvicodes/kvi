@@ -2,8 +2,12 @@ import { Link } from 'react-router-dom'
 import useReveal from '../lib/useReveal.js'
 import { statuses } from '../data/projects.js'
 
-/** Link or button with the site's flat button treatment. */
-export function Button({ to, href, variant = 'solid-dark', external, className = '', children, ...rest }) {
+/**
+ * Pill button, as a router link (`to`), an anchor (`href`) or a <button>.
+ * Variants: primary (forest), secondary (ink outline), and for ink or forest
+ * backgrounds, light and secondary-light.
+ */
+export function Button({ to, href, variant = 'primary', external, className = '', children, ...rest }) {
   const cls = `btn btn-${variant} ${className}`
   if (to) return <Link to={to} className={cls} {...rest}>{children}</Link>
   if (href) {
@@ -13,11 +17,16 @@ export function Button({ to, href, variant = 'solid-dark', external, className =
   return <button className={cls} {...rest}>{children}</button>
 }
 
-export function TextLink({ to, href, external, className = '', children }) {
+export function TextLink({ to, href, external, className = '', children, arrow = false }) {
   const cls = `tlink ${className}`
-  if (to) return <Link to={to} className={cls}>{children}</Link>
+  const body = arrow ? <>{children}<span aria-hidden="true" className="arrow ml-1.5">→</span></> : children
+  if (to) return <Link to={to} className={cls}>{body}</Link>
   const ext = external ? { target: '_blank', rel: 'noreferrer noopener' } : {}
-  return <a href={href} className={cls} {...ext}>{children}</a>
+  return <a href={href} className={cls} {...ext}>{body}</a>
+}
+
+export function Eyebrow({ as: Tag = 'p', className = '', children }) {
+  return <Tag className={`eyebrow ${className}`}>{children}</Tag>
 }
 
 export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
@@ -30,8 +39,8 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 }
 
 /**
- * The verticals' small signs, one drawing language each: Greens is filled
- * ground, Tech is points in a grid, Infra is drawn line.
+ * The verticals' small signs: Greens is filled ground, Infra is drawn line,
+ * Tech is points in a grid.
  */
 export function VerticalMark({ id, size = 22, className = '' }) {
   return (
@@ -60,15 +69,15 @@ export function VerticalMark({ id, size = 22, className = '' }) {
 }
 
 const STATUS_STYLE = {
-  operational: 'bg-olive text-paper',
-  development: 'bg-sage/50 text-graphite',
-  planned: 'shadow-[inset_0_0_0_1px_rgb(var(--graphite)/0.4)] text-graphite',
-  research: 'shadow-[inset_0_0_0_1px_rgb(var(--graphite)/0.4)] text-graphite border-dashed',
+  operational: 'bg-forest text-paper',
+  development: 'bg-gold-light text-ink',
+  planned: 'border border-ink/50 text-ink',
+  research: 'border border-dashed border-ink/50 text-ink',
 }
 
 export function StatusLabel({ status, className = '' }) {
   return (
-    <span className={`inline-block rounded px-2.5 py-1 text-sm font-medium ${STATUS_STYLE[status]} ${className}`}>
+    <span className={`inline-block rounded-full px-3 py-1 text-sm font-medium ${STATUS_STYLE[status]} ${className}`}>
       {statuses[status].label}
     </span>
   )

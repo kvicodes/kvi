@@ -1,100 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
-import { VerticalMark } from './ui.jsx'
 import { company, whatsappUrl } from '../data/company.js'
-import { hasDarkTop, primaryNav } from '../data/navigation.js'
+import { ui } from '../data/content.js'
+import { navCta, primaryNav } from '../data/navigation.js'
 
-const NAV_LINK =
-  'relative py-2 text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300'
+const LINK =
+  'inline-flex min-h-[44px] items-center text-[15px] font-medium text-ink underline-offset-[6px] decoration-1 hover:underline'
 
-const ACCENT = { greens: 'text-olive', tech: 'text-graphite', infra: 'text-copper' }
-
-/**
- * "Verticals" disclosure menu (desktop). A button toggles a list of real
- * links; hover also opens it, Escape closes it and returns focus to the button,
- * and focus leaving the group closes it. Items are not rendered while closed,
- * so keyboard users never tab into hidden links.
- */
-function VerticalsMenu({ item, pathname }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-  const button = useRef(null)
-  const active = item.children.some((c) => pathname === c.to)
-  const [seen, setSeen] = useState(pathname)
-  if (seen !== pathname) {
-    setSeen(pathname)
-    setOpen(false)
+function NavItem({ item, onClick, className }) {
+  // In-page anchors (/#model) are plain links: NavLink would mark them active
+  // on every visit to the homepage.
+  if (item.hash) {
+    return <Link to={item.to} onClick={onClick} className={className}>{item.label}</Link>
   }
   return (
-    <div
-      ref={ref}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={(e) => !ref.current.contains(e.relatedTarget) && setOpen(false)}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) {
-          setOpen(false)
-          button.current.focus()
-        }
-      }}
+    <NavLink
+      to={item.to}
+      end={item.to === '/'}
+      onClick={onClick}
+      className={({ isActive }) => `${className} ${isActive ? 'underline' : ''}`}
     >
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls="verticals-menu"
-        onClick={() => setOpen((o) => !o)}
-        className={`${NAV_LINK} inline-flex items-center gap-1.5 ${active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`}
-      >
-        {item.label}
-        <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
-          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
-      </button>
-      {open && (
-        <div className="absolute left-1/2 top-full z-50 w-[min(46rem,calc(100vw-4rem))] -translate-x-1/2 pt-3">
-          <ul id="verticals-menu" className="pane-in grid grid-cols-3 border border-line bg-paper text-graphite shadow-lift">
-            {item.children.map((c) => (
-              <li key={c.to} className="border-r border-line last:border-r-0">
-                <Link to={c.to} className="group block h-full p-6 transition-colors duration-300 hover:bg-stone focus-visible:bg-stone">
-                  <span className={`label flex items-center gap-2 ${ACCENT[c.id]}`}>
-                    <VerticalMark id={c.id} size={14} />
-                    {c.material}
-                  </span>
-                  <span className="mt-4 block font-serif text-[1.75rem] leading-none">{c.label}</span>
-                  <span className="mt-3 block text-sm text-muted">{c.tagline}</span>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
-                    Explore <span aria-hidden="true" className="arrow">→</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
+      {item.label}
+    </NavLink>
   )
 }
 
 /**
- * Header. Transparent over each page's first screen, then a solid paper bar
- * once scrolled. Below `lg` it becomes a full-screen menu that stays mounted,
- * so the close is animated and focus cannot reach it while closed (`inert`).
+ * Sticky header on paper with a hairline underneath. Below `lg` the links
+ * move into a full-screen menu that stays mounted, so focus cannot reach it
+ * while closed (`inert`).
  */
 export default function Nav() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40)
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
 
   // Route change closes the menu (state adjusted during render).
   const [seen, setSeen] = useState(pathname)
@@ -113,42 +53,31 @@ export default function Nav() {
     }
   }, [open])
 
-  const light = !scrolled && hasDarkTop(pathname)
-  const text = light ? 'text-paper' : 'text-graphite'
+  const close = () => setOpen(false)
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'bg-paper/95 shadow-rule' : 'bg-transparent'}`}
-      >
-        <div className="shell flex h-[4.5rem] items-center justify-between">
-          <Logo tone={light ? 'light' : 'dark'} />
+      <header className="sticky top-0 z-40 border-b border-line bg-paper">
+        <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
+          <Logo />
 
-          <nav aria-label="Primary" className={`hidden items-center gap-7 xl:gap-9 lg:flex ${text}`}>
-            {primaryNav.map((item) =>
-              item.children ? (
-                <VerticalsMenu key={item.label} item={item} pathname={pathname} />
-              ) : (
-                <NavLink key={item.to} to={item.to} className={({ isActive }) => `${NAV_LINK} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`}>
-                  {item.label}
-                </NavLink>
-              ),
-            )}
-            <Link to="/contact" className={`btn min-h-[2.5rem] px-5 text-[15px] ${light ? 'btn-solid-light' : 'btn-solid-dark'}`}>
-              Contact <span aria-hidden="true" className="arrow ml-2">→</span>
-            </Link>
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            {primaryNav.map((item) => (
+              <NavItem key={item.to} item={item} className={LINK} />
+            ))}
+            <Link to={navCta.to} className="btn btn-primary">{navCta.label}</Link>
           </nav>
 
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
+            aria-label={ui.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className={`-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] lg:hidden ${text}`}
+            className="-mr-2 flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] text-ink lg:hidden"
           >
-            <span className="h-px w-6 bg-current" />
-            <span className="h-px w-6 bg-current" />
+            <span className="h-[1.5px] w-6 bg-current" />
+            <span className="h-[1.5px] w-6 bg-current" />
           </button>
         </div>
       </header>
@@ -158,45 +87,32 @@ export default function Nav() {
           id="mobile-menu"
           aria-hidden={!open}
           inert={!open}
-          className={`on-dark fixed inset-0 z-50 flex flex-col overflow-y-auto bg-field text-paper transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+          className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper text-ink transition-opacity duration-200 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         >
-          <div className="shell flex h-[4.5rem] shrink-0 items-center justify-between">
-            <Logo tone="light" onClick={() => setOpen(false)} />
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="-mr-2 flex h-11 w-11 items-center justify-center">
+          <div className="shell flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line">
+            <Logo onClick={close} />
+            <button type="button" onClick={close} aria-label={ui.closeMenu} className="-mr-2 flex h-11 w-11 items-center justify-center">
               <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-                <path d="M3 3L17 17M17 3L3 17" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M3 3L17 17M17 3L3 17" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </button>
           </div>
-          <nav aria-label="Mobile" className="shell mt-6 flex flex-1 flex-col">
-            <ul>
-              {[{ label: 'Home', to: '/' }, ...primaryNav, { label: 'Contact', to: '/contact' }].map((item) => (
-                <li key={item.label} className="border-t border-line-dark">
-                  {item.children ? (
-                    <>
-                      <p className="py-3 font-serif text-[2.4rem] leading-tight">{item.label}</p>
-                      <ul className="pb-3 pl-4">
-                        {item.children.map((c) => (
-                          <li key={c.to}>
-                            <NavLink to={c.to} onClick={() => setOpen(false)} className="flex min-h-11 items-baseline justify-between py-2 text-xl">
-                              {c.label}
-                              <span className="label font-sans text-sage">{c.material}</span>
-                            </NavLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <NavLink to={item.to} onClick={() => setOpen(false)} end={item.to === '/'} className="flex items-baseline justify-between py-3 font-serif text-[2.4rem] leading-tight">
-                      {item.label}
-                    </NavLink>
-                  )}
+          <nav aria-label="Mobile" className="shell mt-4 flex flex-1 flex-col">
+            <ul className="ruled">
+              {[{ label: ui.home, to: '/' }, ...primaryNav].map((item) => (
+                <li key={item.to}>
+                  <NavItem
+                    item={item}
+                    onClick={close}
+                    className="flex min-h-[56px] items-center font-serif text-[30px] leading-tight decoration-2 underline-offset-[6px]"
+                  />
                 </li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 py-8 text-base text-sage">
-              <a href={`tel:${company.phoneE164}`}>{company.phone}</a>
-              <a href={whatsappUrl} target="_blank" rel="noreferrer noopener">WhatsApp</a>
+            <Link to={navCta.to} onClick={close} className="btn btn-primary mt-8 self-start">{navCta.label}</Link>
+            <div className="mt-auto flex flex-wrap gap-x-6 py-8 text-base text-muted">
+              <a href={`tel:${company.phoneE164}`} className="inline-flex min-h-[44px] items-center">{company.phone}</a>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-[44px] items-center">{ui.whatsapp}</a>
             </div>
           </nav>
         </div>,

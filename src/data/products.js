@@ -23,7 +23,7 @@ export const allProducts = [
     category: 'Farm operations & management',
     sector: 'Agriculture',
     summary:
-      'One configurable system for running diversified farms — units, activities, inventory, labour, finance and production records.',
+      'Manages and operates farms in one configurable system: units, activities, inventory, labour, finance and production records.',
     audience:
       'Farm owners and farm businesses running crops, orchards, dairy, poultry, aquaculture, mushroom or other operations.',
     intro:
@@ -90,10 +90,10 @@ export const allProducts = [
     category: 'Education & campus management',
     sector: 'Education',
     summary:
-      'An operational ERP for colleges and higher-education institutions.',
-    audience: 'Colleges and higher-education institutions.',
+      'An operational ERP for schools and colleges: students, staff, attendance, fees and accounts.',
+    audience: 'Schools and colleges. An institute registers as either a school or a college.',
     intro:
-      'CampusGrid runs the operational core of a college: students and staff, the academic structure, attendance, fees and a full accounting ledger — with reports and exports for administrators.',
+      'CampusGrid runs the operational core of a school or college: students and staff, the academic structure, attendance, fees and a full accounting ledger — with reports and exports for administrators.',
     modules: [
       'Students, faculty, staff, users and roles',
       'Departments, programmes, semesters, subjects, sections and timetable',

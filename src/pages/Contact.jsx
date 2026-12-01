@@ -1,35 +1,35 @@
 import ContactForm from '../components/ContactForm.jsx'
-import { company, whatsappUrl } from '../data/company.js'
+import { company, contactPage, ui, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
 export default function Contact() {
   useDocumentMeta(seo.contact)
   return (
-    <section className="band bg-stone pt-32 lg:pt-40">
+    <section className="band bg-paper-2">
       <div className="shell grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h1 className="display display-l">Start a conversation.</h1>
-          <p className="lede mt-6 max-w-[34ch]">Tell us about your farm, project or idea, and we will reply by email or phone.</p>
-          <dl className="mt-10 space-y-5">
-            <div>
-              <dt className="text-sm text-muted">Email</dt>
-              <dd><a href={`mailto:${company.email}`} className="tlink break-all">{company.email}</a></dd>
+          <h1 className="h1">{contactPage.title}</h1>
+          <p className="lead mt-6 max-w-[34ch]">{contactPage.lead}</p>
+          <dl className="ruled mt-10">
+            <div className="py-4">
+              <dt className="eyebrow">{contactPage.email}</dt>
+              <dd className="mt-1"><a href={`mailto:${company.email}`} className="tlink inline-flex min-h-[44px] items-center break-all">{company.email}</a></dd>
             </div>
-            <div>
-              <dt className="text-sm text-muted">Phone and WhatsApp</dt>
-              <dd>
-                <a href={`tel:${company.phoneE164}`} className="tlink">{company.phone}</a>
-                <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink ml-4">WhatsApp</a>
+            <div className="py-4">
+              <dt className="eyebrow">{contactPage.phone}</dt>
+              <dd className="mt-1 flex flex-wrap gap-x-5">
+                <a href={`tel:${company.phoneE164}`} className="tlink inline-flex min-h-[44px] items-center">{company.phone}</a>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center">{ui.whatsapp}</a>
               </dd>
             </div>
-            <div>
-              <dt className="text-sm text-muted">Company</dt>
-              <dd>{company.legalName}, {company.origin}, {company.region}</dd>
+            <div className="py-4">
+              <dt className="eyebrow">{contactPage.companyLabel}</dt>
+              <dd className="mt-2 text-ink">{company.legalName}, {company.origin}, {company.region}</dd>
             </div>
           </dl>
         </div>
-        <div id="enquiry" className="scroll-mt-28 bg-paper p-5 sm:p-8 lg:col-span-6 lg:col-start-7 lg:p-12">
+        <div id="enquiry" className="scroll-mt-24 rounded-img border border-line bg-paper p-5 sm:p-8 lg:col-span-6 lg:col-start-7 lg:p-12">
           <ContactForm />
         </div>
       </div>

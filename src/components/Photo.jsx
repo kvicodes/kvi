@@ -73,7 +73,7 @@ export default function Photo({ slot, sizes = '100vw', className = '', eager = f
   const large = fileFor(slot, 1920)
 
   return (
-    <div className={`overflow-hidden bg-stone ${className}`}>
+    <div className={`overflow-hidden bg-paper-2 ${className}`}>
       {small ? (
         <img
           src={small}
@@ -119,7 +119,7 @@ export function FieldFilm({ className = '' }) {
   }
 
   return (
-    <div className={`relative overflow-hidden bg-field ${className}`}>
+    <div className={`relative overflow-hidden bg-ink ${className}`}>
       <video
         ref={ref}
         src={url}
@@ -133,7 +133,7 @@ export function FieldFilm({ className = '' }) {
         onPause={() => setPlaying(false)}
         className="photo h-full w-full object-cover"
       />
-      <button type="button" onClick={toggle} className="btn btn-solid-light absolute bottom-4 right-4 min-h-[2.5rem] px-4 text-sm">
+      <button type="button" onClick={toggle} className="btn btn-light absolute bottom-4 right-4 text-sm">
         {playing ? 'Pause film' : 'Play film'}
       </button>
     </div>

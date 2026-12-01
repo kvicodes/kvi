@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { PageHero, Partnerships, ProjectEntry, StatusKey } from '../components/shared.jsx'
-import { projects } from '../data/projects.js'
-import { verticals } from '../data/verticals.js'
+import { projects, projectsPage, verticals } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
-const FILTERS = [{ id: 'all', name: 'All' }, ...verticals]
+const FILTERS = [{ id: 'all', name: projectsPage.all }, ...verticals]
 
 export default function Projects() {
   useDocumentMeta(seo.projects)
@@ -14,30 +13,27 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero
-        title="Our work. Our initiatives. Our direction."
-        lede="Each entry carries a status, so it is always clear what runs today and what is still ahead."
-      />
-      <section className="band-sm">
+      <PageHero title={projectsPage.title} lede={projectsPage.lead} />
+      <section className="band">
         <div className="shell">
           <StatusKey />
-          <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filter by vertical">
+          <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label={projectsPage.filterLabel}>
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
-                className={`btn min-h-[2.5rem] px-4 text-[15px] ${filter === f.id ? 'btn-solid-dark' : 'btn-line-dark'}`}
+                className={`btn !px-5 !py-2.5 text-[15px] ${filter === f.id ? 'btn-primary' : 'btn-secondary'}`}
               >
                 {f.name}
               </button>
             ))}
           </div>
-          <div className="mt-8 border-b border-line">
+          <div className="ruled mt-8">
             {shown.map((p) => <ProjectEntry key={p.slug} project={p} />)}
           </div>
-          <p className="small mt-6 max-w-prose text-muted">Completed farm and infrastructure projects will be added here, with locations and photographs, as they are delivered.</p>
+          <p className="small mt-6 max-w-prose text-muted">{projectsPage.note}</p>
         </div>
       </section>
       <Partnerships />

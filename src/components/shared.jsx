@@ -1,62 +1,34 @@
 import { Link } from 'react-router-dom'
-import { Button, StatusLabel, TextLink, VerticalMark } from './ui.jsx'
-import { adjacentProducts, hasPage, productPath } from '../data/products.js'
-import { partnerAudiences, contactPath } from '../data/contact.js'
-import { statuses } from '../data/projects.js'
-import { verticalById } from '../data/verticals.js'
-import { company, whatsappUrl } from '../data/company.js'
-
-const HERO_TONE = {
-  dark: { cls: 'on-dark bg-field text-paper', fade: 'var(--field)', soft: 'text-sage' },
-  ink: { cls: 'on-dark on-ink bg-ink text-paper', fade: 'var(--ink)', soft: 'text-sage' },
-  light: { cls: 'bg-stone text-graphite', fade: 'var(--stone)', soft: 'text-muted' },
-  sand: { cls: 'surface-infra drafting', fade: 'var(--sand)', soft: 'text-muted' },
-}
+import { Button, Eyebrow, StatusLabel, TextLink, VerticalMark } from './ui.jsx'
+import {
+  adjacentProducts,
+  company,
+  contactPath,
+  hasPage,
+  partnerAudiences,
+  partnerships,
+  productPath,
+  statuses,
+  ui,
+  verticalById,
+  whatsappUrl,
+} from '../data/content.js'
 
 /**
- * First screen of every internal page. `art` sits behind the text, or beside
- * it when `side` is set (a right-hand panel on desktop, a band on phones).
+ * First screen of every internal page: eyebrow, H1 and lead on paper. With
+ * `art`, a picture sits beside the text on desktop and below it on phones.
  */
-export function PageHero({ title, lede, art, tone = 'dark', side = false, eyebrow, children }) {
-  const t = HERO_TONE[tone]
-  if (side && art) {
-    return (
-      <section className={`relative overflow-hidden ${t.cls}`}>
-        <div className="grid min-h-[78svh] lg:grid-cols-12">
-          <div className="relative h-[42svh] lg:order-2 lg:col-span-6 lg:h-auto">
-            <div className="shutter absolute inset-0">{art}</div>
-            {/* Keeps the fixed header legible over the picture. */}
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(rgb(${t.fade} / 0.9), rgb(${t.fade} / 0))` }} />
-          </div>
-          <div className="shell flex flex-col justify-end pb-12 pt-10 lg:order-1 lg:col-span-6 lg:max-w-none lg:pb-20 lg:pt-36 lg:pr-12">
-            {eyebrow && <div className={`rise mb-5 flex items-center gap-3 text-base ${t.soft}`}>{eyebrow}</div>}
-            <h1 className="display display-l max-w-[11em]">
-              <span className="line-mask"><span style={{ '--d': '150ms' }}>{title}</span></span>
-            </h1>
-            {lede && <p className="lede rise mt-6 max-w-[42ch]" style={{ '--d': '450ms' }}>{lede}</p>}
-            {children}
-          </div>
-        </div>
-      </section>
-    )
-  }
+export function PageHero({ title, lede, art, eyebrow, children }) {
   return (
-    <section className={`relative overflow-hidden ${t.cls}`}>
-      {art && <div className="absolute inset-0">{art}</div>}
-      {art && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(0deg, rgb(${t.fade}) 12%, rgb(${t.fade} / 0.72) 55%, rgb(${t.fade} / 0.3) 100%)` }}
-        />
-      )}
-      <div className="shell relative flex min-h-[72svh] flex-col justify-end pb-12 pt-32 lg:min-h-[78svh] lg:pb-20">
-        {eyebrow && <div className={`rise mb-5 flex items-center gap-3 text-base ${t.soft}`}>{eyebrow}</div>}
-        <h1 className="display display-l max-w-[13em]">
-          <span className="line-mask"><span style={{ '--d': '150ms' }}>{title}</span></span>
-        </h1>
-        {lede && <p className="lede rise mt-6 max-w-[46ch]" style={{ '--d': '450ms' }}>{lede}</p>}
-        {children}
+    <section className="border-b border-line">
+      <div className={`shell grid gap-10 pb-16 pt-14 md:pb-20 md:pt-20 ${art ? 'lg:grid-cols-12 lg:items-end' : ''}`}>
+        <div className={art ? 'lg:col-span-6' : 'max-w-[52rem]'}>
+          {eyebrow && <div className="mb-6">{eyebrow}</div>}
+          <h1 className="h1 text-balance">{title}</h1>
+          {lede && <p className="lead mt-6 max-w-[44ch]">{lede}</p>}
+          {children}
+        </div>
+        {art && <div className="lg:col-span-6">{art}</div>}
       </div>
     </section>
   )
@@ -65,10 +37,10 @@ export function PageHero({ title, lede, art, tone = 'dark', side = false, eyebro
 export function VerticalEyebrow({ id }) {
   const v = verticalById(id)
   return (
-    <>
-      <VerticalMark id={id} size={18} />
-      <span>{v.name}: {v.category}</span>
-    </>
+    <Eyebrow className="flex items-center gap-2.5">
+      <VerticalMark id={id} size={14} className="text-forest" />
+      <span>{v.name}</span>
+    </Eyebrow>
   )
 }
 
@@ -76,10 +48,10 @@ export function VerticalEyebrow({ id }) {
 export function ProjectEntry({ project }) {
   const v = verticalById(project.vertical)
   return (
-    <article className="grid gap-x-8 gap-y-3 border-t border-line py-8 lg:grid-cols-12 lg:py-10">
+    <article className="grid gap-x-8 gap-y-3 py-8 lg:grid-cols-12">
       <div className="lg:col-span-5">
         <StatusLabel status={project.status} />
-        <h3 className="title mt-4">{project.title}</h3>
+        <h3 className="h3 mt-4">{project.title}</h3>
       </div>
       <div className="lg:col-span-4">
         <p>{project.description}</p>
@@ -87,14 +59,14 @@ export function ProjectEntry({ project }) {
         {project.images?.length > 0 && (
           <div className="mt-4 grid grid-cols-2 gap-2">
             {project.images.map((img) => (
-              <img key={img.src} src={img.src} alt={img.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img key={img.src} src={img.src} alt={img.alt} loading="lazy" className="aspect-[4/3] w-full rounded-img object-cover" />
             ))}
           </div>
         )}
       </div>
       <div className="flex flex-col gap-1 lg:col-span-3 lg:items-end lg:text-right">
         <p className="small text-muted">{project.category}</p>
-        <p className="small inline-flex items-center gap-2 text-muted">
+        <p className="small inline-flex items-center gap-2 font-medium text-gold">
           <VerticalMark id={v.id} size={13} />
           {v.name}
         </p>
@@ -121,24 +93,22 @@ export function StatusKey() {
   )
 }
 
-/** Non-agricultural portfolio, as a table: it is reference information. */
-export function Portfolio({ onDark = false }) {
-  const rule = onDark ? 'border-line-dark' : 'border-line'
-  const soft = onDark ? 'text-sage' : 'text-muted'
+/** Products beyond the farm, as a ruled table: it is reference information. */
+export function Portfolio() {
   return (
-    <ul className={`border-b ${rule}`}>
+    <ul className="ruled">
       {adjacentProducts.map((p) => (
-        <li key={p.id} className={`grid gap-x-6 gap-y-1 border-t py-5 ${rule} lg:grid-cols-12 lg:items-baseline`}>
-          <div className="title lg:col-span-3">
-            {hasPage(p) ? <Link to={productPath(p)} className="hover:underline hover:decoration-1 hover:underline-offset-4">{p.name}</Link> : p.name}
+        <li key={p.id} className="grid gap-x-6 gap-y-1 py-5 lg:grid-cols-12 lg:items-baseline">
+          <div className="h3 lg:col-span-3">
+            {hasPage(p) ? <Link to={productPath(p)} className="underline-offset-4 hover:underline">{p.name}</Link> : p.name}
           </div>
-          <p className={`text-base lg:col-span-3 ${soft}`}>{p.category}</p>
+          <p className="text-base text-muted lg:col-span-3">{p.category}</p>
           <p className="text-base lg:col-span-4">{p.summary}</p>
           <p className="small mt-1 lg:col-span-2 lg:mt-0 lg:text-right">
             {p.listed ? (
-              <a href={p.url} target="_blank" rel="noreferrer noopener" className="tlink" aria-label={`${p.name} website`}>Visit website</a>
+              <a href={p.url} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center" aria-label={`${p.name} website`}>{ui.visitWebsite}</a>
             ) : (
-              <span className={soft}>{p.status === 'development' ? 'In development' : 'Site not currently public'}</span>
+              <span className="text-muted">{p.status === 'development' ? 'In development' : 'Site not currently public'}</span>
             )}
           </p>
         </li>
@@ -149,34 +119,31 @@ export function Portfolio({ onDark = false }) {
 
 export function Partnerships() {
   return (
-    <section id="partner" aria-labelledby="partner-title" className="band bg-stone">
+    <section id="partner" aria-labelledby="partner-title" className="band border-t border-line bg-paper-2">
       <div className="shell grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="label text-muted">Work with KVI</p>
-          <h2 id="partner-title" className="display display-l mt-5 max-w-[9em]">Let's build something that lasts.</h2>
-          <p className="lede mt-8 max-w-[38ch] text-muted">
-            Bring us a farm, a site, a workflow or an idea, and we will tell you plainly whether and how KVI can help.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button to="/contact">Start a Conversation</Button>
-            <Button href={`mailto:${company.email}`} variant="line-dark">Email KVI</Button>
+          <Eyebrow>{partnerships.eyebrow}</Eyebrow>
+          <h2 id="partner-title" className="h2 mt-5 max-w-[12em]">{partnerships.title}</h2>
+          <p className="lead mt-6 max-w-[38ch]">{partnerships.lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact">{partnerships.primary}</Button>
+            <Button href={`mailto:${company.email}`} variant="secondary">{partnerships.secondary}</Button>
           </div>
-          <p className="small mt-6 text-muted">
-            <a href={`tel:${company.phoneE164}`} className="tlink font-normal">{company.phone}</a>
-            <span className="mx-3" aria-hidden="true">/</span>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink font-normal">WhatsApp</a>
+          <p className="small mt-6 flex flex-wrap items-center gap-x-4 text-muted">
+            <a href={`tel:${company.phoneE164}`} className="tlink inline-flex min-h-[44px] items-center font-normal">{company.phone}</a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center font-normal">{ui.whatsapp}</a>
           </p>
         </div>
-        <ul className="lg:col-span-5 lg:col-start-8 lg:pt-2">
+        <ul className="ruled lg:col-span-5 lg:col-start-8 lg:mt-2">
           {partnerAudiences.map((a, i) => (
-            <li key={a.title} className="border-t border-graphite/20 last:border-b">
-              <Link to={contactPath(a.enquiry)} className="group flex items-baseline gap-5 py-4 transition-colors duration-300 hover:text-copper">
-                <span className="small index-no w-6 shrink-0 text-muted">{String(i + 1).padStart(2, '0')}</span>
+            <li key={a.title}>
+              <Link to={contactPath(a.enquiry)} className="flex items-baseline gap-5 py-4 hover:text-forest">
+                <span className="small index-no w-6 shrink-0 font-medium text-gold">{String(i + 1).padStart(2, '0')}</span>
                 <span className="flex-1">
-                  <span className="block text-lg font-medium">{a.title}</span>
+                  <span className="block text-lg font-medium text-ink">{a.title}</span>
                   <span className="small block text-muted">{a.note}</span>
                 </span>
-                <span aria-hidden="true" className="arrow">→</span>
+                <span aria-hidden="true" className="arrow text-ink">→</span>
               </Link>
             </li>
           ))}

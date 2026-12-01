@@ -34,7 +34,7 @@ export const contactPath = (enquiry, extra = {}) => {
 // Kinds of collaboration KVI invites. Each opens the form with the matching
 // enquiry type. These are invitations, not a list of existing partners.
 export const partnerAudiences = [
-  { title: 'Business collaboration', note: 'Ventures and joint work across the group', enquiry: 'general' },
+  { title: 'General enquiries', note: 'Partnerships and collaboration with KVI', enquiry: 'general' },
   { title: 'Technology partnerships', note: 'Software, ERP and automation', enquiry: 'technology' },
   { title: 'Product enquiries', note: 'KVI Tech products and Mokari Gobindbhog Rice', enquiry: 'product-partnership' },
   { title: 'Agricultural initiatives', note: 'Farm partnerships and development', enquiry: 'agri-partnership' },

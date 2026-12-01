@@ -212,44 +212,41 @@ async function interactionChecks(browser) {
 
   await page.goto(BASE + '/', { waitUntil: 'networkidle' })
   const primary = page.getByRole('navigation', { name: 'Primary' })
-  const menuButton = primary.getByRole('button', { name: 'Verticals' })
-  check((await menuButton.getAttribute('aria-expanded')) === 'false' && (await primary.locator('a[href="/greens"]').count()) === 0, 'Verticals menu starts closed with no focusable links', 'Verticals menu is open or leaks links while closed')
-  await menuButton.focus()
-  await page.keyboard.press('Enter')
-  const menuLinks = await primary.locator('#verticals-menu a').count()
-  await page.keyboard.press('Escape')
-  const closedAgain = (await menuButton.getAttribute('aria-expanded')) === 'false'
-  const focusBack = await menuButton.evaluate((el) => el === document.activeElement)
-  check(menuLinks === 3 && closedAgain && focusBack, 'Verticals menu opens from the keyboard (3 verticals), closes on Escape and returns focus', `Verticals menu: ${menuLinks} links, closedAgain=${closedAgain}, focusBack=${focusBack}`)
-  const navItems = (await primary.locator('a, button').allTextContents()).map((t) => t.replace('→', '').trim())
-  check(['About', 'Verticals', 'Products', 'Projects', 'Innovation', 'Contact'].every((n) => navItems.includes(n)), 'primary nav lists all sections', `primary nav: ${navItems.join(' / ')}`)
+  const navItems = (await primary.locator('a, button').allTextContents()).map((t) => t.trim())
+  const wantNav = ['Our farm', 'How we work', 'Products', 'Projects', 'Insights', 'Talk to us']
+  check(wantNav.length === navItems.length && wantNav.every((n, i) => navItems[i] === n), 'primary nav lists the farm-first sections in order', `primary nav: ${navItems.join(' / ')}`)
+  const navHrefs = await primary.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+  check(navHrefs.join(' ') === '/greens /#model /products /projects /insights /contact', 'primary nav links go to the right pages', `primary nav hrefs: ${navHrefs.join(' ')}`)
 
   // Every briefed homepage headline, in order.
   const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['one company. three disciplines.', 'three verticals.', 'software in use today.', 'from idea to operation.', 'work under way.', 'built from kaimur, for the long term.', "let's build something that lasts."]
+  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
   check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
+  const h1 = (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim()
+  check(h1 === 'It starts on the farm.', 'homepage H1 is "It starts on the farm."', `homepage h1: ${h1}`)
 
-  // Hero: three panels link into the three verticals.
-  const panels = await page.locator('main section').first().locator('a[href="/greens"], a[href="/tech"], a[href="/infra"]').count()
-  check(panels === 3, 'hero panels link to Greens, Tech and Infra', `hero vertical panels: ${panels}`)
+  // Model: Grow, Build, Run, Offer, in the Greens -> Infra -> Tech order.
+  const model = await page.locator('#model ol a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+  check(model.join(' ') === '/greens /infra /tech /products', 'model columns link Greens, Infra, Tech, then products', `model links: ${model.join(' ')}`)
 
-  await page.getByRole('link', { name: 'Explore the Verticals' }).click()
+  await page.getByRole('link', { name: 'See how we work' }).click()
   await page.waitForTimeout(1400)
   const inView = await page.evaluate(() => {
-    const r = document.getElementById('verticals')?.getBoundingClientRect()
+    const r = document.getElementById('model')?.getBoundingClientRect()
     return Boolean(r) && r.top < innerHeight && r.bottom > 0
   })
-  check(inView, 'hero "Explore the Verticals" scrolls to #verticals', '#verticals not in view after hero CTA')
+  check(inView, 'hero "See how we work" scrolls to #model', '#model not in view after hero CTA')
 
-  // Product index: choosing a product updates the detail pane; statuses are true.
-  await page.locator('#products button', { hasText: 'BillGrid' }).hover()
-  await page.waitForTimeout(300)
-  const pane = await page.locator('#products .sticky').innerText()
-  check(/Billing, inventory & accounting/.test(pane) && /Operational/.test(pane), 'product index shows BillGrid details on hover', `product pane: ${pane.slice(0, 120)}`)
-  await page.locator('#products button', { hasText: 'AthletixGrid' }).hover()
-  await page.waitForTimeout(300)
-  const dev = await page.locator('#products .sticky').innerText()
-  check(/In Development/.test(dev) && !/Visit website/.test(dev), 'AthletixGrid shows In Development with no website link', `AthletixGrid pane: ${dev.slice(0, 120)}`)
+  // KVI Tech band: FarmGrid featured, the rest linked to their pages (FamGrid to its site).
+  const techLinks = await page.locator('section[aria-labelledby="tech-title"] a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+  const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', 'https://famgrid.kvinnovations.in/']
+  check(wantTech.every((h, i) => techLinks[i] === h), 'KVI Tech band links FarmGrid and every product', `tech band links: ${techLinks.join(' ')}`)
+
+  // Work under way: existing project statuses, unchanged.
+  const work = await page.locator('section[aria-labelledby="work-title"] li').allInnerTexts()
+  const statusOk = [/Kaimur Farms[\s\S]*In Development/, /Mokari Gobindbhog Rice[\s\S]*In Development/, /FarmGrid[\s\S]*Operational/, /Partner farm development model[\s\S]*In Development/, /Integrated farm infrastructure practice[\s\S]*In Development/]
+    .every((re, i) => re.test(work[i] || ''))
+  check(work.length === 5 && statusOk, 'work under way shows Kaimur Farms and four more projects with their recorded statuses', `work rows: ${work.join(' | ')}`)
 
   // Mokari Gobindbhog Rice facts.
   await page.goto(BASE + '/greens', { waitUntil: 'networkidle' })
@@ -275,7 +272,7 @@ async function interactionChecks(browser) {
   const before = await page.locator('main article').count()
   await page.getByRole('button', { name: 'KVI Tech' }).click()
   const after = await page.locator('main article').count()
-  check(before === 6 && after === 2, 'projects filter narrows 6 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
+  check(before === 7 && after === 2, 'projects filter narrows 7 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
 
   // Portfolio: BuildGrid has a product page; FamGrid links only to its live site.
   await page.goto(BASE + '/tech', { waitUntil: 'networkidle' })

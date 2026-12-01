@@ -3,251 +3,220 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   KVI design tokens. RGB triplets, consumed by Tailwind as
+   KVI "Field Journal" tokens. RGB triplets, consumed by Tailwind as
    rgb(var(--token) / <alpha>). Re-skin the site from here.
 
-   Colour is rationed: most surfaces are neutral stone and paper. Field is the
-   one dark surface. Copper belongs to Infra, rice-green to Tech, olive to
-   Greens, and those three only appear where a vertical is speaking.
+   Warm paper, ink text, one forest green for action and a gold accent.
+   Thin ruled lines do the structural work: no gradients, glows or glass.
    ========================================================================== */
 :root {
-  /* Surfaces */
-  --ink: 14 18 16;            /* #0E1210 near-black: Tech, hero, footer */
-  --ink-raised: 24 30 27;     /* #181E1B */
-  --field: 20 33 27;          /* #14211B deep forest: Greens dark */
-  --field-raised: 31 46 38;   /* #1F2E26 */
-  --paper: 246 243 236;       /* #F6F3EC warm ivory, page background */
-  --stone: 233 229 219;       /* #E9E5DB alternate band */
-  --sand: 221 212 192;        /* #DDD4C0 Infra light surface */
-  --concrete: 196 192 182;    /* #C4C0B6 Infra rules and plates */
+  --paper: 244 239 228;       /* #F4EFE4 page background */
+  --paper-2: 237 230 214;     /* #EDE6D6 alternate section background */
+  --line: 214 205 184;        /* #D6CDB8 hairlines and dividers */
+  --line-strong: 201 191 168; /* #C9BFA8 column dividers */
+  --ink: 30 42 31;            /* #1E2A1F headings, primary text, dark band */
+  --ink-soft: 58 71 59;       /* #3A473B body text */
+  --muted: 91 107 92;         /* #5B6B5C eyebrows, captions, meta */
+  --forest: 47 93 58;         /* #2F5D3A primary buttons, featured cards */
+  --gold: 132 92 21;          /* #845C15 accent text on light (4.8:1 on paper-2) */
+  --gold-light: 232 217 174;  /* #E8D9AE accent text on ink or forest */
 
-  /* Text */
-  --graphite: 30 33 31;       /* #1E211F */
-  --muted: 84 88 80;          /* #545850 */
-  --sage: 168 176 150;        /* #A8B096 secondary text on dark */
+  /* Legacy names still read by the SVG drawings (Drawings, SitePlan, Photo
+     plates). Mapped onto the Field Journal palette; not exposed to Tailwind. */
+  --graphite: var(--ink);
+  --olive: var(--forest);
+  --field: var(--ink);
+  --copper: var(--gold);
+  --copper-light: var(--gold-light);
+  --rice: var(--gold-light);
+  --sage: var(--muted);
+  --signal: var(--gold-light);
+  --stone: var(--paper-2);
 
-  /* Rules */
-  --line: 208 203 189;        /* #D0CBBD */
-  --line-dark: 56 66 60;      /* #38423C */
+  /* Image placeholder stripe */
+  --stripe-a: #e3dccb;
+  --stripe-b: #ddd5c2;
 
-  /* Vertical accents: rationed, only where that vertical speaks */
-  --olive: 88 98 60;          /* #58623C Greens */
-  --rice: 197 206 122;        /* #C5CE7A Greens/Tech on dark */
-  --signal: 190 232 104;      /* #BEE868 Tech: the one electric note, on ink only */
-  --copper: 143 78 35;        /* #8F4E23 Infra bronze; focus ring on light */
-  --copper-light: 217 150 100;/* #D99664 Infra on dark */
-
-  /* Type */
-  --font-text: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-
-  /* Space: a 4 px base with a few named steps for bands and gutters */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-band: clamp(4.5rem, 10vw, 10rem);
-  --space-band-sm: clamp(3rem, 6vw, 6rem);
-
-  /* Shape and depth: near-square corners; rules, not shadows, structure pages */
-  --radius-s: 2px;
-  --radius: 3px;
-  --radius-m: 6px;
-  --shadow-1: 0 1px 0 rgb(var(--line));
-  --shadow-2: 0 18px 48px rgb(14 18 16 / 0.16);
-
-  /* Widths */
-  --w-shell: 1560px;
-  --w-prose: 62ch;
-  --w-measure: 46ch;
-
-  /* Motion */
-  --ease-survey: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-draw: cubic-bezier(0.45, 0, 0.2, 1);
-  --dur-fast: 200ms;
-  --dur-base: 400ms;
-  --dur-slow: 900ms;
-  --dur-reveal: 1400ms;
-
-  /* Breakpoints (reference; media queries cannot read variables):
-     sm 480, md 768, lg 1024, xl 1280, 2xl 1680. Mirrored in tailwind.config.js. */
   color-scheme: light;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-paper font-sans text-graphite antialiased;
-    font-size: 1.0625rem;
+    @apply bg-paper font-sans text-ink-soft antialiased;
+    font-size: 17px;
     line-height: 1.6;
     overflow-x: clip;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+  }
   :focus-visible {
-    outline: 2px solid rgb(var(--copper));
+    outline: 2px solid rgb(var(--forest));
     outline-offset: 3px;
   }
   .on-dark :focus-visible {
-    outline-color: rgb(var(--rice));
+    outline-color: rgb(var(--gold-light));
   }
   ::selection {
-    background: rgb(var(--rice));
-    color: rgb(var(--field));
+    background: rgb(var(--gold-light));
+    color: rgb(var(--ink));
   }
 }
 
 @layer components {
-  /* Shell: one container width and gutter for the whole site. */
+  /* One container: 1200px of content, 20px gutters on phones, 32px above. */
   .shell {
-    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-10 xl:px-14;
+    @apply mx-auto w-full px-5 md:px-8;
+    max-width: calc(1200px + 4rem);
   }
   .band {
-    padding-block: clamp(4.5rem, 10vw, 10rem);
+    padding-block: 64px;
   }
-  .band-sm {
-    padding-block: clamp(3rem, 6vw, 6rem);
+  @media (min-width: 768px) {
+    .band {
+      padding-block: 96px;
+    }
   }
 
-  /* Display type. Instrument Serif capitals, set like the title block of a
-     survey drawing. Sizes also respect viewport height, so the hero always
-     fits above the fold. */
-  .display {
-    @apply font-serif font-normal uppercase;
-    letter-spacing: -0.012em;
-    line-height: 0.92;
-    text-wrap: balance;
+  /* Type scale. Fraunces for headings, Inter for everything else. */
+  .h1 {
+    @apply font-serif font-medium text-ink;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-  .display-xl {
-    font-size: min(13.4vw, 24svh);
-  }
-  .display-l {
-    font-size: clamp(2.65rem, 7.2vw, 7.5rem);
-  }
-  .display-m {
-    font-size: clamp(2.2rem, 4.6vw, 4.75rem);
-    line-height: 0.96;
-  }
-  .title {
-    @apply font-serif font-normal;
-    font-size: clamp(1.7rem, 2.6vw, 2.6rem);
+  .h2 {
+    @apply font-serif font-medium text-ink;
+    font-size: 36px;
     line-height: 1.08;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.015em;
   }
-  .lede {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.5;
+  @media (min-width: 768px) {
+    .h1 {
+      font-size: 64px;
+    }
+    .h2 {
+      font-size: 44px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .h1 {
+      font-size: 84px;
+    }
+    .h2 {
+      font-size: 52px;
+    }
+  }
+  .h3 {
+    @apply font-serif font-medium text-ink;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 1.6;
   }
   .small {
-    font-size: 0.875rem;
+    font-size: 15px;
     line-height: 1.5;
   }
+  .eyebrow {
+    @apply font-sans font-medium text-muted;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
 
-  /* Buttons: flat, near-square, with a fill that rises on hover. */
+  /* Buttons: pills. Primary is forest, secondary is an ink outline. */
   .btn {
-    @apply relative inline-flex min-h-[3rem] items-center justify-center overflow-hidden rounded px-6 text-base font-medium;
-    isolation: isolate;
-    transition: color 0.3s ease;
-  }
-  .btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    transform: translateY(101%);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .btn:hover::before,
-  .btn:focus-visible::before {
-    transform: translateY(0);
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-full text-center font-medium;
+    padding: 15px 26px;
+    font-size: 16px;
+    line-height: 1.25;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
   .btn[disabled] {
     opacity: 0.6;
     cursor: progress;
   }
-  .btn-solid-dark {
-    @apply bg-field text-paper hover:text-field;
+  .btn-primary {
+    @apply border border-forest bg-forest text-paper hover:border-ink hover:bg-ink;
   }
-  .btn-solid-dark::before {
-    background: rgb(var(--rice));
+  .btn-secondary {
+    @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
   }
-  .btn-solid-light {
-    @apply bg-paper text-field hover:text-field;
+  /* On ink or forest backgrounds. */
+  .btn-light {
+    @apply border border-paper bg-paper text-ink hover:border-gold-light hover:bg-gold-light;
   }
-  .btn-solid-light::before {
-    background: rgb(var(--rice));
-  }
-  .btn-line-dark {
-    box-shadow: inset 0 0 0 1px rgb(var(--graphite) / 0.45);
-    @apply text-graphite hover:text-paper;
-  }
-  .btn-line-dark::before {
-    background: rgb(var(--field));
-  }
-  .btn-line-light {
-    box-shadow: inset 0 0 0 1px rgb(var(--paper) / 0.45);
-    @apply text-paper hover:text-field;
-  }
-  .btn-line-light::before {
-    background: rgb(var(--paper));
+  .btn-secondary-light {
+    @apply border border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
   }
 
-  /* Text link: the underline retracts and redraws on hover. */
+  /* Text link: a quiet underline that thickens on hover. */
   .tlink {
-    @apply font-medium;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-    padding-bottom: 2px;
-    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    @apply font-medium text-ink underline decoration-1 underline-offset-4 transition-[text-decoration-color,text-decoration-thickness] hover:decoration-2;
   }
-  .tlink:hover {
-    background-size: 0 1px;
-    background-position: 100% 100%;
+  .on-dark .tlink {
+    @apply text-paper;
+  }
+
+  /* Ruled lists: a 2px ink rule on top, 1px lines between rows. */
+  .ruled {
+    border-top: 2px solid rgb(var(--ink));
+  }
+  .ruled > * {
+    border-bottom: 1px solid rgb(var(--line));
   }
 
   .field-input {
-    @apply mt-2 w-full rounded border-0 bg-transparent px-0 py-3 text-lg text-graphite outline-none;
-    box-shadow: inset 0 -1px 0 rgb(var(--graphite) / 0.4);
+    @apply mt-2 w-full rounded-none border-0 bg-transparent px-0 py-3 text-lg text-ink outline-none;
+    box-shadow: inset 0 -1px 0 rgb(var(--ink) / 0.45);
     transition: box-shadow 0.2s ease;
   }
   .field-input:focus {
-    box-shadow: inset 0 -2px 0 rgb(var(--copper));
+    box-shadow: inset 0 -2px 0 rgb(var(--forest));
+  }
+
+  /* Placeholder for a photograph still to come. */
+  .photo-slot {
+    background: repeating-linear-gradient(
+      135deg,
+      var(--stripe-a) 0 14px,
+      var(--stripe-b) 14px 28px
+    );
   }
 }
 
 /* ==========================================================================
-   The site plan: one drawing, four layers.
+   The site plan drawing (KVI Infra), light tone only.
    ========================================================================== */
 .plan {
   --plan-ground: transparent;
-  --plan-contour: rgb(var(--sage) / 0.2);
-  --plan-parcel-a: #24382c;
-  --plan-parcel-b: #2c4030;
-  --plan-parcel-c: #354730;
-  --plan-pattern: rgb(var(--sage) / 0.34);
-  --plan-water: #2f4a4e;
-  --plan-infra: rgb(var(--copper-light));
-  --plan-infra-soft: rgb(var(--copper-light) / 0.5);
-  --plan-tech: rgb(var(--rice));
-  --plan-label: rgb(var(--paper) / 0.86);
+  --plan-contour: rgb(var(--forest) / 0.2);
+  --plan-parcel-a: #d3d6bd;
+  --plan-parcel-b: #c4caa9;
+  --plan-parcel-c: #b3ba95;
+  --plan-pattern: rgb(var(--forest) / 0.5);
+  --plan-water: #a9bdb7;
+  --plan-infra: rgb(var(--gold));
+  --plan-infra-soft: rgb(var(--gold) / 0.5);
+  --plan-tech: rgb(var(--ink));
+  --plan-label: rgb(var(--ink));
   width: 100%;
   height: 100%;
-}
-.plan[data-tone='light'] {
-  --plan-contour: rgb(var(--olive) / 0.24);
-  --plan-parcel-a: #ccd0b4;
-  --plan-parcel-b: #bcc3a0;
-  --plan-parcel-c: #aab28a;
-  --plan-pattern: rgb(var(--olive) / 0.55);
-  --plan-water: #9fb7b4;
-  --plan-infra: rgb(var(--copper));
-  --plan-infra-soft: rgb(var(--copper) / 0.5);
-  --plan-tech: rgb(var(--field));
-  --plan-label: rgb(var(--graphite));
 }
 .plan-layer {
   transition: opacity 0.6s ease;
@@ -255,9 +224,6 @@
 .plan-layer[data-on='false'] {
   opacity: 0.09;
 }
-
-/* The one orchestrated moment: on load the hero plan draws itself in the order
-   KVI works. Land, then roads and water, then planting, then the network. */
 @keyframes plan-draw {
   to {
     stroke-dashoffset: 0;
@@ -282,10 +248,10 @@
 /* Scroll reveal. Hidden state only applies when JS can undo it. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.8s ease var(--reveal-delay, 0ms),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 .js .reveal.is-visible {
   opacity: 1;
@@ -299,215 +265,27 @@
   }
 }
 .page-enter {
-  animation: page-enter 0.35s ease both;
+  animation: page-enter 0.3s ease both;
 }
 
-/* Photographs sit in one tonal family, whatever their source. */
+/* Stock photographs sit in one warm tonal family. */
 .photo {
-  filter: saturate(0.82) contrast(1.03);
+  filter: saturate(0.85) contrast(1.02);
 }
 
-/* Horizontal rail for the six build stages on tablet. */
-.rail {
-  scrollbar-width: thin;
-  scroll-snap-type: x proximity;
-}
-.rail > * {
-  scroll-snap-align: start;
-}
-
-
-/* ==========================================================================
-   Evolution layer: editorial labels, the hero triptych, vertical surfaces,
-   the approach line and the Tech grid. All motion is transform/opacity or
-   clip-path, and all of it stops under prefers-reduced-motion.
-   ========================================================================== */
-
-/* Small tracked capitals: the title-block label of a drawing. */
-.label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
 .index-no {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
 
-/* Hero triptych: three tall panels open like shutters, left to right. */
-@keyframes shutter {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes drift {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1.02);
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-  }
-}
-.shutter {
-  animation: shutter var(--dur-reveal) var(--ease-draw) both;
-  animation-delay: var(--d, 0ms);
-}
-.shutter .drift {
-  animation: drift 9s var(--ease-survey) both;
-  animation-delay: var(--d, 0ms);
-}
-.rise {
-  animation: rise var(--dur-slow) var(--ease-survey) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* Lines of a heading revealed one by one. */
-.line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.04em;
-}
-.line-mask > span {
-  display: block;
-  animation: line-up var(--dur-slow) var(--ease-survey) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes line-up {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-/* Image that zooms gently when its link is hovered or focused. */
-.zoom-frame {
-  overflow: hidden;
-}
-.zoom-frame img,
-.zoom-frame svg {
-  transition: transform 1.2s var(--ease-survey);
-}
-.group:hover .zoom-frame img,
-.group:focus-within .zoom-frame img {
-  transform: scale(1.04);
-}
-
 /* Arrow that nudges forward with its link. */
 .arrow {
   display: inline-block;
-  transition: transform var(--dur-base) var(--ease-survey);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.group:hover .arrow,
-a:hover > .arrow,
-a:focus-visible > .arrow {
-  transform: translateX(0.3em);
-}
-
-/* Vertical surfaces. */
-.surface-greens {
-  background: rgb(var(--field));
-  color: rgb(var(--paper));
-}
-.surface-tech {
-  background: rgb(var(--ink));
-  color: rgb(var(--paper));
-}
-.surface-infra {
-  background: rgb(var(--sand));
-  color: rgb(var(--graphite));
-}
-.on-ink :focus-visible {
-  outline-color: rgb(var(--signal));
-}
-
-/* Infra: drafting marks. A fine grid and a dimension line. */
-.drafting {
-  background-image:
-    linear-gradient(rgb(var(--graphite) / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--graphite) / 0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.dimension {
-  position: relative;
-  height: 1px;
-  background: currentColor;
-}
-.dimension::before,
-.dimension::after {
-  content: '';
-  position: absolute;
-  top: -5px;
-  width: 1px;
-  height: 11px;
-  background: currentColor;
-}
-.dimension::before {
-  left: 0;
-}
-.dimension::after {
-  right: 0;
-}
-
-/* Tech grid: nodes breathe in sequence; links draw once. */
-@keyframes node-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.grid-node {
-  animation: node-pulse 4.8s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-}
-.grid-link {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: plan-draw 2.4s var(--ease-draw) forwards;
-  animation-delay: var(--d, 0.4s);
-}
-
-/* Approach: a rule that fills as each step comes into view. */
-.step-rule {
-  position: relative;
-  height: 1px;
-  background: rgb(var(--line-dark));
-}
-.step-rule::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(var(--rice));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-survey) var(--reveal-delay, 0ms);
-}
-.is-visible .step-rule::after,
-.no-js .step-rule::after {
-  transform: scaleX(1);
-}
-
-/* Product index: the detail pane changes without a hard cut. */
-@keyframes pane-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-.pane-in {
-  animation: pane-in 0.5s var(--ease-survey) both;
+a:hover .arrow,
+a:focus-visible .arrow {
+  transform: translateX(0.25em);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -523,14 +301,6 @@ a:focus-visible > .arrow {
     opacity: 1;
     transform: none;
   }
-  .shutter,
-  .line-mask > span {
-    clip-path: none;
-    transform: none;
-  }
-  .grid-link {
-    stroke-dashoffset: 0;
-  }
 }
 
 @media print {
@@ -538,7 +308,4 @@ a:focus-visible > .arrow {
   footer {
     display: none;
   }
-}
-.line-mask > span {
-  text-wrap: balance;
 }

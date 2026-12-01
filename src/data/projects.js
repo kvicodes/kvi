@@ -21,6 +21,17 @@ export const statuses = {
 
 export const projects = [
   {
+    slug: 'kaimur-farms',
+    title: 'Kaimur Farms',
+    category: 'Integrated farm development',
+    vertical: 'greens',
+    status: 'development',
+    description:
+      'An integrated farm development project from KVI Greens: fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm.',
+    location: 'Kaimur, India',
+    link: { to: '/greens#kaimur-farms', label: 'See Kaimur Farms' },
+  },
+  {
     slug: 'farmgrid',
     title: 'FarmGrid',
     category: 'Agricultural technology',

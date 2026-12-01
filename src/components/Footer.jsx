@@ -1,93 +1,82 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { VerticalMark } from './ui.jsx'
-import { company, photoNote, whatsappUrl } from '../data/company.js'
-import { footerNav } from '../data/navigation.js'
-import { allProducts, hasPage, productPath } from '../data/products.js'
-import { verticals } from '../data/verticals.js'
+import { allProducts, company, footer, hasPage, productPath, ui, whatsappUrl } from '../data/content.js'
+import { footerNav, footerVerticals } from '../data/navigation.js'
 
-const COL_HEAD = 'label text-sage'
-const LINK = 'transition-colors duration-200 hover:text-signal'
+const HEAD = 'eyebrow'
+const LINK = 'inline-flex min-h-[44px] items-center text-ink-soft hover:text-ink hover:underline underline-offset-4'
 
 export default function Footer() {
   const listed = allProducts.filter((p) => p.listed)
   return (
-    <footer className="on-dark on-ink bg-ink text-paper">
-      <div className="shell pb-10 pt-20 lg:pt-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <p className="display text-[clamp(3.4rem,9vw,8.5rem)] leading-[0.88] lg:col-span-8">
-            Land.<br />Code.<br />Structure.
-          </p>
-          <div className="lg:col-span-4">
-            <p className="max-w-[34ch] text-paper/80">{company.summary}</p>
-            <Link to="/contact" className="group mt-6 inline-flex items-center gap-2 text-lg font-medium text-signal">
-              Start a conversation <span aria-hidden="true" className="arrow">→</span>
-            </Link>
-          </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line-dark pt-12 md:grid-cols-12 lg:mt-24">
-          <div className="col-span-2 md:col-span-4">
-            <Logo tone="light" />
-            <p className="mt-5 text-base text-sage">{company.legalName}</p>
-            <p className="text-base text-sage">{company.origin}, {company.region}</p>
+    <footer className="border-t border-line bg-paper-2">
+      <div className="shell pb-10 pt-16 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+          <div className="col-span-2 md:col-span-12 lg:col-span-3">
+            <Logo />
+            <p className="mt-5 max-w-[34ch]">{footer.summary}</p>
+            <Link to="/contact" className="btn btn-primary mt-6">{footer.cta}</Link>
           </div>
 
-          <nav aria-label="Company" className="md:col-span-2">
-            <h2 className={COL_HEAD}>Company</h2>
-            <ul className="mt-5 space-y-2.5">
+          <nav aria-label="Company" className="md:col-span-3 lg:col-span-2">
+            <h2 className={HEAD}>{footer.columns.company}</h2>
+            <ul className="mt-3">
               {footerNav.map((l) => (
                 <li key={l.to}><Link to={l.to} className={LINK}>{l.label}</Link></li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Verticals" className="md:col-span-2">
-            <h2 className={COL_HEAD}>Verticals</h2>
-            <ul className="mt-5 space-y-2.5">
-              {verticals.map((v) => (
+          <nav aria-label="Our work" className="md:col-span-3 lg:col-span-2">
+            <h2 className={HEAD}>{footer.columns.work}</h2>
+            <ul className="mt-3">
+              {footerVerticals.map((v) => (
                 <li key={v.id}>
-                  <Link to={v.to} className={`inline-flex items-center gap-2.5 ${LINK}`}>
-                    <VerticalMark id={v.id} size={13} />
-                    {v.name}
+                  <Link to={v.to} className={`gap-2.5 ${LINK}`}>
+                    <VerticalMark id={v.id} size={13} className="text-forest" />
+                    {v.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Products" className="md:col-span-2">
-            <h2 className={COL_HEAD}>Products</h2>
-            <ul className="mt-5 space-y-2.5">
+          <nav aria-label="Products" className="md:col-span-3 lg:col-span-2">
+            <h2 className={HEAD}>{footer.columns.products}</h2>
+            <ul className="mt-3">
               {listed.map((p) => (
                 <li key={p.id}>
                   {hasPage(p) ? (
                     <Link to={productPath(p)} className={LINK}>{p.name}</Link>
                   ) : (
-                    <a href={p.url} target="_blank" rel="noreferrer noopener" className={LINK}>{p.name} <span aria-hidden="true">↗</span></a>
+                    <a href={p.url} target="_blank" rel="noreferrer noopener" className={LINK}>{p.name} <span aria-hidden="true" className="ml-1">↗</span></a>
                   )}
                 </li>
               ))}
-              <li><Link to="/products" className={`${LINK} text-sage`}>All products</Link></li>
+              <li><Link to="/products" className={`${LINK} font-medium`}>{footer.allProducts}</Link></li>
             </ul>
           </nav>
 
-          <div className="col-span-2 md:col-span-2">
-            <h2 className={COL_HEAD}>Contact</h2>
-            <ul className="mt-5 space-y-2.5">
-              <li><a href={`mailto:${company.email}`} className={`break-all ${LINK}`}>{company.email}</a></li>
+          <div className="col-span-2 md:col-span-3 lg:col-span-3">
+            <h2 className={HEAD}>{footer.columns.contact}</h2>
+            <ul className="mt-3">
+              <li><a href={`mailto:${company.email}`} className={`break-words ${LINK} [overflow-wrap:anywhere] xl:[overflow-wrap:normal]`}>{company.email}</a></li>
               <li><a href={`tel:${company.phoneE164}`} className={LINK}>{company.phone}</a></li>
-              <li><a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className={LINK}>WhatsApp</a></li>
+              <li><a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className={LINK}>{ui.whatsapp}</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-line-dark pt-6 text-sm text-sage lg:flex-row lg:items-center lg:justify-between">
-          <p>© {new Date().getFullYear()} {company.legalName} {photoNote}</p>
+        <div className="mt-14 flex flex-col gap-4 border-t border-line-strong pt-6 text-sm text-muted lg:flex-row lg:items-start lg:justify-between">
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} {company.legalName} · {company.origin}, {company.region}</p>
+            <p>{footer.photoNote}</p>
+          </div>
           <p className="flex shrink-0 gap-6">
-            <Link to="/privacy" className={LINK}>Privacy</Link>
-            <Link to="/terms" className={LINK}>Terms</Link>
-            <Link to="/credits" className={LINK}>Photo credits</Link>
+            {footer.legal.map((l) => (
+              <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-ink hover:underline underline-offset-4">{l.label}</Link>
+            ))}
           </p>
         </div>
       </div>
