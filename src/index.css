@@ -258,6 +258,19 @@
   transform: none;
 }
 
+/* Full-width photographs settle into place as they scroll into view. */
+.js .reveal.settle {
+  opacity: 1;
+  transform: none;
+}
+.js .settle img {
+  transform: scale(1.07);
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .settle.is-visible img {
+  transform: none;
+}
+
 /* Route change: a short fade rather than a hard cut. */
 @keyframes page-enter {
   from {
@@ -297,7 +310,8 @@ a:focus-visible .arrow {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .js .reveal {
+  .js .reveal,
+  .js .settle img {
     opacity: 1;
     transform: none;
   }

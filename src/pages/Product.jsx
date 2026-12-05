@@ -1,8 +1,9 @@
 import { useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
+import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
 import { PageHero, Surfaces } from '../components/shared.jsx'
-import { company, contactPath, productBySlug, productPage, productPath } from '../data/content.js'
+import { company, contactPath, productBySlug, productPage, productPath, scenes } from '../data/content.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 import billgridDesktopIcon from '../assets/billgrid-desktop-icon.png'
 
@@ -73,6 +74,8 @@ function ProductView({ product: p }) {
   return (
     <>
       <PageHero eyebrow={<Eyebrow>{productPage.attribution(p)}</Eyebrow>} title={p.name} lede={p.summary} />
+
+      {scenes[p.id] && <PhotoBand scene={scenes[p.id]} />}
 
       {p.surfaces && (
         <section aria-labelledby="surfaces-title" className="on-dark band bg-ink text-paper">

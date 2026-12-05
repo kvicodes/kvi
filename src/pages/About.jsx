@@ -1,7 +1,8 @@
 import PhotoSlot from '../components/PhotoSlot.jsx'
+import { PhotoBand } from '../components/Scenes.jsx'
 import { Eyebrow, Reveal, StatusLabel, TextLink, VerticalMark } from '../components/ui.jsx'
 import { PageHero, Partnerships } from '../components/shared.jsx'
-import { about, operatingChain, projects, verticalById, verticals } from '../data/content.js'
+import { about, operatingChain, projects, scenes, verticalById, verticals } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -10,6 +11,7 @@ export default function About() {
   return (
     <>
       <PageHero title={about.title} lede={about.intro} />
+      <PhotoBand scene={scenes.paddySunset} />
 
       <section className="band">
         <div className="shell grid gap-10 md:grid-cols-2">

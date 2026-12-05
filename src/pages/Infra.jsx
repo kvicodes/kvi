@@ -2,10 +2,11 @@ import SitePlan from '../components/SitePlan.jsx'
 import { Typology } from '../components/Drawings.jsx'
 import Photo from '../components/Photo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
+import { PhotoBand } from '../components/Scenes.jsx'
 import { farmPhotos } from '../data/farmPhotos.js'
 import { Button } from '../components/ui.jsx'
 import { PageHero, Partnerships, VerticalEyebrow } from '../components/shared.jsx'
-import { buildStages, contactPath, infra, infraScope, infraTypologies, ui } from '../data/content.js'
+import { buildStages, contactPath, infra, infraScope, infraTypologies, scenes, ui } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -81,6 +82,8 @@ export default function Infra() {
           </div>
         </div>
       </section>
+
+      <PhotoBand scene={scenes.sprinklers} />
 
       <section className="band bg-paper-2">
         <div className="shell grid gap-10 lg:grid-cols-12">

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import PhotoSlot from '../components/PhotoSlot.jsx'
+import { farmPhotos } from '../data/farmPhotos.js'
 import { PageHero, Partnerships, ProjectEntry, StatusKey } from '../components/shared.jsx'
 import { projects, projectsPage, verticals } from '../data/content.js'
 import { seo } from '../data/seo.js'
@@ -13,7 +15,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title={projectsPage.title} lede={projectsPage.lead} />
+      <PageHero title={projectsPage.title} lede={projectsPage.lead} art={<PhotoSlot photo={farmPhotos.landscape} eager captioned ratio="aspect-[4/3]" />} />
       <section className="band">
         <div className="shell">
           <StatusKey />

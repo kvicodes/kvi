@@ -1,4 +1,5 @@
 import { PageHero, Partnerships } from '../components/shared.jsx'
+import { PhotoFigure } from '../components/Scenes.jsx'
 import { Button, TextLink } from '../components/ui.jsx'
 import { contactPath, innovation, sustainability, sustainabilityNote, techCapabilities } from '../data/content.js'
 import { seo } from '../data/seo.js'
@@ -15,7 +16,7 @@ export default function Innovation() {
   const a = innovation.agriculture
   return (
     <>
-      <PageHero title={innovation.title} lede={innovation.lead} />
+      <PageHero title={innovation.title} lede={innovation.lead} art={<PhotoFigure slot="greenhouse" note="Flowers in a polyhouse." eager />} />
 
       <section className="band">
         <div className="shell"><div className="ruled">

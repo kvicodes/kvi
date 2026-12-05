@@ -48,6 +48,7 @@ export const ui = {
   whatsapp: 'WhatsApp',
   visitWebsite: 'Visit website',
   illustrativePhoto: 'Illustrative photograph, not a KVI project.',
+  photoCredit: 'Photo credit',
   illustrativePhotos: 'Illustrative photographs, not KVI farms or projects.',
 }
 
@@ -176,6 +177,27 @@ export const homeDineGrid = {
   visit: 'Visit DineGrid',
 }
 
+/* ---------------------------------------------- Illustrative photographs */
+
+// Open-licence photographs (credits in media.js, listed on /credits). Each
+// caption says where the picture was taken, so none can pass for KVI's own.
+export const scenes = {
+  kaimurRange: { slot: 'kaimur-range', line: 'Our name comes from these hills.', note: 'The Kaimur Range.' },
+  riceHarvest: { slot: 'rice-harvest', line: 'Every grain starts as a harvest.', note: 'Rice harvest in Raichur, Karnataka.' },
+  paddySunset: { slot: 'paddy-sunset', line: 'Start with the ground.', note: 'Newly planted paddy in Nadia district, West Bengal.' },
+  sprinklers: { slot: 'sprinklers', line: 'Water decides what a field can do.', note: 'Irrigation at Bhigwan, Maharashtra.' },
+  farmgrid: { slot: 'aerial-farm', line: 'Many plots, one record.', note: 'Farm plots in Punjab, seen from above.' },
+  dinegrid: { slot: 'tandoor', line: 'From the counter to the tandoor.', note: 'A tandoor in Meerut, Uttar Pradesh.' },
+}
+
+// One picture for each step of the home page model. `own` entries are KVI's.
+export const modelPictures = {
+  '/greens': { own: farmPhotos.egrets, label: 'Kaimur Farms' },
+  '/infra': { slot: 'canal', label: 'Illustrative' },
+  '/tech': { slot: 'mustard-path', label: 'Illustrative' },
+  '/products': { slot: 'thali', label: 'Illustrative' },
+}
+
 /* ---------------------------------------------------------------- About */
 
 export const about = {
@@ -283,10 +305,11 @@ export const ricePage = {
   ],
   usesEyebrow: 'In the kitchen',
   usesTitle: 'A small grain with a big fragrance.',
+  usesNote: 'Illustrative photographs. The dishes shown were not cooked with Mokari Gobindbhog Rice.',
   uses: [
-    { title: 'Kheer', body: 'The preparation Gobindbhog is traditionally known for: the short grain cooks soft in milk.' },
-    { title: 'Pulao', body: 'An aromatic base where the rice is meant to be noticed.' },
-    { title: 'Festive dishes', body: 'A fitting rice for special festive cooking.' },
+    { title: 'Kheer', slot: 'kheer', body: 'The preparation Gobindbhog is traditionally known for: the short grain cooks soft in milk.' },
+    { title: 'Pulao', slot: 'pulao', body: 'An aromatic base where the rice is meant to be noticed.' },
+    { title: 'Festive dishes', slot: 'festive-kheer', body: 'A fitting rice for special festive cooking.' },
   ],
   tradeTitle: 'Buying for a shop, kitchen or institution?',
   tradeBody: 'Distributors, retailers, restaurants and institutional buyers can register interest before launch.',

@@ -26,6 +26,15 @@ fetched by `npm run media:fetch` to `src/assets/video/`.
 Unsplash could not be used: it blocks scripted downloads (HTTP 401), so the old
 Unsplash slot list was dropped. `npm run media:fetch` now only fetches the video.
 
+## Added 2026-12-05
+
+Nine more Wikimedia Commons photographs, each viewed before use: rice-harvest,
+paddy-sunset, kheer, pulao, festive-kheer (CC0), thali, tandoor, sprinklers and
+mustard-path. Credits are in `src/data/media.js`. Every use carries a caption
+saying it is illustrative (see `src/components/Scenes.jsx`); the dish pictures
+also say they were not cooked with KVI rice. A sprinkler photograph whose author
+asks to be contacted before commercial use was not used.
+
 ## Slots still on drawn plates
 
 fish-pond, plantation, poultry, irrigation, farm-building, rice-grains,

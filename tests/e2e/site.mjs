@@ -35,7 +35,7 @@ const VIEWPORTS = {
 // The site loads nothing from third parties (the Privacy page says so).
 const ALLOWED_THIRD_PARTY = new Set()
 // Photo credits link to licences and sources (see /credits).
-const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/licenses\/|mixkit\.co\/free-stock-video\/)/
+const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/(licenses|publicdomain)\/|mixkit\.co\/free-stock-video\/)/
 const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid', 'famgrid']
   .map((p) => `https://${p}.kvinnovations.in/`)
 // Unverified claims that must not appear on the site (see docs/content-claims.md).

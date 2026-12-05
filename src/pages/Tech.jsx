@@ -1,3 +1,4 @@
+import { PhotoFigure } from '../components/Scenes.jsx'
 import { Button } from '../components/ui.jsx'
 import { PageHero, Partnerships, Portfolio, VerticalEyebrow } from '../components/shared.jsx'
 import { agriProduct, contactPath, productsNote, tech, techCapabilities } from '../data/content.js'
@@ -8,7 +9,12 @@ export default function Tech() {
   useDocumentMeta(seo.tech)
   return (
     <>
-      <PageHero eyebrow={<VerticalEyebrow id="tech" />} title={tech.title} lede={tech.intro} />
+      <PageHero
+        eyebrow={<VerticalEyebrow id="tech" />}
+        title={tech.title}
+        lede={tech.intro}
+        art={<PhotoFigure slot="mustard-path" note="Crops in Ludhiana district, Punjab." eager />}
+      />
 
       <section className="band">
         <div className="shell grid gap-10 lg:grid-cols-12">

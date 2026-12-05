@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import GreensLogo from '../components/GreensLogo.jsx'
+import Photo from '../components/Photo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
+import { PhotoBand, PhotoFigure } from '../components/Scenes.jsx'
 import { Button, Eyebrow, Reveal, TextLink } from '../components/ui.jsx'
-import { agriProduct, allProducts, company, hasPage, home, homeDineGrid, newProduct, productPath, projects, statuses, whatsappUrl } from '../data/content.js'
+import { agriProduct, allProducts, company, hasPage, home, homeDineGrid, modelPictures, newProduct, productPath, projects, scenes, statuses, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -31,6 +33,22 @@ function Hero() {
   )
 }
 
+function StepPicture({ picture }) {
+  const frame = 'aspect-[4/3] w-full overflow-hidden'
+  return (
+    <figure className="pt-6 md:px-7 md:pt-7">
+      {picture.own ? (
+        <div className={`rounded-img ${frame}`}>
+          <img src={picture.own.src} srcSet={picture.own.srcSet} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={picture.own.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        </div>
+      ) : (
+        <Photo slot={picture.slot} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className={`rounded-img ${frame}`} />
+      )}
+      <figcaption className="small mt-2 text-muted">{picture.label}</figcaption>
+    </figure>
+  )
+}
+
 /* 2. The model: grow, build, run, offer. */
 function Model() {
   const c = home.model
@@ -43,8 +61,9 @@ function Model() {
         </div>
         <ol className="mt-12 grid gap-px border-t-2 border-ink bg-line-strong md:mt-16 md:grid-cols-2 lg:grid-cols-4">
           {c.steps.map((s, i) => (
-            <Reveal as="li" key={s.to} delay={i * 80} className="bg-paper-2">
-              <Link to={s.to} className="group flex h-full flex-col py-7 md:p-7">
+            <Reveal as="li" key={s.to} delay={i * 80} className="flex flex-col bg-paper-2">
+              <StepPicture picture={modelPictures[s.to]} />
+              <Link to={s.to} className="group flex flex-1 flex-col py-7 md:p-7">
                 <span className="eyebrow index-no !text-gold">{s.label}</span>
                 <span className="h3 mt-5 block">{s.title}</span>
                 <span className="mt-3 block flex-1">{s.body}</span>
@@ -171,6 +190,10 @@ function DineGrid() {
           </div>
           <p className="lead lg:col-span-4 lg:col-start-9">{c.lead}</p>
         </div>
+        <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
+          <PhotoFigure slot="thali" note="A thali on a restaurant table in Delhi." />
+          <PhotoFigure slot="tandoor" note="A tandoor in Meerut." />
+        </div>
         <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {newProduct.surfaces.map((x, i) => (
             <Reveal as="li" key={x.title} delay={i * 80} className="border-t-2 border-ink pt-4">
@@ -255,6 +278,7 @@ export default function Home() {
       <Tech />
       <DineGrid />
       <Work />
+      <PhotoBand scene={scenes.kaimurRange} />
       <Closing />
     </>
   )

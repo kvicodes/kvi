@@ -1,7 +1,9 @@
 import GreensLogo from '../components/GreensLogo.jsx'
+import Photo from '../components/Photo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
+import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
-import { contactPath, featuredProduct, ricePack, ricePage } from '../data/content.js'
+import { contactPath, featuredProduct, ricePack, ricePage, scenes } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -27,6 +29,8 @@ export default function Rice() {
           <PhotoSlot photo={ricePack} eager captioned ratio="aspect-[814/1312]" sizes="(min-width:560px) 500px, 100vw" className="mx-auto w-full max-w-[500px] lg:col-span-6" />
         </div>
       </section>
+
+      <PhotoBand scene={scenes.riceHarvest} />
 
       <section aria-labelledby="facts-title" className="band bg-paper-2">
         <div className="shell grid gap-10 lg:grid-cols-12">
@@ -55,12 +59,14 @@ export default function Rice() {
           <h2 id="uses-title" className="h2 mt-5 max-w-[14em] !text-paper">{c.usesTitle}</h2>
           <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
             {c.uses.map((u) => (
-              <li key={u.title} className="border-t-2 border-paper pt-4">
-                <h3 className="h3 !text-paper">{u.title}</h3>
+              <li key={u.title}>
+                <Photo slot={u.slot} sizes="(min-width:768px) 33vw, 100vw" className="mb-5 aspect-[4/3] rounded-img" />
+                <h3 className="h3 border-t-2 border-paper pt-4 !text-paper">{u.title}</h3>
                 <p className="mt-3 text-paper/90">{u.body}</p>
               </li>
             ))}
           </ul>
+          <p className="small mt-8 text-paper/75">{c.usesNote}</p>
         </div>
       </section>
 
