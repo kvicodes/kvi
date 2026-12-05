@@ -21,11 +21,17 @@ export const seo = {
     description:
       'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project with fish ponds, poultry and field crops in Kaimur, India.',
   },
+  rice: {
+    path: '/greens/mokari-gobindbhog-rice',
+    title: 'Mokari Gobindbhog Rice from KVI Greens',
+    description:
+      'Mokari Gobindbhog Rice is a short-grain aromatic rice from KVI Greens, grown in Mokari, Kaimur, India. In pre-launch, with 500 g and 1 kg packs planned.',
+  },
   tech: {
     path: '/tech',
     title: 'KVI Tech: Software Built on Our Own Farm First',
     description:
-      'KVI Tech started with FarmGrid, which manages and operates farms. The same approach now powers BillGrid, CampusGrid, BhattaGrid, ContractorOS and BuildGrid.',
+      'KVI Tech started with FarmGrid, which manages and operates farms. The same approach now powers DineGrid, BillGrid, CampusGrid, BhattaGrid, ContractorOS and BuildGrid.',
   },
   infra: {
     path: '/infra',
@@ -43,7 +49,7 @@ export const seo = {
     path: '/products',
     title: 'Software Products',
     description:
-      'The KVI Tech software portfolio: FarmGrid for farm operations, and products for billing, schools and colleges, brick kilns, civil contractors, interior design and family finance.',
+      'The KVI Tech software portfolio: FarmGrid for farm operations, DineGrid for restaurants, and products for billing, schools and colleges, brick kilns, civil contractors, interior design and family finance.',
   },
   innovation: {
     path: '/innovation',

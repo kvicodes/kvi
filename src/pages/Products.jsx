@@ -1,6 +1,6 @@
 import { PageHero, Portfolio } from '../components/shared.jsx'
 import { Button, TextLink } from '../components/ui.jsx'
-import { agriProduct, productsNote, productsPage } from '../data/content.js'
+import { agriProduct, newProduct, productPath, productsNote, productsPage } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -17,6 +17,14 @@ export default function Products() {
               <p className="eyebrow !text-gold-light">{agriProduct.category}</p>
               <p className="lead mt-3">{agriProduct.summary}</p>
               <Button to="/products/farmgrid" variant="light" className="mt-6">{productsPage.details}</Button>
+            </div>
+          </article>
+          <article className="mt-5 grid gap-6 rounded-img bg-ink p-7 text-paper md:p-10 lg:grid-cols-12">
+            <h2 className="h2 !text-paper lg:col-span-5">{newProduct.name}</h2>
+            <div className="on-dark lg:col-span-6 lg:col-start-7">
+              <p className="eyebrow !text-gold-light">{productsPage.newEyebrow} · {newProduct.category}</p>
+              <p className="lead mt-3">{newProduct.summary}</p>
+              <Button to={productPath(newProduct)} variant="light" className="mt-6" aria-label={`${newProduct.name} ${productsPage.details}`}>{productsPage.details}</Button>
             </div>
           </article>
           <h2 className="h3 mt-16">{productsPage.portfolioTitle}</h2>

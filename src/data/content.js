@@ -16,15 +16,25 @@
 
 import { company } from './company.js'
 import { farmPhotos } from './farmPhotos.js'
+import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
+import ricePackLarge from '../assets/products/mokari-gobindbhog-1kg-814.webp'
 import { deliversDirectly } from '../lib/submitContact.js'
 
 const placeholder = (caption) => ({ src: null, alt: '', caption })
 
 /* ---------------------------------------------------------------- Photos */
 
+// KVI's own pack design (front of the 1 kg pack). It is a design render, and
+// says so. Only the front is published: see docs/content-claims.md.
+export const ricePack = {
+  src: ricePackLarge,
+  srcSet: `${ricePackSmall} 480w, ${ricePackLarge} 814w`,
+  alt: 'Design of the 1 kg Mokari Gobindbhog Rice pack from KVI Greens: a kraft paper pouch with a window showing the short white grains, beside a bowl and a sack of rice',
+  caption: 'Pack design, 1 kg. Not yet on sale; the final pack may differ.',
+}
+
 export const photos = {
   homeHero: farmPhotos.landscape,
-  homeRice: placeholder('[Your photo: Gobindbhog paddy or the packed rice]'),
   aboutFounder: placeholder('[Your photo: founder on the farm]'),
 }
 
@@ -116,8 +126,9 @@ export const home = {
     eyebrow: 'From the farm · Pre-launch',
     title: 'Mokari Gobindbhog Rice',
     body: 'A fragrant, short-grain aromatic rice from KVI Greens. The first product our farm sends out under our own name.',
-    cta: { label: 'Ask about the first harvest', to: '/contact?enquiry=product-partnership#enquiry' },
-    photo: photos.homeRice,
+    cta: { label: 'See the rice', to: '/greens/mokari-gobindbhog-rice' },
+    ask: { label: 'Ask about the first harvest', to: '/contact?enquiry=product-partnership&product=mokari#enquiry' },
+    photo: ricePack,
   },
   tech: {
     eyebrow: 'KVI Tech',
@@ -133,6 +144,7 @@ export const home = {
     // One-liners for the product grid, in this order. BuildGrid and FamGrid
     // reuse their existing category lines from products.js.
     products: [
+      { id: 'dinegrid', line: 'New: restaurants, from counter billing to kitchen display and online ordering' },
       { id: 'billgrid', line: 'Billing, accounts and GST' },
       { id: 'campusgrid', line: 'Schools and colleges' },
       { id: 'bhattagrid', line: 'Brick kilns' },
@@ -153,6 +165,15 @@ export const home = {
     sub: "Let's start with the ground.",
     whatsapp: `WhatsApp ${company.phone}`,
   },
+}
+
+/* Home: the newest KVI Tech product. Surfaces come from products.js. */
+export const homeDineGrid = {
+  eyebrow: 'New from KVI Tech',
+  title: 'DineGrid runs the restaurant.',
+  lead: 'Counter, tables, kitchen and online orders feed one order book, in English and Hindi.',
+  details: { label: 'Product details', to: '/products/dinegrid' },
+  visit: 'Visit DineGrid',
 }
 
 /* ---------------------------------------------------------------- About */
@@ -194,7 +215,7 @@ export const about = {
     },
   ],
   standsTitle: 'Where each part stands today',
-  standsSoftware: { title: 'Business software for other industries', note: 'BillGrid, CampusGrid, BhattaGrid, ContractorOS' },
+  standsSoftware: { title: 'Business software for other industries', note: 'DineGrid, BillGrid, CampusGrid, BhattaGrid, ContractorOS, BuildGrid' },
   standsNote: 'Anything not listed here, including processing, storage, traceability, energy and housing, is not something KVI offers today. See',
   standsLink: 'projects and initiatives',
   rooted: {
@@ -234,11 +255,42 @@ export const greens = {
     statusLine: (p) => `${p.status}, offered by ${p.offeredBy}`,
     packs: (p) => `Planned retail packs: ${p.packSizes.join(' and ')}.`,
     cta: 'Register interest',
+    more: 'About the rice',
   },
+  tagline: 'Farms · Food · Sustainability',
   scopeTitle: 'What KVI Greens covers.',
   scopeNote: 'This is what the farm works on. Not every activity operates commercially today.',
   partnersTitle: 'Working with farm owners.',
   partnersCta: 'Discuss a farm partnership',
+}
+
+/* ---------------------------------------------------------------- Rice */
+
+// Mokari Gobindbhog Rice page. Shared facts come from featuredProduct. No
+// price, nutrition figures, licence numbers or temple claims.
+export const ricePage = {
+  eyebrow: 'KVI Greens · Pre-launch',
+  line: 'The fragrance of Mokari.',
+  cta: 'Register interest',
+  back: 'All of KVI Greens',
+  factsTitle: 'The product',
+  facts: [
+    ['Variety', 'Gobindbhog, a short-grain aromatic rice'],
+    ['Grown in', 'Mokari, Kaimur, India'],
+    ['Planned packs', '500 g and 1 kg'],
+    ['Status', 'Pre-launch, not yet on sale'],
+    ['Offered by', 'KVI Greens, part of Kaimur Valley Innovations Pvt. Ltd.'],
+  ],
+  usesEyebrow: 'In the kitchen',
+  usesTitle: 'A small grain with a big fragrance.',
+  uses: [
+    { title: 'Kheer', body: 'The preparation Gobindbhog is traditionally known for: the short grain cooks soft in milk.' },
+    { title: 'Pulao', body: 'An aromatic base where the rice is meant to be noticed.' },
+    { title: 'Festive dishes', body: 'A fitting rice for special festive cooking.' },
+  ],
+  tradeTitle: 'Buying for a shop, kitchen or institution?',
+  tradeBody: 'Distributors, retailers, restaurants and institutional buyers can register interest before launch.',
+  tradeCta: 'Talk to KVI Greens',
 }
 
 /* ---------------------------------------------------------------- Infra */
@@ -273,7 +325,7 @@ export const infra = {
 export const tech = {
   title: 'Software built on our own farm first.',
   intro:
-    'KVI Tech started with FarmGrid, which manages and operates farms. The same approach now powers products for billing, schools and colleges, brick kilns, contractors and more.',
+    'KVI Tech started with FarmGrid, which manages and operates farms. The same approach now powers products for restaurants, billing, schools and colleges, brick kilns, contractors and more.',
   recordsTitle: 'A farm is a business that needs its records in one place.',
   records: [
     'Land, labour, inputs, animals, stock and cash usually sit in separate notebooks. Agricultural digitalization starts by bringing them into one system.',
@@ -318,6 +370,7 @@ export const tech = {
 /* ---------------------------------------------------------------- Products */
 
 export const productsPage = {
+  newEyebrow: 'New',
   title: 'Software that started on the farm.',
   lead: 'FarmGrid runs farm operations. The rest of the portfolio carries the same approach to other industries.',
   details: 'Product details',
@@ -333,6 +386,7 @@ export const productPage = {
   ask: (p) => `Ask about ${p.name}`,
   windowsApp: 'Windows app',
   covers: 'What it covers',
+  surfacesTitle: (p) => `Where ${p.name} works.`,
   workflow: 'Workflow',
   all: 'All KVI Tech products',
   desktop: {
@@ -380,7 +434,7 @@ export const innovation = {
     {
       id: 'software',
       title: 'Software innovation',
-      body: 'We build software for operations we understand, then test it against real farm and business work. Farm management, billing, education, brick kiln and contractor products are live today.',
+      body: 'We build software for operations we understand, then test it against real farm and business work. Farm management, restaurant, billing, education, brick kiln and contractor products are live today.',
       items: ['Farm management software', 'Agricultural ERP solutions', 'Inventory and resource management'],
       link: { to: '/products', label: 'See the product portfolio' },
     },
@@ -515,6 +569,6 @@ export {
   featuredProduct,
   partnershipModels,
 } from './verticals.js'
-export { allProducts, products, hasPage, productBySlug, productPath, productsNote, agriProduct, adjacentProducts } from './products.js'
+export { allProducts, products, hasPage, productBySlug, productPath, productsNote, agriProduct, newProduct, adjacentProducts } from './products.js'
 export { projects, statuses } from './projects.js'
 export { partnerAudiences, contactPath } from './contact.js'

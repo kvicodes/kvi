@@ -21,8 +21,8 @@ let BASE = process.env.BASE_URL
 let preview
 
 const ROUTES = [
-  '/', '/about', '/greens', '/infra', '/tech', '/projects', '/products',
-  '/products/farmgrid', '/products/billgrid', '/products/campusgrid',
+  '/', '/about', '/greens', '/greens/mokari-gobindbhog-rice', '/infra', '/tech', '/projects', '/products',
+  '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid',
   '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', '/innovation', '/insights', '/contact',
   '/privacy', '/terms', '/credits',
 ]
@@ -36,7 +36,7 @@ const VIEWPORTS = {
 const ALLOWED_THIRD_PARTY = new Set()
 // Photo credits link to licences and sources (see /credits).
 const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/licenses\/|mixkit\.co\/free-stock-video\/)/
-const LIVE_PRODUCT_LINKS = ['farmgrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid', 'famgrid']
+const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid', 'famgrid']
   .map((p) => `https://${p}.kvinnovations.in/`)
 // Unverified claims that must not appear on the site (see docs/content-claims.md).
 // Published files (public/downloads/): every download link must be one of these.
@@ -168,7 +168,7 @@ async function routeChecks(browser) {
   }
   ok(`${internal.size} distinct internal link targets resolve to known routes`)
   const missing = LIVE_PRODUCT_LINKS.filter((u) => !external.has(u))
-  check(missing.length === 0, 'all 5 live product sites are linked (hrefs only, not fetched)', `missing product links: ${missing.join(', ')}`)
+  check(missing.length === 0, `all ${LIVE_PRODUCT_LINKS.length} live product sites are linked (hrefs only, not fetched)`, `missing product links: ${missing.join(', ')}`)
   const unexpected = [...external].filter((u) => !LIVE_PRODUCT_LINKS.includes(u) && !u.startsWith('https://wa.me/') && !CREDIT_LINK.test(u))
   check(unexpected.length === 0, 'no other external links', `unexpected external links: ${unexpected.join(', ')}`)
 }
@@ -220,7 +220,7 @@ async function interactionChecks(browser) {
 
   // Every briefed homepage headline, in order.
   const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
+  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'dinegrid runs the restaurant.', 'work under way.', 'have land, a farm or an operation to plan?']
   check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
   const h1 = (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim()
   check(h1 === 'It starts on the farm.', 'homepage H1 is "It starts on the farm."', `homepage h1: ${h1}`)
@@ -239,7 +239,7 @@ async function interactionChecks(browser) {
 
   // KVI Tech band: FarmGrid featured, the rest linked to their pages (FamGrid to its site).
   const techLinks = await page.locator('section[aria-labelledby="tech-title"] a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
-  const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', 'https://famgrid.kvinnovations.in/']
+  const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', 'https://famgrid.kvinnovations.in/']
   check(wantTech.every((h, i) => techLinks[i] === h), 'KVI Tech band links FarmGrid and every product', `tech band links: ${techLinks.join(' ')}`)
 
   // Work under way: existing project statuses, unchanged.

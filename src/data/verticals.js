@@ -42,7 +42,7 @@ export const verticals = [
     category: 'Software, ERP platforms, AI and automation',
     role: 'The software that runs the work',
     tagline: 'Software that runs real operations.',
-    body: 'Building ERP platforms and digital products for agriculture and the industries around it, from farm operations and billing to schools and colleges, brick kilns and contractors.',
+    body: 'Building ERP platforms and digital products for agriculture and the industries around it, from farm operations and billing to restaurants, schools and colleges, brick kilns and contractors.',
     highlights: ['ERP and operations platforms', 'Billing, inventory and accounting', 'Farm management with FarmGrid', 'AI and automation, in research'],
     cta: 'Explore KVI Tech',
     layer: 'tech',

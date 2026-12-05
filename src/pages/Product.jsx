@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
-import { PageHero } from '../components/shared.jsx'
+import { PageHero, Surfaces } from '../components/shared.jsx'
 import { company, contactPath, productBySlug, productPage, productPath } from '../data/content.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 import billgridDesktopIcon from '../assets/billgrid-desktop-icon.png'
@@ -73,6 +73,15 @@ function ProductView({ product: p }) {
   return (
     <>
       <PageHero eyebrow={<Eyebrow>{productPage.attribution(p)}</Eyebrow>} title={p.name} lede={p.summary} />
+
+      {p.surfaces && (
+        <section aria-labelledby="surfaces-title" className="on-dark band bg-ink text-paper">
+          <div className="shell">
+            <h2 id="surfaces-title" className="h2 !text-paper">{productPage.surfacesTitle(p)}</h2>
+            <Surfaces items={p.surfaces} />
+          </div>
+        </section>
+      )}
 
       <section className="band">
         <div className="shell grid gap-10 lg:grid-cols-12">

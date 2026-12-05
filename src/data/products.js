@@ -45,6 +45,44 @@ export const allProducts = [
     listed: true,
   },
   {
+    // Source: the DineGrid repository (README, docs/development/backlog.md and
+    // commit history as of 2026-12-05). Public site verified responding (HTTP
+    // 200) on 2026-12-05. Claim only stories marked done or partly done there.
+    id: 'dinegrid',
+    name: 'DineGrid',
+    category: 'Restaurant ERP, POS & hospitality',
+    sector: 'Hospitality',
+    summary:
+      'Restaurant software for counter billing with GST, table service, the kitchen and online ordering, in English and Hindi.',
+    audience: 'Restaurants, cafés, bakeries and quick-service counters, starting in India.',
+    intro:
+      'DineGrid keeps a restaurant on one order book. A bill rung up at the counter, a round taken at a table, a guest’s QR order and an order from the restaurant’s own website all reach the same menu, kitchen, billing and reports.',
+    surfaces: [
+      { title: 'Counter', body: 'Fast billing with GST, discounts with approval limits, cash, UPI and card recorded, and cashier shifts.' },
+      { title: 'Tables', body: 'Floor plans, rounds, table moves and joins, split bills, and a waiter screen for the phone.' },
+      { title: 'Kitchen', body: 'Orders routed to stations, a kitchen display with timers, and printed kitchen tickets.' },
+      { title: 'Guests', body: 'An ordering website for each restaurant and table QR codes, with staff accepting every order.' },
+    ],
+    workflow: ['Menu', 'Order', 'Kitchen', 'Serve', 'Bill', 'Payment', 'Reports'],
+    modules: [
+      'Menu with categories, variants and add-ons, and CSV import',
+      'Counter billing with GST, credit notes and refunds',
+      'Bill printing on 80 mm, 58 mm and A4',
+      'Floors, tables, kitchen stations and kitchen display',
+      'Online ordering for pickup and delivery, and table QR ordering',
+      'Stock items, receipts, wastage, counts and own-farm produce',
+      'Branches, staff roles, manager approvals and an activity log',
+      'Sales, item, payment, tax and shift reports with CSV download',
+    ],
+    scope:
+      'DineGrid is new and still being completed. It needs an internet connection, has no online payment gateway (online orders are paid on delivery or pickup) and does not file GST returns. The waiter, kitchen display and stock features are early versions.',
+    connection:
+      'Farm to table: a restaurant that grows its own food can receive that harvest into DineGrid stock.',
+    url: 'https://dinegrid.kvinnovations.in/',
+    status: 'live',
+    listed: true,
+  },
+  {
     id: 'billgrid',
     name: 'BillGrid',
     category: 'Billing, inventory & accounting',
@@ -249,6 +287,8 @@ export const liveProductCount = allProducts.filter((p) => p.listed && p.status =
 export const productBySlug = (slug) => products.find((p) => p.id === slug)
 
 export const productPath = (p) => `/products/${p.id}`
+
+export const newProduct = allProducts.find((p) => p.id === 'dinegrid')
 
 export const productsNote = 'More products are in active development.'
 

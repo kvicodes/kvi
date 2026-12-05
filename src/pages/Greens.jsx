@@ -1,6 +1,7 @@
+import GreensLogo from '../components/GreensLogo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { Button, Reveal, TextLink } from '../components/ui.jsx'
-import { PageHero, Partnerships, VerticalEyebrow } from '../components/shared.jsx'
+import { PageHero, Partnerships } from '../components/shared.jsx'
 import {
   contactPath,
   featuredProduct,
@@ -9,6 +10,7 @@ import {
   greensChainNote,
   greensScope,
   partnershipModels,
+  ricePack,
 } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
@@ -18,7 +20,12 @@ export default function Greens() {
   return (
     <>
       <PageHero
-        eyebrow={<VerticalEyebrow id="greens" />}
+        eyebrow={
+          <div className="flex items-center gap-5">
+            <GreensLogo size={112} />
+            <p className="eyebrow">{greens.tagline}</p>
+          </div>
+        }
         title={greens.title}
         lede={greens.intro}
         art={<PhotoSlot photo={greens.heroPhoto} eager captioned ratio="aspect-[4/3]" />}
@@ -68,16 +75,18 @@ export default function Greens() {
 
       <section id="agri-products" className="on-dark band scroll-mt-16 bg-forest text-paper">
         <div className="shell grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <PhotoSlot photo={ricePack} captioned ratio="aspect-[814/1312]" sizes="(min-width:520px) 420px, 100vw" className="mx-auto w-full max-w-[420px] lg:col-span-5 [&_figcaption]:!text-paper/70" />
+          <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
             <p className="eyebrow !text-gold-light">{greens.product.statusLine(featuredProduct)}</p>
             <h2 className="h2 mt-5 !text-paper">{featuredProduct.name}</h2>
             <p className="lead mt-6 max-w-[46ch]">{featuredProduct.body}</p>
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p>{featuredProduct.variety}</p>
+            <p className="mt-6">{featuredProduct.variety}</p>
             <p className="mt-5">{greens.product.packs(featuredProduct)}</p>
             <p className="mt-5">{featuredProduct.availability}</p>
-            <Button to={contactPath('product-partnership', { product: 'mokari' })} variant="light" className="mt-7">{greens.product.cta}</Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to={contactPath('product-partnership', { product: 'mokari' })} variant="light">{greens.product.cta}</Button>
+              <Button to="/greens/mokari-gobindbhog-rice" variant="secondary-light">{greens.product.more}</Button>
+            </div>
           </div>
         </div>
       </section>

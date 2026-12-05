@@ -23,6 +23,29 @@ certifications, lab results, capacity, partner-farm sourcing, marketplace
 listings, GI status (the 2017 GI tag is for *Gobindobhog* of West Bengal, not
 Kaimur rice).
 
+## 1 kg pack design (supplied 2026-12-05)
+
+The founder supplied a pack render and the KVI Greens logos. The site shows a
+crop of the **front** only, labelled as a design. "Grown in Mokari" is taken from
+the pack front. The back panel is not published, and these items on it need
+fixing or evidence **before the pack is printed**:
+
+- "Used in Ram Mandir, Ayodhya for kheer making as Prasad": no evidence (see the
+  table below).
+- FSSAI licence "10XXXXXXXXXXX": placeholder.
+- Customer care phone "+91 98765 43210": looks like a placeholder.
+- Barcode "8 906102 345678": looks like a placeholder.
+- `care@kvigreens.in` and `www.kvigreens.in`: confirm KVI owns the domain.
+- Nutrition table: needs a lab report.
+- MRP ₹349: not published on the site until launch.
+
+## DineGrid (added 2026-12-05)
+
+Features are taken from the DineGrid repository backlog and commit history;
+https://dinegrid.kvinnovations.in/ responded the same day. No pilot restaurant
+is recorded yet, so the page says it is new and still being completed, and
+claims no customers.
+
 ## Not published — pending founder evidence
 
 | Proposed claim | Evidence found | What it actually establishes | Safe as written? | Wording if the founder wants something now |

@@ -49,8 +49,8 @@ export const projects = [
     status: 'development',
     description:
       'The first KVI Greens product, a premium aromatic rice planned in 500 g and 1 kg retail packs. It is in pre-launch and not yet on sale.',
-    location: 'Named after Mokari village, Kaimur, India',
-    link: { to: '/greens#agri-products', label: 'About the product' },
+    location: 'Mokari, Kaimur, India',
+    link: { to: '/greens/mokari-gobindbhog-rice', label: 'About the product' },
   },
   {
     slug: 'greens-farm-model',

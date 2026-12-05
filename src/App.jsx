@@ -3,6 +3,7 @@ import SiteLayout from './layouts/SiteLayout.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Greens from './pages/Greens.jsx'
+import Rice from './pages/Rice.jsx'
 import Tech from './pages/Tech.jsx'
 import Infra from './pages/Infra.jsx'
 import Projects from './pages/Projects.jsx'
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/greens" element={<Greens />} />
+          <Route path="/greens/mokari-gobindbhog-rice" element={<Rice />} />
           <Route path="/tech" element={<Tech />} />
           <Route path="/infra" element={<Infra />} />
           <Route path="/projects" element={<Projects />} />

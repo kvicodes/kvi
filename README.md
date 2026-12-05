@@ -10,6 +10,7 @@ Kaimur Valley Innovations Pvt. Ltd.
 ├── KVI Greens   Agriculture, agribusiness and natural resources
 ├── KVI Tech     Agritech, software, AI and automation
 │   ├── FarmGrid       farmgrid.kvinnovations.in (agricultural platform)
+│   ├── DineGrid       dinegrid.kvinnovations.in (restaurant ERP and POS)
 │   ├── BillGrid       billgrid.kvinnovations.in
 │   ├── CampusGrid     campusgrid.kvinnovations.in
 │   ├── BhattaGrid     bhattagrid.kvinnovations.in
@@ -59,6 +60,7 @@ The signature visual is `SitePlan`: one generated farm plan
 | `/` | Homepage |
 | `/about` | Company, vision, mission, philosophy, verticals, direction |
 | `/greens`, `/tech`, `/infra` | The three verticals |
+| `/greens/mokari-gobindbhog-rice` | Mokari Gobindbhog Rice (pre-launch) |
 | `/projects` | Projects and initiatives with status labels |
 | `/products`, `/products/:slug` | Software portfolio and product pages |
 | `/contact` | Enquiry form (`?enquiry=<type>&product=<slug>` preselects) |

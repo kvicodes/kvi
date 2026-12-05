@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import GreensLogo from '../components/GreensLogo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { Button, Eyebrow, Reveal, TextLink } from '../components/ui.jsx'
-import { agriProduct, allProducts, company, hasPage, home, productPath, projects, statuses, whatsappUrl } from '../data/content.js'
+import { agriProduct, allProducts, company, hasPage, home, homeDineGrid, newProduct, productPath, projects, statuses, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -90,12 +91,16 @@ function Rice() {
   return (
     <section aria-labelledby="rice-title" className="band border-t border-line">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <PhotoSlot photo={c.photo} className="aspect-[4/3] lg:col-span-6" />
-        <div className="lg:col-span-5 lg:col-start-8">
+        <PhotoSlot photo={c.photo} captioned ratio="aspect-[814/1312]" sizes="(min-width:520px) 440px, 100vw" className="mx-auto w-full max-w-[440px] lg:col-span-5" />
+        <div className="lg:col-span-6 lg:col-start-7">
+          <GreensLogo size={120} className="mb-7" />
           <Eyebrow>{c.eyebrow}</Eyebrow>
           <h2 id="rice-title" className="h2 mt-5">{c.title}</h2>
           <p className="lead mt-6 max-w-[38ch]">{c.body}</p>
-          <Button to={c.cta.to} className="mt-8">{c.cta.label}</Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to={c.cta.to}>{c.cta.label}</Button>
+            <Button to={c.ask.to} variant="secondary">{c.ask.label}</Button>
+          </div>
         </div>
       </div>
     </section>
@@ -137,7 +142,7 @@ function Tech() {
               )
               const cls = 'block h-full bg-ink px-1 py-6 hover:bg-[#25332A] sm:px-6'
               return (
-                <li key={p.id} className="bg-ink">
+                <li key={p.id} className={`bg-ink ${p.id === 'dinegrid' ? 'sm:col-span-2' : ''}`}>
                   {hasPage(p) ? (
                     <Link to={productPath(p)} className={cls}>{inner}</Link>
                   ) : (
@@ -153,7 +158,37 @@ function Tech() {
   )
 }
 
-/* 5. Work under way, from projects.js with its real statuses. */
+/* 5. The newest product. */
+function DineGrid() {
+  const c = homeDineGrid
+  return (
+    <section aria-labelledby="dinegrid-title" className="band border-b border-line bg-paper-2">
+      <div className="shell">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <h2 id="dinegrid-title" className="h2 mt-5">{c.title}</h2>
+          </div>
+          <p className="lead lg:col-span-4 lg:col-start-9">{c.lead}</p>
+        </div>
+        <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+          {newProduct.surfaces.map((x, i) => (
+            <Reveal as="li" key={x.title} delay={i * 80} className="border-t-2 border-ink pt-4">
+              <h3 className="h3">{x.title}</h3>
+              <p className="mt-3">{x.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button to={c.details.to}>{c.details.label}</Button>
+          <Button href={newProduct.url} external variant="secondary" aria-label={`${c.visit} (opens the DineGrid website)`}>{c.visit}</Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* 6. Work under way, from projects.js with its real statuses. */
 function Work() {
   const c = home.work
   const rows = c.slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
@@ -182,7 +217,7 @@ function Work() {
   )
 }
 
-/* 6. Closing call to action. */
+/* 7. Closing call to action. */
 function Closing() {
   const c = home.closing
   return (
@@ -218,6 +253,7 @@ export default function Home() {
       <Farm />
       <Rice />
       <Tech />
+      <DineGrid />
       <Work />
       <Closing />
     </>

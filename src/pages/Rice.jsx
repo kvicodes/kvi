@@ -1,0 +1,79 @@
+import GreensLogo from '../components/GreensLogo.jsx'
+import PhotoSlot from '../components/PhotoSlot.jsx'
+import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
+import { contactPath, featuredProduct, ricePack, ricePage } from '../data/content.js'
+import { seo } from '../data/seo.js'
+import useDocumentMeta from '../lib/useDocumentMeta.js'
+
+const ENQUIRY = contactPath('product-partnership', { product: 'mokari' })
+
+export default function Rice() {
+  useDocumentMeta(seo.rice)
+  const c = ricePage
+  return (
+    <>
+      <section className="border-b border-line">
+        <div className="shell grid gap-10 pb-16 pt-12 md:pb-24 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-6">
+            <Eyebrow>{c.eyebrow}</Eyebrow>
+            <h1 className="h1 mt-6 text-balance">{featuredProduct.name}</h1>
+            <p className="h3 mt-5 italic">{c.line}</p>
+            <p className="lead mt-6 max-w-[42ch]">{featuredProduct.body}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button to={ENQUIRY}>{c.cta}</Button>
+              <Button to="/greens" variant="secondary">{c.back}</Button>
+            </div>
+          </div>
+          <PhotoSlot photo={ricePack} eager captioned ratio="aspect-[814/1312]" sizes="(min-width:560px) 500px, 100vw" className="mx-auto w-full max-w-[500px] lg:col-span-6" />
+        </div>
+      </section>
+
+      <section aria-labelledby="facts-title" className="band bg-paper-2">
+        <div className="shell grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <GreensLogo tone="green" size={144} />
+            <h2 id="facts-title" className="h2 mt-7">{c.factsTitle}</h2>
+            <p className="mt-5">{featuredProduct.variety}</p>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <dl className="ruled">
+              {c.facts.map(([k, v]) => (
+                <div key={k} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-12 sm:items-baseline">
+                  <dt className="eyebrow sm:col-span-4">{k}</dt>
+                  <dd className="text-ink sm:col-span-8">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="small mt-5 text-muted">{featuredProduct.availability}</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="uses-title" className="on-dark band bg-forest text-paper">
+        <div className="shell">
+          <Eyebrow className="!text-gold-light">{c.usesEyebrow}</Eyebrow>
+          <h2 id="uses-title" className="h2 mt-5 max-w-[14em] !text-paper">{c.usesTitle}</h2>
+          <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
+            {c.uses.map((u) => (
+              <li key={u.title} className="border-t-2 border-paper pt-4">
+                <h3 className="h3 !text-paper">{u.title}</h3>
+                <p className="mt-3 text-paper/90">{u.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="trade-title" className="band">
+        <div className="shell flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 id="trade-title" className="h2 max-w-[16em]">{c.tradeTitle}</h2>
+            <p className="lead mt-5 max-w-[44ch]">{c.tradeBody}</p>
+            <p className="mt-6"><TextLink to="/greens#kaimur-farms" arrow>Kaimur Farms</TextLink></p>
+          </div>
+          <Button to={ENQUIRY} className="shrink-0 self-start lg:self-auto">{c.tradeCta}</Button>
+        </div>
+      </section>
+    </>
+  )
+}

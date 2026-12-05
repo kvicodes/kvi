@@ -93,6 +93,20 @@ export function StatusKey() {
   )
 }
 
+/** The places one product is used, as ruled columns on a dark band. */
+export function Surfaces({ items }) {
+  return (
+    <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((x) => (
+        <li key={x.title} className="border-t-2 border-paper pt-4">
+          <h3 className="h3 !text-paper">{x.title}</h3>
+          <p className="mt-3 text-paper/85">{x.body}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** Products beyond the farm, as a ruled table: it is reference information. */
 export function Portfolio() {
   return (
