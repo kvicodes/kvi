@@ -1,6 +1,7 @@
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { PhotoBand } from '../components/Scenes.jsx'
-import { Eyebrow, Reveal, StatusLabel, TextLink, VerticalMark } from '../components/ui.jsx'
+import { Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
+import VerticalLogo from '../components/VerticalLogo.jsx'
 import { PageHero, Partnerships } from '../components/shared.jsx'
 import { about, operatingChain, projects, scenes, verticalById, verticals } from '../data/content.js'
 import { seo } from '../data/seo.js'
@@ -33,7 +34,7 @@ export default function About() {
             {verticals.map((v) => (
               <article key={v.id} className="grid gap-x-8 gap-y-3 py-8 lg:grid-cols-12">
                 <div className="flex items-center gap-3 lg:col-span-3">
-                  <VerticalMark id={v.id} className="text-forest" />
+                  <span className="flex w-14 shrink-0 justify-center"><VerticalLogo id={v.id} height={44} /></span>
                   <h3 className="h3">{v.name}</h3>
                 </div>
                 <p className="font-medium text-ink lg:col-span-3">{v.role}</p>

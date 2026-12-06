@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Button, Eyebrow, StatusLabel, TextLink, VerticalMark } from './ui.jsx'
+import VerticalLogo from './VerticalLogo.jsx'
 import {
   adjacentProducts,
   company,
@@ -37,8 +38,8 @@ export function PageHero({ title, lede, art, eyebrow, children }) {
 export function VerticalEyebrow({ id }) {
   const v = verticalById(id)
   return (
-    <Eyebrow className="flex items-center gap-2.5">
-      <VerticalMark id={id} size={14} className="text-forest" />
+    <Eyebrow className="flex items-center gap-4">
+      <VerticalLogo id={id} height={56} />
       <span>{v.name}</span>
     </Eyebrow>
   )
