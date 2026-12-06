@@ -104,7 +104,7 @@ export default function Nav() {
                   <NavItem
                     item={item}
                     onClick={close}
-                    className="flex min-h-[56px] items-center font-serif text-[30px] leading-tight decoration-2 underline-offset-[6px]"
+                    className="flex min-h-[56px] items-center font-display font-semibold text-[26px] leading-tight decoration-2 underline-offset-[6px]"
                   />
                 </li>
               ))}

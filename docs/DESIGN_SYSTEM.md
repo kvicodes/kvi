@@ -2,6 +2,14 @@
 
 Source of truth: `src/index.css` (tokens), `tailwind.config.js` (mapping), `src/components/` (parts).
 
+## 2026-12: KV Innovations brand (current)
+Supersedes the colours and display type described in the sections below.
+
+- Logo: `src/components/Logo.jsx`; art in `src/assets/brand/kv-*.webp`, cut from the supplied brand package. The art is raster, so a true vector redraw is still needed for large print. Header: mark and wordmark. Footer: stacked logo with "Farms | Technology | Infrastructure". Do not recolour, stretch or redraw it.
+- Brand palette: navy #0B2D5B, leaf green #4CAF26 (logo only: too light for text), forest #0E5A2B, orange #F59E0B (darkened to #8F5400 for text on light). Tokens are in `src/index.css`.
+- Type: Montserrat headings, Inter body, both self-hosted.
+- The legal and written name stays Kaimur Valley Innovations; "KV Innovations" is how the logo writes it.
+
 ## Brand
 One corporate identity for the group, with each vertical marked by one accent. Colour is rationed: neutral stone and paper surfaces, one dark surface (field).
 

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 // ---------------------------------------------------------------------------
-// KVI "Field Journal" design tokens.
+// KVI design tokens: "Field Journal" layout, KV Innovations brand colours.
 //
 // Colours are defined once as RGB triplets on :root in src/index.css and
 // consumed here, so the palette has one source of truth.
@@ -33,7 +33,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-        serif: ['Fraunces', 'ui-serif', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['Montserrat', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         content: '1200px',

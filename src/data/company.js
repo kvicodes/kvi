@@ -8,6 +8,8 @@
 
 export const company = {
   name: 'Kaimur Valley Innovations',
+  // The name as the logo writes it.
+  brandName: 'KV Innovations',
   legalName: 'Kaimur Valley Innovations Pvt. Ltd.',
   shortName: 'KVI',
   positioning: 'A farm company from Kaimur, India',

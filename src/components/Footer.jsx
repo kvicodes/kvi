@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="shell pb-10 pt-16 md:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
           <div className="col-span-2 md:col-span-12 lg:col-span-3">
-            <Logo />
+            <Logo stacked />
             <p className="mt-5 max-w-[34ch]">{footer.summary}</p>
             <Link to="/contact" className="btn btn-primary mt-6">{footer.cta}</Link>
           </div>

@@ -3,23 +3,24 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   KVI "Field Journal" tokens. RGB triplets, consumed by Tailwind as
-   rgb(var(--token) / <alpha>). Re-skin the site from here.
+   KVI "Field Journal" layout in the KV Innovations brand colours. RGB
+   triplets, consumed by Tailwind as rgb(var(--token) / <alpha>). Re-skin the
+   site from here.
 
-   Warm paper, ink text, one forest green for action and a gold accent.
+   Off-white ground, navy text, forest green for action and an amber accent.
    Thin ruled lines do the structural work: no gradients, glows or glass.
    ========================================================================== */
 :root {
-  --paper: 244 239 228;       /* #F4EFE4 page background */
-  --paper-2: 237 230 214;     /* #EDE6D6 alternate section background */
-  --line: 214 205 184;        /* #D6CDB8 hairlines and dividers */
-  --line-strong: 201 191 168; /* #C9BFA8 column dividers */
-  --ink: 30 42 31;            /* #1E2A1F headings, primary text, dark band */
-  --ink-soft: 58 71 59;       /* #3A473B body text */
-  --muted: 91 107 92;         /* #5B6B5C eyebrows, captions, meta */
-  --forest: 47 93 58;         /* #2F5D3A primary buttons, featured cards */
-  --gold: 132 92 21;          /* #845C15 accent text on light (4.8:1 on paper-2) */
-  --gold-light: 232 217 174;  /* #E8D9AE accent text on ink or forest */
+  --paper: 250 250 246;       /* #FAFAF6 page background */
+  --paper-2: 240 243 235;     /* #F0F3EB alternate section background */
+  --line: 218 224 214;        /* #DAE0D6 hairlines and dividers */
+  --line-strong: 200 208 197; /* #C8D0C5 column dividers */
+  --ink: 11 45 91;            /* #0B2D5B brand navy: headings, dark band */
+  --ink-soft: 45 62 86;       /* #2D3E56 body text */
+  --muted: 84 98 117;         /* #546275 eyebrows, captions, meta */
+  --forest: 14 90 43;         /* #0E5A2B brand forest: primary buttons */
+  --gold: 143 84 0;           /* #8F5400 brand orange, darkened for text on light */
+  --gold-light: 255 208 122;  /* #FFD07A accent text on navy or forest */
 
   /* Legacy names still read by the SVG drawings (Drawings, SitePlan, Photo
      plates). Mapped onto the Field Journal palette; not exposed to Tailwind. */
@@ -34,8 +35,8 @@
   --stone: var(--paper-2);
 
   /* Image placeholder stripe */
-  --stripe-a: #e3dccb;
-  --stripe-b: #ddd5c2;
+  --stripe-a: #e4e9df;
+  --stripe-b: #dae1d5;
 
   color-scheme: light;
 }
@@ -85,39 +86,39 @@
     }
   }
 
-  /* Type scale. Fraunces for headings, Inter for everything else. */
+  /* Type scale. Montserrat for headings, Inter for everything else. */
   .h1 {
-    @apply font-serif font-medium text-ink;
-    font-size: 48px;
-    line-height: 1;
+    @apply font-display font-semibold text-ink;
+    font-size: 40px;
+    line-height: 1.08;
     letter-spacing: -0.02em;
   }
   .h2 {
-    @apply font-serif font-medium text-ink;
-    font-size: 36px;
-    line-height: 1.08;
+    @apply font-display font-semibold text-ink;
+    font-size: 30px;
+    line-height: 1.15;
     letter-spacing: -0.015em;
   }
   @media (min-width: 768px) {
     .h1 {
-      font-size: 64px;
+      font-size: 54px;
     }
     .h2 {
-      font-size: 44px;
+      font-size: 37px;
     }
   }
   @media (min-width: 1024px) {
     .h1 {
-      font-size: 84px;
+      font-size: 68px;
     }
     .h2 {
-      font-size: 52px;
+      font-size: 43px;
     }
   }
   .h3 {
-    @apply font-serif font-medium text-ink;
-    font-size: 24px;
-    line-height: 1.2;
+    @apply font-display font-semibold text-ink;
+    font-size: 21px;
+    line-height: 1.3;
     letter-spacing: -0.01em;
   }
   .lead {
