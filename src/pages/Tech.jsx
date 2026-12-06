@@ -13,7 +13,7 @@ export default function Tech() {
         eyebrow={<VerticalEyebrow id="tech" />}
         title={tech.title}
         lede={tech.intro}
-        art={<PhotoFigure slot="mustard-path" note="Crops in Ludhiana district, Punjab." eager />}
+        art={<PhotoFigure slot="aerial-farm" note="Farm plots in Punjab, seen from above." eager />}
       />
 
       <section className="band">

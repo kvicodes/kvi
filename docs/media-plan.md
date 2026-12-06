@@ -30,7 +30,7 @@ Unsplash slot list was dropped. `npm run media:fetch` now only fetches the video
 
 Nine more Wikimedia Commons photographs, each viewed before use: rice-harvest,
 paddy-sunset, kheer, pulao, festive-kheer (CC0), thali, tandoor, sprinklers and
-mustard-path. Credits are in `src/data/media.js`. Every use carries a caption
+solar-pump (which replaced a mustard field that did not suit KVI Tech or Infra). Credits are in `src/data/media.js`. Every use carries a caption
 saying it is illustrative (see `src/components/Scenes.jsx`); the dish pictures
 also say they were not cooked with KVI rice. A sprinkler photograph whose author
 asks to be contacted before commercial use was not used.

@@ -192,10 +192,10 @@ export const scenes = {
 
 // One picture for each step of the home page model. `own` entries are KVI's.
 export const modelPictures = {
-  '/greens': { own: farmPhotos.egrets, label: 'Kaimur Farms' },
-  '/infra': { slot: 'canal', label: 'Illustrative' },
-  '/tech': { slot: 'mustard-path', label: 'Illustrative' },
-  '/products': { slot: 'thali', label: 'Illustrative' },
+  '/greens': { own: farmPhotos.field, label: 'Kaimur Farms' },
+  '/infra': { slot: 'solar-pump', label: 'Illustrative: solar pump' },
+  '/tech': { slot: 'aerial-farm', label: 'Illustrative: farm plots' },
+  '/products': { own: ricePack, contain: true, label: 'Pack design, not yet on sale' },
 }
 
 /* ---------------------------------------------------------------- About */

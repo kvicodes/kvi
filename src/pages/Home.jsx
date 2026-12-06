@@ -38,13 +38,13 @@ function StepPicture({ picture }) {
   return (
     <figure className="pt-6 md:px-7 md:pt-7">
       {picture.own ? (
-        <div className={`rounded-img ${frame}`}>
-          <img src={picture.own.src} srcSet={picture.own.srcSet} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={picture.own.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <div className={`rounded-img ${frame} ${picture.contain ? 'bg-paper' : ''}`}>
+          <img src={picture.own.src} srcSet={picture.own.srcSet} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={picture.own.alt} loading="lazy" decoding="async" className={`h-full w-full ${picture.contain ? 'object-contain' : 'object-cover'}`} />
         </div>
       ) : (
         <Photo slot={picture.slot} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className={`rounded-img ${frame}`} />
       )}
-      <figcaption className="small mt-2 text-muted">{picture.label}</figcaption>
+      <figcaption className="small mt-2 text-muted lg:max-xl:min-h-[3.2em]">{picture.label}</figcaption>
     </figure>
   )
 }
