@@ -220,7 +220,7 @@ async function interactionChecks(browser) {
 
   // Every briefed homepage headline, in order.
   const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'dinegrid runs the restaurant.', 'work under way.', 'have land, a farm or an operation to plan?']
+  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
   check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
   const h1 = (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim()
   check(h1 === 'It starts on the farm.', 'homepage H1 is "It starts on the farm."', `homepage h1: ${h1}`)

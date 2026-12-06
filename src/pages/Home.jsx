@@ -1,52 +1,59 @@
 import { Link } from 'react-router-dom'
-import GreensLogo from '../components/GreensLogo.jsx'
-import Photo from '../components/Photo.jsx'
-import PhotoSlot from '../components/PhotoSlot.jsx'
-import { PhotoBand, PhotoFigure } from '../components/Scenes.jsx'
-import { Button, Eyebrow, Reveal, TextLink } from '../components/ui.jsx'
-import { agriProduct, allProducts, company, hasPage, home, homeDineGrid, modelPictures, newProduct, productPath, projects, scenes, statuses, whatsappUrl } from '../data/content.js'
+import HillsBand from '../components/HillsBand.jsx'
+import PouchMock from '../components/PouchMock.jsx'
+import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
+import { agriProduct, allProducts, company, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
-/* 1. Hero: the farm first. */
+/* 1. Hero: the farm first. Field green, with the landscape underneath. */
 function Hero() {
   const c = home.hero
   return (
-    <section className="border-b border-line">
-      <div className="shell grid gap-10 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="lg:col-span-6">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <h1 className="h1 mt-6">
-            {c.titleLines[0]}
-            <br />
-            {c.titleLines[1]}
-          </h1>
-          <p className="lead mt-7 max-w-[40ch]">{c.lead}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button to={c.primary.to}>{c.primary.label}</Button>
-            <Button to={c.secondary.to} variant="secondary">{c.secondary.label}</Button>
-          </div>
+    <section className="on-dark bg-field text-paper">
+      <div className="shell pb-14 pt-14 md:pb-20 md:pt-24">
+        <Eyebrow>{c.eyebrow}</Eyebrow>
+        <h1 className="h1 mt-6">
+          {c.titleLines[0]}
+          <br />
+          {c.titleLines[1]}
+        </h1>
+        <p className="lead mt-7 max-w-[600px] text-[#DCE5D6]">{c.lead}</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Button to={c.primary.to} variant="gold">{c.primary.label}</Button>
+          <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
         </div>
-        <PhotoSlot photo={c.photo} eager captioned sizes="(min-width:1024px) 50vw, 100vw" className="lg:col-span-6" ratio="aspect-[4/3] lg:aspect-[5/6]" />
+      </div>
+      <HillsBand photo={c.bandPhoto} />
+    </section>
+  )
+}
+
+/* Stats: the numbers KVI can state. A tile with no value is not drawn. */
+function Stats() {
+  const tiles = home.stats.filter((s) => s.value)
+  if (tiles.length < 2) return null
+  return (
+    <section aria-label="KVI in numbers" className="bg-sand">
+      <div className="shell grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:py-12 lg:grid-cols-4">
+        {tiles.map((s) => (
+          <div key={s.label}>
+            <p className="font-display text-[44px] font-medium leading-none tracking-[-0.02em] text-ink md:text-[56px]">{s.value}</p>
+            <p className="small mt-2 text-ink-soft">{s.label}</p>
+          </div>
+        ))}
       </div>
     </section>
   )
 }
 
-function StepPicture({ picture }) {
-  const frame = 'aspect-[4/3] w-full overflow-hidden'
-  return (
-    <figure className="pt-6 md:px-7 md:pt-7">
-      {picture.own ? (
-        <div className={`rounded-img ${frame} ${picture.contain ? 'bg-paper' : ''}`}>
-          <img src={picture.own.src} srcSet={picture.own.srcSet} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={picture.own.alt} loading="lazy" decoding="async" className={`h-full w-full ${picture.contain ? 'object-contain' : 'object-cover'}`} />
-        </div>
-      ) : (
-        <Photo slot={picture.slot} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className={`rounded-img ${frame}`} />
-      )}
-      <figcaption className="small mt-2 text-muted lg:max-xl:min-h-[3.2em]">{picture.label}</figcaption>
-    </figure>
-  )
+// Each step has its own colour. Fills carry the number (white on the darker
+// three, field green on the gold); `ink` is the shade safe for small text.
+const TONES = {
+  leaf: { fill: 'bg-leaf-ink text-white', ink: 'text-leaf-ink' },
+  clay: { fill: 'bg-clay text-white', ink: 'text-clay-ink' },
+  sky: { fill: 'bg-sky text-white', ink: 'text-sky-ink' },
+  harvest: { fill: 'bg-harvest text-[#1F2A1F]', ink: 'text-harvest-ink' },
 }
 
 /* 2. The model: grow, build, run, offer. */
@@ -59,18 +66,23 @@ function Model() {
           <h2 id="model-title" className="h2 max-w-[14em] lg:col-span-7">{c.title}</h2>
           <p className="lead lg:col-span-4 lg:col-start-9">{c.side}</p>
         </div>
-        <ol className="mt-12 grid gap-px border-t-2 border-ink bg-line-strong md:mt-16 md:grid-cols-2 lg:grid-cols-4">
-          {c.steps.map((s, i) => (
-            <Reveal as="li" key={s.to} delay={i * 80} className="flex flex-col bg-paper-2">
-              <StepPicture picture={modelPictures[s.to]} />
-              <Link to={s.to} className="group flex flex-1 flex-col py-7 md:p-7">
-                <span className="eyebrow index-no !text-gold">{s.label}</span>
-                <span className="h3 mt-5 block">{s.title}</span>
-                <span className="mt-3 block flex-1">{s.body}</span>
-                <span aria-hidden="true" className="arrow mt-5 text-ink">→</span>
-              </Link>
-            </Reveal>
-          ))}
+        <ol className="mt-12 grid border-t-2 border-field md:mt-16 md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
+          {c.steps.map((s, i) => {
+            const tone = TONES[s.tone]
+            return (
+              <Reveal as="li" key={s.to} delay={i * 80} className="border-b border-line lg:border-b-0">
+                <Link to={s.to} className="group flex h-full flex-col py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0 lg:[&:not(:last-child)]:pr-7">
+                  <span className="flex items-center gap-3">
+                    <span aria-hidden="true" className={`flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-semibold ${tone.fill}`}>{s.no}</span>
+                    <span className={`eyebrow !font-semibold ${tone.ink}`}>{s.label}</span>
+                  </span>
+                  <span className="h3 mt-5 block">{s.title}</span>
+                  <span className="mt-3 block flex-1">{s.body}</span>
+                  <span aria-hidden="true" className="arrow mt-5 text-ink">→</span>
+                </Link>
+              </Reveal>
+            )
+          })}
         </ol>
         <p className="mt-10"><TextLink to={c.about.to} arrow>{c.about.label}</TextLink></p>
       </div>
@@ -79,26 +91,47 @@ function Model() {
 }
 
 /* 3. Kaimur Farms: the farm itself, in KVI's own photographs. */
+function FarmPhoto({ photo, ratio, sizes }) {
+  return (
+    <figure className="relative overflow-hidden rounded-2xl bg-field-2">
+      <div className={ratio}>
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={sizes}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <figcaption aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-night/90 to-transparent px-4 pb-3 pt-10 text-sm leading-snug text-paper">
+        {photo.caption}
+      </figcaption>
+    </figure>
+  )
+}
+
 function Farm() {
   const c = home.farm
+  const [wide, ...pair] = c.photos
   return (
-    <section aria-labelledby="farm-title" className="band">
-      <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <Eyebrow>{c.eyebrow}</Eyebrow>
-            <h2 id="farm-title" className="h2 mt-5">{c.title}</h2>
-          </div>
-          <p className="lead lg:col-span-5 lg:col-start-8">{c.body}</p>
+    <section aria-labelledby="farm-title" className="on-dark band bg-field text-paper">
+      <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="lg:col-span-5">
+          <Eyebrow>{c.eyebrow}</Eyebrow>
+          <h2 id="farm-title" className="h2 mt-5">{c.title}</h2>
+          <p className="lead mt-6 text-[#DCE5D6]">{c.body}</p>
+          <p className="mt-8"><TextLink to={c.cta.to} arrow className="!text-gold-light">{c.cta.label}</TextLink></p>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 lg:grid-cols-4">
-          {c.photos.map((p) => (
-            <li key={p.src}>
-              <PhotoSlot photo={p} captioned sizes="(min-width:1024px) 25vw, 50vw" ratio="aspect-[4/5]" />
-            </li>
+        <div className="grid grid-cols-2 gap-3 lg:col-span-7">
+          <div className="col-span-2">
+            <FarmPhoto photo={wide} ratio="aspect-[16/9]" sizes="(min-width:1024px) 58vw, 100vw" />
+          </div>
+          {pair.map((p) => (
+            <FarmPhoto key={p.src} photo={p} ratio="aspect-[4/3]" sizes="(min-width:1024px) 29vw, 50vw" />
           ))}
-        </ul>
-        <p className="mt-8"><TextLink to={c.cta.to} arrow>{c.cta.label}</TextLink></p>
+        </div>
       </div>
     </section>
   )
@@ -107,18 +140,37 @@ function Farm() {
 /* 4. From the farm: the first product under our own name. */
 function Rice() {
   const c = home.rice
+  const message = `${whatsappUrl}?text=${encodeURIComponent(c.cta.message)}`
   return (
-    <section aria-labelledby="rice-title" className="band border-t border-line">
-      <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <PhotoSlot photo={c.photo} captioned ratio="aspect-[814/1312]" sizes="(min-width:520px) 440px, 100vw" className="mx-auto w-full max-w-[440px] lg:col-span-5" />
-        <div className="lg:col-span-6 lg:col-start-7">
-          <GreensLogo size={120} className="mb-7" />
-          <Eyebrow>{c.eyebrow}</Eyebrow>
+    <section aria-labelledby="rice-title" className="band">
+      <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div className="flex h-[460px] items-center justify-center overflow-hidden rounded-2xl bg-sand lg:col-span-6">
+          {c.image ? (
+            <img
+              src={c.image.src}
+              srcSet={c.image.srcSet}
+              sizes="(min-width:1024px) 280px, 60vw"
+              alt={c.image.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-auto max-w-full object-contain py-6"
+            />
+          ) : (
+            <PouchMock name={c.drawn.name} weight={c.drawn.weight} className="h-[400px] w-auto" />
+          )}
+        </div>
+        <div className="lg:col-span-6">
+          <p className="inline-block rounded-full bg-harvest-tint px-3.5 py-1.5 text-sm font-medium text-[#5E400B]">{c.chip}</p>
           <h2 id="rice-title" className="h2 mt-5">{c.title}</h2>
-          <p className="lead mt-6 max-w-[38ch]">{c.body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button to={c.cta.to}>{c.cta.label}</Button>
-            <Button to={c.ask.to} variant="secondary">{c.ask.label}</Button>
+          <p className="lead mt-5 max-w-[40ch]">{c.body}</p>
+          <ul className="mt-6 flex flex-wrap gap-2.5">
+            {c.chips.map((x) => (
+              <li key={x} className="rounded-full border border-field/40 px-3.5 py-1.5 text-sm font-medium text-ink">{x}</li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href={message} external>{c.cta.label}</Button>
+            <TextLink to={c.more.to} arrow>{c.more.label}</TextLink>
           </div>
         </div>
       </div>
@@ -126,42 +178,52 @@ function Rice() {
   )
 }
 
-/* 4. KVI Tech: tested on our ground first. */
+/* 5. KVI Tech: tested on our ground first. */
+const FARM_UNITS = ['Field', 'Orchard', 'Shed', 'Pond']
+
 function Tech() {
   const c = home.tech
   const f = c.featured
   const items = c.products.map((x) => ({ ...allProducts.find((p) => p.id === x.id), line: x.line })).filter((p) => p.listed)
   return (
-    <section aria-labelledby="tech-title" className="on-dark band bg-ink text-paper">
+    <section aria-labelledby="tech-title" className="band bg-paper-2">
       <div className="shell">
-        <Eyebrow className="!text-gold-light">{c.eyebrow}</Eyebrow>
-        <h2 id="tech-title" className="h2 mt-5 !text-paper">{c.title}</h2>
-        <p className="lead mt-6 max-w-[46ch] text-paper/85">{c.lead}</p>
+        <Eyebrow className="!text-sky-ink">{c.eyebrow}</Eyebrow>
+        <h2 id="tech-title" className="h2 mt-5">{c.title}</h2>
+        <p className="lead mt-5 max-w-[46ch]">{c.lead}</p>
 
-        <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12">
-          <article className="flex flex-col rounded-img bg-forest p-7 md:p-9 lg:col-span-5">
-            <p className="eyebrow !text-gold-light">{f.eyebrow}</p>
-            <h3 className="h2 mt-5 !text-paper">{f.title}</h3>
-            <p className="mt-5 flex-1 text-paper/90">{f.body}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-12 grid gap-6 md:mt-14 lg:grid-cols-12">
+          <article className="on-dark flex flex-col rounded-[20px] bg-field p-7 text-paper md:p-10 lg:col-span-7">
+            <p className="eyebrow">{f.eyebrow}</p>
+            <h3 className="h2 mt-4">{f.title}</h3>
+            <p className="mt-5 max-w-[52ch] text-paper/90">{f.body}</p>
+            <div aria-hidden="true" className="mt-8">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {FARM_UNITS.map((u) => (
+                  <span key={u} className="rounded-lg bg-field-2 px-3 py-4 text-center text-sm font-medium text-paper">{u}</span>
+                ))}
+              </div>
+              <div className="mt-2 rounded-lg bg-harvest-light py-2.5 text-center text-sm font-semibold text-field">One farm view</div>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href={agriProduct.url} external variant="light" aria-label={`${f.visit} (opens the FarmGrid website)`}>
                 {f.visit} <span aria-hidden="true" className="ml-1.5">→</span>
               </Button>
-              <Button to={f.details.to} variant="secondary-light">{f.details.label}</Button>
+              <TextLink to={f.details.to} arrow>{f.details.label}</TextLink>
             </div>
           </article>
 
-          <ul className="grid gap-px self-start overflow-hidden border-y border-paper/20 bg-paper/20 sm:grid-cols-2 lg:col-span-7">
-            {items.map((p) => {
+          <ul className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-5">
+            {items.map((p, i) => {
               const inner = (
                 <>
-                  <span className="h3 block !text-paper">{p.name}</span>
-                  <span className="mt-1.5 block text-paper/75">{p.line}</span>
+                  <span className="h3 block text-[21px]">{p.name}{!hasPage(p) && <span aria-hidden="true" className="ml-1.5">↗</span>}</span>
+                  {p.line && <span className="small mt-1.5 block text-muted">{p.line}</span>}
                 </>
               )
-              const cls = 'block h-full bg-ink px-1 py-6 hover:bg-[#25332A] sm:px-6'
+              const cls = 'block h-full rounded-xl border border-line bg-[#FBF8F1] p-5 hover:border-field'
               return (
-                <li key={p.id} className={`bg-ink ${p.id === 'dinegrid' ? 'sm:col-span-2' : ''}`}>
+                <li key={p.id} className={i === 0 ? 'sm:col-span-2' : ''}>
                   {hasPage(p) ? (
                     <Link to={productPath(p)} className={cls}>{inner}</Link>
                   ) : (
@@ -177,64 +239,35 @@ function Tech() {
   )
 }
 
-/* 5. The newest product. */
-function DineGrid() {
-  const c = homeDineGrid
-  return (
-    <section aria-labelledby="dinegrid-title" className="band border-b border-line bg-paper-2">
-      <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow>{c.eyebrow}</Eyebrow>
-            <h2 id="dinegrid-title" className="h2 mt-5">{c.title}</h2>
-          </div>
-          <p className="lead lg:col-span-4 lg:col-start-9">{c.lead}</p>
-        </div>
-        <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-          <PhotoFigure slot="thali" note="A thali on a restaurant table in Delhi." />
-          <PhotoFigure slot="tandoor" note="A tandoor in Meerut." />
-        </div>
-        <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-          {newProduct.surfaces.map((x, i) => (
-            <Reveal as="li" key={x.title} delay={i * 80} className="border-t-2 border-ink pt-4">
-              <h3 className="h3">{x.title}</h3>
-              <p className="mt-3">{x.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button to={c.details.to}>{c.details.label}</Button>
-          <Button href={newProduct.url} external variant="secondary" aria-label={`${c.visit} (opens the DineGrid website)`}>{c.visit}</Button>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* 6. Work under way, from projects.js with its real statuses. */
+const VERTICAL_INK = { greens: 'text-leaf-ink', infra: 'text-clay-ink', tech: 'text-sky-ink' }
+
 function Work() {
   const c = home.work
   const rows = c.slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
   return (
     <section aria-labelledby="work-title" className="band">
-      <div className="shell">
-        <h2 id="work-title" className="h2">{c.title}</h2>
-        <ul className="ruled mt-10 md:mt-12">
-          {rows.map((p) => (
-            <li key={p.slug} className="grid gap-x-6 gap-y-1 py-6 md:grid-cols-12 md:items-baseline">
-              <span className="small font-medium text-gold md:col-span-2">{c.verticalLabel[p.vertical]}</span>
-              <span className="md:col-span-7">
+      <div className="shell grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="work-title" className="h2">{c.title}</h2>
+          <p className="lead mt-5">{c.lead}</p>
+        </div>
+        <div className="lg:col-span-8">
+          <ul className="border-t border-line">
+            {rows.map((p) => (
+              <li key={p.slug} className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 border-b border-line py-5 sm:grid-cols-[6rem_1fr_auto]">
+                <span className={`small col-span-2 font-semibold sm:col-span-1 ${VERTICAL_INK[p.vertical]}`}>{c.verticalLabel[p.vertical]}</span>
                 {p.link?.to ? (
-                  <Link to={p.link.to} className="h3 underline-offset-4 hover:underline">{p.title}</Link>
+                  <Link to={p.link.to} className="font-display text-[22px] leading-tight text-ink underline-offset-4 hover:underline">{p.title}</Link>
                 ) : (
-                  <span className="h3">{p.title}</span>
+                  <span className="font-display text-[22px] leading-tight text-ink">{p.title}</span>
                 )}
-              </span>
-              <span className="small text-muted md:col-span-3 md:text-right">{statuses[p.status].label}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8"><TextLink to={c.all.to} arrow>{c.all.label}</TextLink></p>
+                <StatusLabel status={p.status} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8"><TextLink to={c.all.to} arrow>{c.all.label}</TextLink></p>
+        </div>
       </div>
     </section>
   )
@@ -244,14 +277,14 @@ function Work() {
 function Closing() {
   const c = home.closing
   return (
-    <section aria-labelledby="closing-title" className="band bg-paper-2">
+    <section aria-labelledby="closing-title" className="band bg-harvest text-[#1F2A1F]">
       <div className="shell">
-        <h2 id="closing-title" className="h2 max-w-[16em]">{c.title}</h2>
-        <p className="lead mt-4">{c.sub}</p>
+        <h2 id="closing-title" className="h2 max-w-[16em] !text-[#1F2A1F]">{c.title}</h2>
+        <p className="lead mt-4 text-[#1F2A1F]">{c.sub}</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Button href={whatsappUrl} external>{c.whatsapp}</Button>
-          <Button href={`mailto:${company.email}`} variant="secondary" className="max-w-full break-all max-sm:text-[14px]">
-            {company.email}
+          <Button href={`mailto:${company.email}`} variant="secondary" className="max-w-full !border-[#1F2A1F] !text-[#1F2A1F] hover:!bg-[#1F2A1F] hover:!text-paper">
+            {c.email}
           </Button>
         </div>
       </div>
@@ -272,13 +305,12 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Stats />
       <Model />
       <Farm />
       <Rice />
       <Tech />
-      <DineGrid />
       <Work />
-      <PhotoBand scene={scenes.kaimurRange} />
       <Closing />
     </>
   )

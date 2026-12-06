@@ -4,23 +4,34 @@ import { VerticalMark } from './ui.jsx'
 import { allProducts, company, footer, hasPage, productPath, ui, whatsappUrl } from '../data/content.js'
 import { footerNav, footerVerticals } from '../data/navigation.js'
 
-const HEAD = 'eyebrow'
-const LINK = 'inline-flex min-h-[44px] items-center text-ink-soft hover:text-ink hover:underline underline-offset-4'
+const HEAD = 'eyebrow !text-gold-light'
+const LINK = 'inline-flex min-h-[44px] items-center text-[#C9D3C3] hover:text-paper hover:underline underline-offset-4'
 
 export default function Footer() {
   const listed = allProducts.filter((p) => p.listed)
   return (
-    <footer className="border-t border-line bg-paper-2">
+    <footer className="bg-forest-night text-[#C9D3C3]">
       <div className="shell pb-10 pt-16 md:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
-          <div className="col-span-2 md:col-span-12 lg:col-span-3">
-            <Logo stacked />
-            <p className="mt-5 max-w-[34ch]">{footer.summary}</p>
-            <Link to="/contact" className="btn btn-primary mt-6">{footer.cta}</Link>
+          <div className="col-span-2 md:col-span-12 lg:col-span-4">
+            <Logo stacked reverse />
+            <p className="mt-6 max-w-[34ch]">{footer.summary}</p>
+            <Link to="/contact" className="btn btn-gold mt-6">{footer.cta}</Link>
           </div>
 
-          <nav aria-label="Company" className="md:col-span-3 lg:col-span-2">
-            <h2 className={HEAD}>{footer.columns.company}</h2>
+          <nav aria-label="Our work" className="md:col-span-4 lg:col-span-3">
+            <h2 className={HEAD}>{footer.columns.work}</h2>
+            <ul className="mt-3">
+              {footerVerticals.map((v) => (
+                <li key={v.id}>
+                  <Link to={v.to} className={`gap-2.5 ${LINK}`}>
+                    <VerticalMark id={v.id} size={13} className="text-gold-light" />
+                    {v.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h2 className={`${HEAD} mt-8`}>{footer.columns.company}</h2>
             <ul className="mt-3">
               {footerNav.map((l) => (
                 <li key={l.to}><Link to={l.to} className={LINK}>{l.label}</Link></li>
@@ -28,21 +39,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Our work" className="md:col-span-3 lg:col-span-2">
-            <h2 className={HEAD}>{footer.columns.work}</h2>
-            <ul className="mt-3">
-              {footerVerticals.map((v) => (
-                <li key={v.id}>
-                  <Link to={v.to} className={`gap-2.5 ${LINK}`}>
-                    <VerticalMark id={v.id} size={13} className="text-forest" />
-                    {v.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Products" className="md:col-span-3 lg:col-span-2">
+          <nav aria-label="Products" className="md:col-span-4 lg:col-span-2">
             <h2 className={HEAD}>{footer.columns.products}</h2>
             <ul className="mt-3">
               {listed.map((p) => (
@@ -54,11 +51,11 @@ export default function Footer() {
                   )}
                 </li>
               ))}
-              <li><Link to="/products" className={`${LINK} font-medium`}>{footer.allProducts}</Link></li>
+              <li><Link to="/products" className={`${LINK} font-medium !text-paper`}>{footer.allProducts}</Link></li>
             </ul>
           </nav>
 
-          <div className="col-span-2 md:col-span-3 lg:col-span-3">
+          <div className="col-span-2 md:col-span-4 lg:col-span-3">
             <h2 className={HEAD}>{footer.columns.contact}</h2>
             <ul className="mt-3">
               <li><a href={`mailto:${company.email}`} className={`break-words ${LINK} [overflow-wrap:anywhere] xl:[overflow-wrap:normal]`}>{company.email}</a></li>
@@ -68,14 +65,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-line-strong pt-6 text-sm text-muted lg:flex-row lg:items-start lg:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-paper/15 pt-6 text-sm text-[#B4C1AE] lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-1">
             <p>© {new Date().getFullYear()} {company.legalName} · {company.origin}, {company.region}</p>
             <p>{footer.photoNote}</p>
           </div>
           <p className="flex shrink-0 gap-6">
             {footer.legal.map((l) => (
-              <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-ink hover:underline underline-offset-4">{l.label}</Link>
+              <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-paper hover:underline underline-offset-4">{l.label}</Link>
             ))}
           </p>
         </div>

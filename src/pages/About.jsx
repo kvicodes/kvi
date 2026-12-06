@@ -60,16 +60,18 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="founder-title" className="band bg-paper-2">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center">
-          <PhotoSlot photo={about.founder.photo} className="aspect-[4/5] max-w-md lg:col-span-5" />
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Eyebrow>{about.founder.eyebrow}</Eyebrow>
-            <h2 id="founder-title" className="h2 mt-5">{about.founder.name}</h2>
-            <p className="lead mt-6 max-w-[40ch]">{about.founder.body}</p>
+      {about.founder.name && about.founder.body && (
+        <section aria-labelledby="founder-title" className="band bg-paper-2">
+          <div className={`shell grid gap-10 lg:grid-cols-12 lg:items-center`}>
+            {about.founder.photo?.src && <PhotoSlot photo={about.founder.photo} className="aspect-[4/5] max-w-md lg:col-span-5" />}
+            <div className={about.founder.photo?.src ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-8'}>
+              <Eyebrow>{about.founder.eyebrow}</Eyebrow>
+              <h2 id="founder-title" className="h2 mt-5">{about.founder.name}</h2>
+              <p className="lead mt-6 max-w-[40ch]">{about.founder.body}</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="band">
         <div className="shell">

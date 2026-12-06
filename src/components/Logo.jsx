@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom'
 import mark from '../assets/brand/kv-mark.webp'
 import stackedLogo from '../assets/brand/kv-stacked.webp'
+import stackedWhite from '../assets/brand/kv-stacked-white.webp'
 import wordmark from '../assets/brand/kv-wordmark.webp'
 import { company } from '../data/company.js'
 
 /**
  * The KV Innovations logo. The header lockup is the mark beside the wordmark,
  * without the descriptor line, which is unreadable at header size. `stacked`
- * is the full logo with the descriptor, for places with room.
+ * is the full logo with the descriptor, for places with room; `reverse` is
+ * its white version, for dark green backgrounds.
  * The artwork is raster and supplied by KVI: do not recolour or redraw it.
  */
-export default function Logo({ onClick, stacked = false, className = '' }) {
+export default function Logo({ onClick, stacked = false, reverse = false, className = '' }) {
   return (
     <Link
       to="/"
@@ -19,7 +21,7 @@ export default function Logo({ onClick, stacked = false, className = '' }) {
       className={`inline-flex min-h-[44px] items-center gap-2.5 ${className}`}
     >
       {stacked ? (
-        <img src={stackedLogo} width={640} height={336} alt="" className="h-auto w-full max-w-[260px]" />
+        <img src={reverse ? stackedWhite : stackedLogo} width={640} height={reverse ? 318 : 336} alt="" className="h-auto w-full max-w-[260px]" />
       ) : (
         <>
           <img src={mark} width={160} height={125} alt="" className="h-9 w-auto shrink-0 sm:h-10" />

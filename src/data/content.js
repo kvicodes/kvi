@@ -6,21 +6,21 @@
 // projects, verticals, company, contact, media, seo) and are re-exported at
 // the bottom, so a page can take everything it needs from this one file.
 //
-// Rules: no invented facts. Where something is missing, the copy says
-// `[ADD: …]` visibly until KVI fills it in. Location is always "Kaimur, India".
+// Rules: no invented facts. Where something is missing, store `null` and the
+// page hides that item; no placeholder text is ever rendered. Location is
+// always "Kaimur, India".
 //
 // Photos: a `photo` entry with `src: null` renders a striped placeholder
 // showing its `caption`. To use a real photograph, import it (or put it in
 // public/) and set `src`, plus a real `alt`. That is the only change needed.
 // ---------------------------------------------------------------------------
 
-import { company } from './company.js'
+import { company, whatsappUrl } from './company.js'
 import { farmPhotos } from './farmPhotos.js'
+import { allProducts } from './products.js'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
 import ricePackLarge from '../assets/products/mokari-gobindbhog-1kg-814.webp'
 import { deliversDirectly } from '../lib/submitContact.js'
-
-const placeholder = (caption) => ({ src: null, alt: '', caption })
 
 /* ---------------------------------------------------------------- Photos */
 
@@ -35,7 +35,7 @@ export const ricePack = {
 
 export const photos = {
   homeHero: farmPhotos.landscape,
-  aboutFounder: placeholder('[Your photo: founder on the farm]'),
+  aboutFounder: null, // { src, alt } of the founder on the farm
 }
 
 /* ---------------------------------------------------------------- Shared */
@@ -78,37 +78,55 @@ export const partnerships = {
 
 export const home = {
   hero: {
-    eyebrow: 'Kaimur Valley Innovations · Kaimur, India',
+    eyebrow: 'A farm company · Kaimur, India',
     titleLines: ['It starts', 'on the farm.'],
     lead: 'KVI is a farm company from Kaimur. We grow on our own land, build the infrastructure our farm needs, and write the software that runs it. What works for us, we offer to other farms and businesses.',
     primary: { label: 'See how we work', to: '/#model' },
-    secondary: { label: 'Talk to us', to: '/contact' },
-    photo: photos.homeHero,
+    secondary: { label: 'WhatsApp us', href: whatsappUrl },
+    // The landscape under the hero is a drawing. Set this to a photo entry
+    // (for example farmPhotos.landscape) to show a photograph instead.
+    bandPhoto: null,
   },
+  // Numbers for the strip under the hero. `null` hides a tile, and the strip
+  // hides itself with fewer than two values. Fill in only what is true.
+  stats: [
+    { value: null, label: 'acres farmed in Kaimur' },
+    { value: null, label: 'ponds' },
+    { value: String(allProducts.filter((p) => p.listed).length), label: 'KVI Tech products' },
+    { value: null, label: 'on our own ground since' },
+  ],
   model: {
     title: 'Farm first. Everything else grows from it.',
     side: "We don't run separate businesses. We run a farm, and solve what the farm needs, in the order it needs it.",
     steps: [
       {
-        label: '01 · Grow',
+        no: '1',
+        label: 'Grow',
+        tone: 'leaf',
         title: 'KVI Greens',
         body: 'Crops, orchards, ponds and livestock on our own and partner farms, and produce sold under our own name.',
         to: '/greens',
       },
       {
-        label: '02 · Build',
+        no: '2',
+        label: 'Build',
+        tone: 'clay',
         title: 'KVI Infra',
         body: 'The water, roads, power, sheds and structures a working farm stands on. Farm infrastructure, not general construction.',
         to: '/infra',
       },
       {
-        label: '03 · Run',
+        no: '3',
+        label: 'Run',
+        tone: 'sky',
         title: 'KVI Tech',
         body: 'Software that keeps land, labour, inputs, stock and cash in one place, starting with FarmGrid, which manages and operates farms.',
         to: '/tech',
       },
       {
-        label: '04 · Offer',
+        no: '4',
+        label: 'Offer',
+        tone: 'harvest',
         title: 'To others',
         body: 'What proves itself on our ground becomes a product or service for other farms and businesses.',
         to: '/products',
@@ -120,16 +138,23 @@ export const home = {
     eyebrow: 'Kaimur Farms · KVI Greens',
     title: 'Our farm, in Kaimur.',
     body: 'Kaimur Farms is an integrated farm development project from KVI Greens: fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm in Kaimur, India.',
-    photos: [farmPhotos.pond, farmPhotos.fishHarvest, farmPhotos.poultryShed, farmPhotos.mustard],
+    // One wide photo, then two side by side. farmPhotos.poultryShed also fits.
+    photos: [farmPhotos.pond, farmPhotos.fishHarvest, farmPhotos.mustard],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
   },
   rice: {
-    eyebrow: 'From the farm · Pre-launch',
+    chip: 'Pre-launch · first harvest',
     title: 'Mokari Gobindbhog Rice',
-    body: 'A fragrant, short-grain aromatic rice from KVI Greens. The first product our farm sends out under our own name.',
-    cta: { label: 'See the rice', to: '/greens/mokari-gobindbhog-rice' },
-    ask: { label: 'Ask about the first harvest', to: '/contact?enquiry=product-partnership&product=mokari#enquiry' },
-    photo: ricePack,
+    body: 'A fragrant, short-grain aromatic rice named for Mokari village in Kaimur. The first product our farm sends out under our own name.',
+    chips: ['500 g pack', '1 kg pack', 'Grown in Mokari'],
+    // The pack picture. Set to null to show the drawn pouch instead.
+    image: ricePack,
+    drawn: { name: 'Gobindbhog Rice', weight: 'Net weight 1 kg' },
+    cta: {
+      label: 'Register interest',
+      message: 'Hello KVI, I would like to know about Mokari Gobindbhog Rice and the first harvest.',
+    },
+    more: { label: 'See the rice', to: '/greens/mokari-gobindbhog-rice' },
   },
   tech: {
     eyebrow: 'KVI Tech',
@@ -159,22 +184,15 @@ export const home = {
     // Project slugs from projects.js, shown with their existing statuses.
     slugs: ['kaimur-farms', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
     verticalLabel: { greens: 'Greens', infra: 'Infra', tech: 'Tech' },
+    lead: 'What we are building now, with its real status.',
     all: { label: 'All projects and initiatives', to: '/projects' },
   },
   closing: {
     title: 'Have land, a farm or an operation to plan?',
     sub: "Let's start with the ground.",
     whatsapp: `WhatsApp ${company.phone}`,
+    email: 'Email us',
   },
-}
-
-/* Home: the newest KVI Tech product. Surfaces come from products.js. */
-export const homeDineGrid = {
-  eyebrow: 'New from KVI Tech',
-  title: 'DineGrid runs the restaurant.',
-  lead: 'Counter, tables, kitchen and online orders feed one order book, in English and Hindi.',
-  details: { label: 'Product details', to: '/products/dinegrid' },
-  visit: 'Visit DineGrid',
 }
 
 /* ---------------------------------------------- Illustrative photographs */
@@ -188,14 +206,6 @@ export const scenes = {
   sprinklers: { slot: 'sprinklers', line: 'Water decides what a field can do.', note: 'Irrigation at Bhigwan, Maharashtra.' },
   farmgrid: { slot: 'aerial-farm', line: 'Many plots, one record.', note: 'Farm plots in Punjab, seen from above.' },
   dinegrid: { slot: 'tandoor', line: 'From the counter to the tandoor.', note: 'A tandoor in Meerut, Uttar Pradesh.' },
-}
-
-// One picture for each step of the home page model. `own` entries are KVI's.
-export const modelPictures = {
-  '/greens': { own: farmPhotos.field, label: 'Kaimur Farms' },
-  '/infra': { slot: 'solar-pump', label: 'Illustrative: solar pump' },
-  '/tech': { slot: 'aerial-farm', label: 'Illustrative: farm plots' },
-  '/products': { own: ricePack, contain: true, label: 'Pack design, not yet on sale' },
 }
 
 /* ---------------------------------------------------------------- About */
@@ -213,8 +223,9 @@ export const about = {
   verticalsTitle: 'Three ways of working the same ground.',
   founder: {
     eyebrow: 'Founder',
-    name: '[ADD: founder name]',
-    body: '[ADD: 2–3 lines on why KVI started in Kaimur]',
+    // The founder block on /about shows only when both name and body are set.
+    name: null,
+    body: null,
     photo: photos.aboutFounder,
   },
   stateTitle: 'Long-term direction, stated plainly.',

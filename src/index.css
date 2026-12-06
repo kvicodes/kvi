@@ -3,24 +3,38 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   KVI "Field Journal" layout in the KV Innovations brand colours. RGB
-   triplets, consumed by Tailwind as rgb(var(--token) / <alpha>). Re-skin the
-   site from here.
+   KVI "Field Journal" tokens. RGB triplets, consumed by Tailwind as
+   rgb(var(--token) / <alpha>). Re-skin the site from here.
 
-   Off-white ground, navy text, forest green for action and an amber accent.
-   Thin ruled lines do the structural work: no gradients, glows or glass.
+   Colours come from the KVI Greens logo: field green, a gold, sky blue and
+   roof red, on warm paper. Each step of the model has its own colour (leaf,
+   clay, sky, harvest). The *-ink shades are the ones safe for small text on
+   paper. Thin ruled lines do the structural work: no gradients, glows or glass.
    ========================================================================== */
 :root {
-  --paper: 250 250 246;       /* #FAFAF6 page background */
-  --paper-2: 240 243 235;     /* #F0F3EB alternate section background */
-  --line: 218 224 214;        /* #DAE0D6 hairlines and dividers */
-  --line-strong: 200 208 197; /* #C8D0C5 column dividers */
-  --ink: 11 45 91;            /* #0B2D5B brand navy: headings, dark band */
-  --ink-soft: 45 62 86;       /* #2D3E56 body text */
-  --muted: 84 98 117;         /* #546275 eyebrows, captions, meta */
-  --forest: 14 90 43;         /* #0E5A2B brand forest: primary buttons */
-  --gold: 143 84 0;           /* #8F5400 brand orange, darkened for text on light */
-  --gold-light: 255 208 122;  /* #FFD07A accent text on navy or forest */
+  --paper: 244 239 228;       /* #F4EFE4 page background, text on dark */
+  --paper-2: 239 232 216;     /* #EFE8D8 alternate section background */
+  --sand: 233 225 207;        /* #E9E1CF stats strip, product backdrop */
+  --line: 220 209 186;        /* #DCD1BA hairlines and dividers */
+  --line-strong: 201 191 168; /* #C9BFA8 column dividers */
+  --ink: 31 59 45;            /* #1F3B2D field green: headings, hero, dark bands */
+  --field: 31 59 45;          /* same colour, named for its role on bands */
+  --field-2: 47 90 63;        /* #2F5A3F tiles on field */
+  --ink-soft: 46 58 48;       /* #2E3A30 body text */
+  --muted: 91 107 92;         /* #5B6B5C eyebrows, captions, meta */
+  --forest: 31 59 45;         /* primary buttons */
+  --forest-night: 23 41 31;   /* #17291F footer */
+  --leaf: 92 138 85;          /* #5C8A55 Grow (fills, not small text) */
+  --leaf-ink: 63 107 58;      /* #3F6B3A Grow, small text on paper */
+  --clay: 181 82 59;          /* #B5523B Build */
+  --clay-ink: 154 67 48;      /* #9A4330 Build, small text on paper */
+  --sky: 59 111 143;          /* #3B6F8F Run */
+  --sky-ink: 47 94 122;       /* #2F5E7A Run, small text on paper */
+  --sky-light: 143 183 207;   /* #8FB7CF illustrations */
+  --harvest: 200 147 46;      /* #C8932E Offer, contact band */
+  --harvest-tint: 243 223 176;/* #F3DFB0 "In development" chips (text #5E400B) */
+  --gold: 122 84 16;          /* #7A5410 harvest-ink: small gold text on paper */
+  --gold-light: 224 179 86;   /* #E0B356 harvest-light: accents on dark green */
 
   /* Legacy names still read by the SVG drawings (Drawings, SitePlan, Photo
      plates). Mapped onto the Field Journal palette; not exposed to Tailwind. */
@@ -35,8 +49,8 @@
   --stone: var(--paper-2);
 
   /* Image placeholder stripe */
-  --stripe-a: #e4e9df;
-  --stripe-b: #dae1d5;
+  --stripe-a: #e3dccb;
+  --stripe-b: #ddd5c2;
 
   color-scheme: light;
 }
@@ -86,39 +100,33 @@
     }
   }
 
-  /* Type scale. Montserrat for headings, Inter for everything else. */
+  /* Type scale. Fraunces for headings, Inter for everything else. */
   .h1 {
-    @apply font-display font-semibold text-ink;
-    font-size: 40px;
-    line-height: 1.08;
+    @apply font-display font-medium text-ink;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1.05;
     letter-spacing: -0.02em;
   }
   .h2 {
-    @apply font-display font-semibold text-ink;
-    font-size: 30px;
-    line-height: 1.15;
+    @apply font-display font-medium text-ink;
+    font-size: 34px;
+    line-height: 1.1;
     letter-spacing: -0.015em;
   }
   @media (min-width: 768px) {
-    .h1 {
-      font-size: 54px;
-    }
     .h2 {
-      font-size: 37px;
+      font-size: 44px;
     }
   }
   @media (min-width: 1024px) {
-    .h1 {
-      font-size: 68px;
-    }
     .h2 {
-      font-size: 43px;
+      font-size: 52px;
     }
   }
   .h3 {
-    @apply font-display font-semibold text-ink;
-    font-size: 21px;
-    line-height: 1.3;
+    @apply font-display font-medium text-ink;
+    font-size: 24px;
+    line-height: 1.2;
     letter-spacing: -0.01em;
   }
   .lead {
@@ -153,7 +161,7 @@
     cursor: progress;
   }
   .btn-primary {
-    @apply border border-forest bg-forest text-paper hover:border-ink hover:bg-ink;
+    @apply border border-forest bg-forest text-paper hover:border-field-2 hover:bg-field-2;
   }
   .btn-secondary {
     @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
@@ -162,8 +170,22 @@
   .btn-light {
     @apply border border-paper bg-paper text-ink hover:border-gold-light hover:bg-gold-light;
   }
+  /* Gold on field green: the one loud button of a dark band. */
+  .btn-gold {
+    @apply border border-gold-light bg-gold-light text-field hover:border-paper hover:bg-paper;
+  }
   .btn-secondary-light {
     @apply border border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
+  }
+
+  /* Dark bands: headings and eyebrows switch to the on-paper colours. */
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3 {
+    color: rgb(var(--paper));
+  }
+  .on-dark .eyebrow {
+    color: rgb(var(--gold-light));
   }
 
   /* Text link: a quiet underline that thickens on hover. */
