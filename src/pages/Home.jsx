@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import HillsBand from '../components/HillsBand.jsx'
 import PouchMock from '../components/PouchMock.jsx'
+import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
 import { agriProduct, allProducts, company, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
@@ -217,6 +218,17 @@ function Tech() {
             {items.map((p, i) => {
               const inner = (
                 <>
+                  {p.screens && i === 0 && (
+                    <img
+                      src={SCREENS[p.screens[0].key].thumb}
+                      width="800"
+                      height="454"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="mb-4 block h-auto w-full rounded-lg border border-line"
+                    />
+                  )}
                   <span className="h3 block text-[21px]">{p.name}{!hasPage(p) && <span aria-hidden="true" className="ml-1.5">↗</span>}</span>
                   {p.line && <span className="small mt-1.5 block text-muted">{p.line}</span>}
                 </>

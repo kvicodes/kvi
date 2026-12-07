@@ -420,6 +420,8 @@ export const productPage = {
   ask: (p) => `Ask about ${p.name}`,
   windowsApp: 'Windows app',
   covers: 'What it covers',
+  screensTitle: 'On screen.',
+  screensNote: 'Screens from the demo restaurant with sample data. Dish photos are samples, credited on the screen.',
   surfacesTitle: (p) => `Where ${p.name} works.`,
   workflow: 'Workflow',
   all: 'All KVI Tech products',

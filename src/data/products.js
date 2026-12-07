@@ -78,6 +78,13 @@ export const allProducts = [
       'DineGrid is new and still being completed. It needs an internet connection, has no online payment gateway (online orders are paid on delivery or pickup) and does not file GST returns. The waiter, kitchen display and stock features are early versions.',
     connection:
       'Farm to table: a restaurant that grows its own food can receive that harvest into DineGrid stock.',
+    // Real screens from the live demo restaurant (sample data), cropped from
+    // browser screenshots. Files: src/assets/products/dinegrid-*.webp.
+    screens: [
+      { key: 'counter', alt: 'DineGrid counter billing screen: menu categories and dishes with prices on the left, the current bill and shift controls on the right.', caption: 'Counter billing: dishes by category, veg and non-veg marked, one tap to add to the bill.' },
+      { key: 'store', alt: 'The ordering website for a demo restaurant, with pickup and home delivery choices and a menu grouped into Starters and Biryani.', caption: 'The restaurant’s own ordering website, with pickup or home delivery.' },
+      { key: 'shift', alt: 'DineGrid bill panel with counter sale, takeaway, dine-in and home delivery tabs, and a shift and cash drawer box with a Close shift button.', caption: 'Bill types, hold and resume, and cashier shifts with a cash count.' },
+    ],
     url: 'https://dinegrid.kvinnovations.in/',
     status: 'live',
     listed: true,
