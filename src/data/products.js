@@ -81,7 +81,7 @@ export const allProducts = [
     // Real screens from the live demo restaurant (sample data), cropped from
     // browser screenshots. Files: src/assets/products/dinegrid-*.webp.
     screens: [
-      { key: 'counter', alt: 'DineGrid counter billing screen: menu categories and dishes with prices on the left, the current bill and shift controls on the right.', caption: 'Counter billing: dishes by category, veg and non-veg marked, one tap to add to the bill.' },
+      { key: 'counter', alt: 'DineGrid counter billing screen: dishes with photos and prices, and a current bill holding Dal Tadka and Tandoori Roti with an items total and a charge button.', caption: 'Counter billing: one tap adds a dish, quantities change on the bill, and the total is ready to charge.' },
       { key: 'store', alt: 'The ordering website for a demo restaurant, with pickup and home delivery choices and a menu grouped into Starters and Biryani.', caption: 'The restaurant’s own ordering website, with pickup or home delivery.' },
       { key: 'shift', alt: 'DineGrid bill panel with counter sale, takeaway, dine-in and home delivery tabs, and a shift and cash drawer box with a Close shift button.', caption: 'Bill types, hold and resume, and cashier shifts with a cash count.' },
     ],
