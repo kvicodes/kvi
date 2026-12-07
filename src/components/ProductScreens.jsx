@@ -22,7 +22,15 @@ function Shot({ shot, sizes, eager }) {
   )
 }
 
-/** The first screen full width, the rest side by side beneath it. */
+/**
+ * The first screen is full width. Screens after it are too when marked
+ * `layout: 'full'`; otherwise a wide one sits beside a tall one.
+ */
+function span(screen, i) {
+  if (screen.layout === 'full') return 'md:col-span-12'
+  return i === 0 ? 'md:col-span-7' : 'md:col-span-5'
+}
+
 export default function ProductScreens({ screens, title, note }) {
   const [first, ...rest] = screens
   return (
@@ -35,8 +43,8 @@ export default function ProductScreens({ screens, title, note }) {
         {rest.length > 0 && (
           <div className="mt-8 grid items-start gap-8 md:grid-cols-12">
             {rest.map((r, i) => (
-              <div key={r.key} className={i === 0 ? 'md:col-span-7' : 'md:col-span-5'}>
-                <Shot shot={r} sizes="(min-width: 768px) 55vw, 100vw" />
+              <div key={r.key} className={span(r, i)}>
+                <Shot shot={r} sizes={span(r, i) === 'md:col-span-12' ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 768px) 55vw, 100vw'} />
               </div>
             ))}
           </div>

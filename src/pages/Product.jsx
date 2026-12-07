@@ -77,7 +77,7 @@ function ProductView({ product: p }) {
       <PageHero eyebrow={<Eyebrow>{productPage.attribution(p)}</Eyebrow>} title={p.name} lede={p.summary} />
 
       {p.screens ? (
-        <ProductScreens screens={p.screens} title={productPage.screensTitle} note={productPage.screensNote} />
+        <ProductScreens screens={p.screens} title={productPage.screensTitle} note={p.screensNote} />
       ) : (
         scenes[p.id] && <PhotoBand scene={scenes[p.id]} />
       )}

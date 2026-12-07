@@ -85,6 +85,7 @@ export const allProducts = [
       { key: 'store', alt: 'The ordering website for a demo restaurant, with pickup and home delivery choices and a menu grouped into Starters and Biryani.', caption: 'The restaurant’s own ordering website, with pickup or home delivery.' },
       { key: 'shift', alt: 'DineGrid bill panel with counter sale, takeaway, dine-in and home delivery tabs, and a shift and cash drawer box with a Close shift button.', caption: 'Bill types, hold and resume, and cashier shifts with a cash count.' },
     ],
+    screensNote: 'Screens from the demo restaurant with sample data. Dish photos are samples, credited on the screen.',
     url: 'https://dinegrid.kvinnovations.in/',
     status: 'live',
     listed: true,
@@ -110,6 +111,16 @@ export const allProducts = [
     ],
     scope:
       'GST return filing (GSTR-1/3B), e-invoicing and e-way bills are not part of the current release.',
+    // Real screens from the demo account, cropped from browser screenshots.
+    // Third-party names, phones and GSTIN in the supplier PDF are pixelated in
+    // the image file itself. Files: src/assets/products/billgrid-*.webp.
+    screens: [
+      { key: 'bgDashboard', alt: 'BillGrid dashboard for a demo business: overdue invoices, out-of-stock items and a draft invoice to act on, then sales, receivables, payables and a sales trend chart.', caption: 'Dashboard: what needs action today, then sales, money owed, money due and stock.' },
+      { key: 'bgInvoice', layout: 'full', alt: 'BillGrid new sales invoice with a barcode and product search box, two items with HSN codes, stock and GST, and CGST and SGST totals.', caption: 'Sales invoice with barcode or product search, HSN, stock on hand and GST worked out.' },
+      { key: 'bgPurchases', layout: 'full', alt: 'BillGrid purchase bills list with purchased, paid and outstanding totals and a table of supplier bills marked unpaid or paid.', caption: 'Purchase bills: what was bought, what is paid and what is still outstanding.' },
+      { key: 'bgImport', layout: 'full', alt: 'BillGrid import review: a supplier PDF invoice on the left with private details blurred, and the lines read from it matched to products on the right.', caption: 'Supplier invoice import: check what BillGrid read against the document, then approve it.' },
+    ],
+    screensNote: 'Screens from a demo account. Names, phone numbers and GSTIN on the supplier document are blurred.',
     url: 'https://billgrid.kvinnovations.in/',
     status: 'live',
     listed: true,
