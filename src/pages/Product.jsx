@@ -46,11 +46,34 @@ function DesktopDownload({ product: p }) {
           <ol className="mt-3 list-decimal space-y-2 border-t-2 border-ink pl-5 pt-3">
             {t.steps(d, p).map((s) => <li key={s} className="break-words">{s}</li>)}
           </ol>
+          {d.note && <p className="small mt-6 text-ink">{d.note}</p>}
           <p className="small mt-6 text-muted">{t.warning}</p>
           <p className="small mt-4 text-muted">
             {t.sha(d)} <code className="break-all text-ink">{d.installerSha256}</code>
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/** Desktop, tablet and phone setup for products with `deviceApps`. */
+function DeviceApps({ product: p }) {
+  return (
+    <section id="devices" aria-labelledby="devices-title" className="band scroll-mt-16 bg-paper-2">
+      <div className="shell">
+        <h2 id="devices-title" className="h2">{productPage.devicesTitle(p)}</h2>
+        <p className="lead mt-6 max-w-3xl">{productPage.devicesNote(p)}</p>
+        <ul className="ruled mt-10 grid gap-x-10 md:grid-cols-3">
+          {p.deviceApps.map((a) => (
+            <li key={a.title} className="py-4">
+              <p className="eyebrow">{a.kind}</p>
+              <h3 className="mt-1 text-xl font-medium">{a.title}</h3>
+              <p className="mt-2">{a.body}</p>
+              <p className="small mt-3 text-muted">{a.status}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -105,6 +128,7 @@ function ProductView({ product: p }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={p.url} external aria-label={`${p.name} website`}>{productPage.visit(p)}</Button>
               <Button to={contactPath('technology', { product: p.id })} variant="secondary">{productPage.ask(p)}</Button>
+              {p.deviceApps && <Button href="#devices" variant="secondary">{productPage.devicesLink}</Button>}
               {p.desktopApp && <Button href="#desktop" variant="secondary">{productPage.windowsApp}</Button>}
             </div>
           </div>
@@ -128,8 +152,15 @@ function ProductView({ product: p }) {
           </div>
         )}
 
-        {!p.desktopApp && <p className="shell mt-14"><TextLink to="/products" arrow>{productPage.all}</TextLink></p>}
+        {!p.desktopApp && !p.deviceApps && <p className="shell mt-14"><TextLink to="/products" arrow>{productPage.all}</TextLink></p>}
       </section>
+
+      {p.deviceApps && (
+        <>
+          <DeviceApps product={p} />
+          {!p.desktopApp && <p className="shell band"><TextLink to="/products" arrow>{productPage.all}</TextLink></p>}
+        </>
+      )}
 
       {p.desktopApp && (
         <>

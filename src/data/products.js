@@ -86,6 +86,30 @@ export const allProducts = [
       { key: 'shift', alt: 'DineGrid bill panel with counter sale, takeaway, dine-in and home delivery tabs, and a shift and cash drawer box with a Close shift button.', caption: 'Bill types, hold and resume, and cashier shifts with a cash count.' },
     ],
     screensNote: 'Screens from the demo restaurant with sample data. Dish photos are samples, credited on the screen.',
+    // Source: DineGrid repo, frontend/src/components/device-apps.tsx and backlog
+    // DG-802, DG-1003, DG-1004 (2026-12-09). The Windows app is the Tauri shell in the
+    // DineGrid repo's desktop/ folder; the kitchen tablet and waiter phone have no
+    // store app, only installable web screens.
+    deviceApps: [
+      { title: 'Windows counter', kind: 'Desktop', body: 'Install the Windows app below. It opens DineGrid Billing and DineGrid Kitchen full screen and prints without a print window. Without the app, a setup file from Your account adds the same two desktop icons using Chrome or Edge.', status: 'Not yet tried on a Windows counter.' },
+      { title: 'Kitchen tablet', kind: 'Tablet', body: 'The kitchen screen installs from the browser menu with its own icon and keeps the screen on while it is open.', status: 'Not yet tried on a real tablet.' },
+      { title: 'Waiter’s phone', kind: 'Mobile', body: 'The waiter screen installs on a phone’s home screen: tables, orders with notes and ready-to-serve. It needs an internet connection.', status: 'Not yet tried on a real phone.' },
+    ],
+    // Built from the DineGrid repo (commit 1d8bfb2, desktop/) on 2026-12-09 and
+    // published byte-for-byte; update every field together.
+    desktopApp: {
+      name: 'DineGrid Desktop',
+      version: '0.1.0',
+      released: '9 December 2026',
+      platform: 'Windows 10 and Windows 11, 64-bit',
+      format: 'ZIP archive containing an NSIS installer (.exe)',
+      href: '/downloads/dinegrid-desktop-0.1.0-x64-1.zip',
+      size: '1.8 MB',
+      bytes: 1882024,
+      installer: 'DineGrid-Desktop-0.1.0-x64-setup.exe',
+      installerSha256: 'e3b7319c5f5a91936264c21cc002e0e8fd41175de6da3054c07f2e678edca220',
+      note: 'Early version, not yet tried on a Windows counter or with a receipt printer. Bills and kitchen tickets still print through the browser’s printing; direct printer and cash drawer support is built into the app but not yet used by DineGrid.',
+    },
     url: 'https://dinegrid.kvinnovations.in/',
     status: 'live',
     listed: true,
