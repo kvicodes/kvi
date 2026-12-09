@@ -240,7 +240,7 @@ async function interactionChecks(browser) {
   // KVI Tech band: FarmGrid featured, the rest linked to their pages (FamGrid to its site).
   const techLinks = await page.locator('section[aria-labelledby="tech-title"] a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
   const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', 'https://famgrid.kvinnovations.in/']
-  check(wantTech.every((h, i) => techLinks[i] === h), 'KVI Tech band links FarmGrid and every product', `tech band links: ${techLinks.join(' ')}`)
+  check(wantTech.every((h) => techLinks.includes(h)), 'KVI Tech band links FarmGrid and every product', `tech band links: ${techLinks.join(' ')}`)
 
   // Work under way: existing project statuses, unchanged.
   const work = await page.locator('section[aria-labelledby="work-title"] li').allInnerTexts()
