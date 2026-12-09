@@ -28,6 +28,9 @@ function Shot({ shot, sizes, eager }) {
  */
 function span(screen, i) {
   if (screen.layout === 'full') return 'md:col-span-12'
+  if (screen.layout === 'half') return 'md:col-span-6'
+  if (screen.layout === 'wide') return 'md:col-span-7'
+  if (screen.layout === 'narrow') return 'md:col-span-5'
   return i === 0 ? 'md:col-span-7' : 'md:col-span-5'
 }
 
