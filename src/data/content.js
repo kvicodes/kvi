@@ -86,6 +86,15 @@ export const home = {
     // The landscape under the hero is a drawing. Set this to a photo entry
     // (for example farmPhotos.landscape) to show a photograph instead.
     bandPhoto: null,
+    // Two of KVI's own Kaimur Farms photographs beside the headline.
+    photo: farmPhotos.landscape,
+    inset: farmPhotos.egrets,
+    // Three facts under the hero. All are stated elsewhere on the site.
+    facts: [
+      { k: 'Our own farm', v: 'Kaimur Farms, Kaimur' },
+      { k: 'First harvest', v: 'Mokari Gobindbhog Rice, pre-launch' },
+      { k: `${allProducts.filter((p) => p.listed && p.status === 'live').length} live products`, v: 'Software from KVI Tech' },
+    ],
   },
   // Numbers for the strip under the hero. `null` hides a tile, and the strip
   // hides itself with fewer than two values. Fill in only what is true.
@@ -167,6 +176,8 @@ export const home = {
       visit: 'Visit FarmGrid',
       details: { label: 'Product details', to: '/products/farmgrid' },
     },
+    // Products shown with a real screen (first screen in products.js), then the rest as a list.
+    showcase: ['dinegrid', 'buildgrid', 'billgrid'],
     // One-liners for the product grid, in this order. BuildGrid and FamGrid
     // reuse their existing category lines from products.js.
     products: [

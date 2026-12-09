@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import HillsBand from '../components/HillsBand.jsx'
 import PouchMock from '../components/PouchMock.jsx'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
@@ -7,25 +6,60 @@ import { agriProduct, allProducts, company, hasPage, home, productPath, projects
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
-/* 1. Hero: the farm first. Field green, with the landscape underneath. */
+/* 1. Hero: the farm first, in KVI's own photographs. */
 function Hero() {
   const c = home.hero
   return (
     <section className="on-dark bg-field text-paper">
-      <div className="shell pb-14 pt-14 md:pb-20 md:pt-24">
-        <Eyebrow>{c.eyebrow}</Eyebrow>
-        <h1 className="h1 mt-6">
-          {c.titleLines[0]}
-          <br />
-          {c.titleLines[1]}
-        </h1>
-        <p className="lead mt-7 max-w-[600px] text-[#DCE5D6]">{c.lead}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Button to={c.primary.to} variant="gold">{c.primary.label}</Button>
-          <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
+      <div className="shell grid gap-12 pb-12 pt-12 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16">
+        <div className="lg:col-span-6">
+          <Eyebrow>{c.eyebrow}</Eyebrow>
+          <h1 className="h1 mt-6">
+            {c.titleLines[0]}
+            <br />
+            {c.titleLines[1]}
+          </h1>
+          <p className="lead mt-7 max-w-[560px] text-[#DCE5D6]">{c.lead}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button to={c.primary.to} variant="gold">{c.primary.label}</Button>
+            <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
+          </div>
+        </div>
+        <div className="relative pb-10 lg:col-span-6 lg:col-start-7 lg:pb-12 lg:pl-6">
+          <figure className="overflow-hidden rounded-[20px] bg-field-2">
+            <img
+              src={c.photo.src}
+              srcSet={c.photo.srcSet}
+              sizes="(min-width:1024px) 46vw, 100vw"
+              alt={c.photo.alt}
+              loading="eager"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+            />
+          </figure>
+          <figure className="absolute -bottom-0 left-4 w-[44%] overflow-hidden rounded-2xl border-[6px] border-field bg-field-2 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] lg:-left-2">
+            <img
+              src={c.inset.src}
+              srcSet={c.inset.srcSet}
+              sizes="(min-width:1024px) 20vw, 44vw"
+              alt={c.inset.alt}
+              loading="eager"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </figure>
         </div>
       </div>
-      <HillsBand photo={c.bandPhoto} />
+      <div className="border-t border-white/15">
+        <dl className="shell grid gap-x-8 gap-y-5 py-7 sm:grid-cols-3">
+          {c.facts.map((f) => (
+            <div key={f.k}>
+              <dt className="eyebrow !text-gold-light">{f.k}</dt>
+              <dd className="mt-1.5 text-[#DCE5D6]">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   )
 }
@@ -71,8 +105,8 @@ function Model() {
           {c.steps.map((s, i) => {
             const tone = TONES[s.tone]
             return (
-              <Reveal as="li" key={s.to} delay={i * 80} className="border-b border-line lg:border-b-0">
-                <Link to={s.to} className="group flex h-full flex-col py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0 lg:[&:not(:last-child)]:pr-7">
+              <Reveal as="li" key={s.to} delay={i * 80} className="border-b border-line lg:border-b-0 lg:px-8 lg:first:pl-0 lg:last:pr-0">
+                <Link to={s.to} className="group flex h-full flex-col py-7">
                   <span className="flex items-center gap-3">
                     <span aria-hidden="true" className={`flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-semibold ${tone.fill}`}>{s.no}</span>
                     <span className={`eyebrow !font-semibold ${tone.ink}`}>{s.label}</span>
@@ -182,70 +216,100 @@ function Rice() {
 /* 5. KVI Tech: tested on our ground first. */
 const FARM_UNITS = ['Field', 'Orchard', 'Shed', 'Pond']
 
+function ShowcaseCard({ p }) {
+  const shot = SCREENS[p.screens[0].key]
+  return (
+    <Link to={productPath(p)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[#FBF8F1] hover:border-field">
+      <div className="overflow-hidden bg-[#0D0D0D]">
+        <img
+          src={shot.src}
+          srcSet={shot.srcSet}
+          sizes="(min-width:1024px) 380px, (min-width:640px) 33vw, 100vw"
+          width={shot.w}
+          height={shot.h}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <span className="eyebrow !text-sky-ink">{p.sector}</span>
+        <span className="h3 mt-2 block text-[24px]">{p.name}</span>
+        <span className="small mt-2 block flex-1 text-muted">{p.line}</span>
+        <span aria-hidden="true" className="arrow mt-4 text-ink">→</span>
+      </div>
+    </Link>
+  )
+}
+
 function Tech() {
   const c = home.tech
   const f = c.featured
-  const items = c.products.map((x) => ({ ...allProducts.find((p) => p.id === x.id), line: x.line })).filter((p) => p.listed)
+  const byId = (id) => allProducts.find((p) => p.id === id)
+  const lines = Object.fromEntries(c.products.map((x) => [x.id, x.line]))
+  const showcase = c.showcase.map((id) => ({ ...byId(id), line: lines[id] })).filter((p) => p.listed && p.screens)
+  const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: x.line })).filter((p) => p.listed)
   return (
     <section aria-labelledby="tech-title" className="band bg-paper-2">
       <div className="shell">
-        <Eyebrow className="!text-sky-ink">{c.eyebrow}</Eyebrow>
-        <h2 id="tech-title" className="h2 mt-5">{c.title}</h2>
-        <p className="lead mt-5 max-w-[46ch]">{c.lead}</p>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Eyebrow className="!text-sky-ink">{c.eyebrow}</Eyebrow>
+            <h2 id="tech-title" className="h2 mt-5">{c.title}</h2>
+          </div>
+          <p className="lead lg:col-span-4 lg:col-start-9">{c.lead}</p>
+        </div>
 
-        <div className="mt-12 grid gap-6 md:mt-14 lg:grid-cols-12">
-          <article className="on-dark flex flex-col rounded-[20px] bg-field p-7 text-paper md:p-10 lg:col-span-7">
+        <article className="on-dark mt-12 grid gap-8 rounded-[20px] bg-field p-7 text-paper md:mt-14 md:p-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-6">
             <p className="eyebrow">{f.eyebrow}</p>
             <h3 className="h2 mt-4">{f.title}</h3>
             <p className="mt-5 max-w-[52ch] text-paper/90">{f.body}</p>
-            <div aria-hidden="true" className="mt-8">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {FARM_UNITS.map((u) => (
-                  <span key={u} className="rounded-lg bg-field-2 px-3 py-4 text-center text-sm font-medium text-paper">{u}</span>
-                ))}
-              </div>
-              <div className="mt-2 rounded-lg bg-harvest-light py-2.5 text-center text-sm font-semibold text-field">One farm view</div>
-            </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href={agriProduct.url} external variant="light" aria-label={`${f.visit} (opens the FarmGrid website)`}>
                 {f.visit} <span aria-hidden="true" className="ml-1.5">→</span>
               </Button>
               <TextLink to={f.details.to} arrow>{f.details.label}</TextLink>
             </div>
-          </article>
+          </div>
+          <div aria-hidden="true" className="lg:col-span-5 lg:col-start-8">
+            <div className="grid grid-cols-2 gap-2.5">
+              {FARM_UNITS.map((u) => (
+                <span key={u} className="rounded-lg bg-field-2 px-3 py-5 text-center text-sm font-medium text-paper">{u}</span>
+              ))}
+            </div>
+            <div className="mt-2.5 rounded-lg bg-harvest-light py-3 text-center text-sm font-semibold text-field">One farm view</div>
+          </div>
+        </article>
 
-          <ul className="grid gap-3 self-start sm:grid-cols-2 lg:col-span-5">
-            {items.map((p, i) => {
-              const inner = (
-                <>
-                  {p.screens && i === 0 && (
-                    <img
-                      src={SCREENS[p.screens[0].key].thumb}
-                      width="800"
-                      height="454"
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="mb-4 block h-auto w-full rounded-lg border border-line"
-                    />
-                  )}
-                  <span className="h3 block text-[21px]">{p.name}{!hasPage(p) && <span aria-hidden="true" className="ml-1.5">↗</span>}</span>
-                  {p.line && <span className="small mt-1.5 block text-muted">{p.line}</span>}
-                </>
-              )
-              const cls = 'block h-full rounded-xl border border-line bg-[#FBF8F1] p-5 hover:border-field'
-              return (
-                <li key={p.id} className={i === 0 ? 'sm:col-span-2' : ''}>
-                  {hasPage(p) ? (
-                    <Link to={productPath(p)} className={cls}>{inner}</Link>
-                  ) : (
-                    <a href={p.url} target="_blank" rel="noreferrer noopener" className={cls}>{inner}</a>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+        <p className="eyebrow mt-14">The same approach, on other businesses</p>
+        <ul className="mt-4 grid gap-5 md:grid-cols-3">
+          {showcase.map((p) => (
+            <li key={p.id}><ShowcaseCard p={p} /></li>
+          ))}
+        </ul>
+
+        <ul className="mt-8 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
+          {rest.map((p) => {
+            const inner = (
+              <>
+                <span className="font-display text-[20px] leading-tight text-ink">{p.name}{!hasPage(p) && <span aria-hidden="true" className="ml-1.5">↗</span>}</span>
+                <span className="small mt-1 block text-muted">{p.line}</span>
+              </>
+            )
+            const cls = 'block border-b border-line py-4 hover:text-field'
+            return (
+              <li key={p.id}>
+                {hasPage(p) ? (
+                  <Link to={productPath(p)} className={cls}>{inner}</Link>
+                ) : (
+                  <a href={p.url} target="_blank" rel="noreferrer noopener" className={cls}>{inner}</a>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
