@@ -36,7 +36,7 @@ const VIEWPORTS = {
 const ALLOWED_THIRD_PARTY = new Set()
 // Photo credits link to licences and sources (see /credits).
 const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/(licenses|publicdomain)\/|mixkit\.co\/free-stock-video\/)/
-const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid', 'famgrid']
+const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid']
   .map((p) => `https://${p}.kvinnovations.in/`)
 // Unverified claims that must not appear on the site (see docs/content-claims.md).
 // Published files (public/downloads/): every download link must be one of these.
@@ -139,7 +139,7 @@ async function routeChecks(browser) {
       if (info.lang !== 'en-IN') fail(`${tag} html lang=${info.lang}`)
       if (info.a11y.length) fail(`${tag} accessibility: ${info.a11y.join(' | ')}`)
       for (const re of FORBIDDEN_TEXT) if (re.test(info.text)) fail(`${tag} contains forbidden text ${re}`)
-      const unlisted = info.links.filter((h) => /athletixgrid|\/products\/famgrid/i.test(h))
+      const unlisted = info.links.filter((h) => /athletixgrid|famgrid/i.test(h))
       if (unlisted.length) fail(`${tag} links to an unlisted product or page: ${unlisted.join(', ')}`)
       for (const h of info.links) {
         if (h.startsWith('/downloads/')) downloadLinks.add(h)
@@ -237,9 +237,9 @@ async function interactionChecks(browser) {
   })
   check(inView, 'hero "See how we work" scrolls to #model', '#model not in view after hero CTA')
 
-  // KVI Tech band: FarmGrid featured, the rest linked to their pages (FamGrid to its site).
+  // KVI Tech band: FarmGrid featured, the rest linked to their pages.
   const techLinks = await page.locator('section[aria-labelledby="tech-title"] a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
-  const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', 'https://famgrid.kvinnovations.in/']
+  const wantTech = ['https://farmgrid.kvinnovations.in/', '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid', '/products/bhattagrid', '/products/contractoros', '/products/buildgrid']
   check(wantTech.every((h) => techLinks.includes(h)), 'KVI Tech band links FarmGrid and every product', `tech band links: ${techLinks.join(' ')}`)
 
   // Work under way: existing project statuses, unchanged.
@@ -274,12 +274,12 @@ async function interactionChecks(browser) {
   const after = await page.locator('main article').count()
   check(before === 7 && after === 2, 'projects filter narrows 7 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
 
-  // Portfolio: BuildGrid has a product page; FamGrid links only to its live site.
+  // Portfolio: BuildGrid has a product page; FamGrid is not shown anywhere.
   await page.goto(BASE + '/tech', { waitUntil: 'networkidle' })
   const tech = await page.locator('#portfolio').innerText()
   const portfolioLinks = await page.locator('#portfolio a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   check(/BuildGrid/.test(tech) && portfolioLinks.includes('/products/buildgrid'), 'BuildGrid links to its product page', 'BuildGrid product page link missing')
-  check(/FamGrid/.test(tech) && portfolioLinks.includes('https://famgrid.kvinnovations.in/') && !portfolioLinks.includes('/products/famgrid'), 'FamGrid links to its live site, with no product page', 'FamGrid portfolio links wrong')
+  check(!/FamGrid/i.test(tech) && !portfolioLinks.some((h) => /famgrid/i.test(h)), 'FamGrid is not on the site', 'FamGrid still appears in the portfolio')
   check(/AthletixGrid/.test(tech) && /In development/.test(tech) && !/athletixgrid\.kvinnovations/.test(await page.content()), 'AthletixGrid is named as In development, with no invented link', 'AthletixGrid missing, mislabelled or linked')
 
   // Static per-route metadata for crawlers without JS (skipped if a host does not serve it).

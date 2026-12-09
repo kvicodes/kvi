@@ -25,8 +25,8 @@ export function TextLink({ to, href, external, className = '', children, arrow =
   return <a href={href} className={cls} {...ext}>{body}</a>
 }
 
-export function Eyebrow({ as: Tag = 'p', className = '', children }) {
-  return <Tag className={`eyebrow ${className}`}>{children}</Tag>
+export function Eyebrow({ as: Tag = 'p', className = '', children, ...rest }) {
+  return <Tag className={`eyebrow ${className}`} {...rest}>{children}</Tag>
 }
 
 export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {

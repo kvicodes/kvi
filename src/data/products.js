@@ -287,21 +287,6 @@ export const allProducts = [
     listed: true,
   },
   {
-    id: 'famgrid',
-    name: 'FamGrid',
-    category: 'Family finance tracking',
-    sector: 'Business & finance',
-    summary:
-      'A platform for families to track and manage their finances, balances and household planning together.',
-    // The FamGrid README is a stub, so there are no sourced facts for a
-    // product page: the portfolio links to the live site only (page: false).
-    // Public site verified responding on 2026-11-27.
-    url: 'https://famgrid.kvinnovations.in/',
-    status: 'live',
-    listed: true,
-    page: false,
-  },
-  {
     // Source: the AthletixGrid repository README (2026-11-17): "Phase 1 (project
     // foundation) complete ... No business features yet; nothing deployed."
     // No public URL, no product page. Update status/listed together once it

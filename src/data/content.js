@@ -93,7 +93,7 @@ export const home = {
     facts: [
       { k: 'Our own farm', v: 'Kaimur Farms, Kaimur' },
       { k: 'First harvest', v: 'Mokari Gobindbhog Rice, pre-launch' },
-      { k: `${allProducts.filter((p) => p.listed && p.status === 'live').length} live products`, v: 'Software from KVI Tech' },
+      { count: allProducts.filter((p) => p.listed && p.status === 'live').length, k: 'live products', v: 'Software from KVI Tech' },
     ],
   },
   // Numbers for the strip under the hero. `null` hides a tile, and the strip
@@ -178,8 +178,8 @@ export const home = {
     },
     // Products shown with a real screen (first screen in products.js), then the rest as a list.
     showcase: ['dinegrid', 'buildgrid', 'billgrid'],
-    // One-liners for the product grid, in this order. BuildGrid and FamGrid
-    // reuse their existing category lines from products.js.
+    // One-liners for the product grid, in this order. BuildGrid
+    // reuses its existing category line from products.js.
     products: [
       { id: 'dinegrid', line: 'New: restaurants, from counter billing to kitchen display and online ordering' },
       { id: 'billgrid', line: 'Billing, accounts and GST' },
@@ -187,7 +187,6 @@ export const home = {
       { id: 'bhattagrid', line: 'Brick kilns' },
       { id: 'contractoros', line: 'Contractors' },
       { id: 'buildgrid', line: 'Interior design & project management' },
-      { id: 'famgrid', line: 'Family finance tracking' },
     ],
   },
   work: {
