@@ -7,7 +7,7 @@
 // The area is about 36 x 36 km: 83.42-83.78 E, 24.855-25.18 N. To rebuild the
 // files, see docs/VALLEY.md.
 //
-// The two farms are marked at the positions KVI supplied (see `farms`). Never
+// The farms are marked at the positions KVI supplied (see `farms`). Never
 // add or move a marker by guess.
 // ---------------------------------------------------------------------------
 
@@ -19,12 +19,28 @@ import oct from '../assets/valley/kaimur-oct.webp'
 import octSmall from '../assets/valley/kaimur-oct-1024.webp'
 import dec from '../assets/valley/kaimur-dec.webp'
 import decSmall from '../assets/valley/kaimur-dec-1024.webp'
+import kamta from '../assets/valley/kamta-oct.webp'
+import kamtaSmall from '../assets/valley/kamta-oct-800.webp'
 
 /** Kaimur Farms, at the map pins supplied by KVI. */
 export const farms = [
   { name: 'Madurna', lat: 25.025889, lon: 83.47775 },
   { name: 'Dhangarha', lat: 24.955406, lon: 83.579159 },
+  { name: 'Kamta', lat: 25.07475, lon: 83.640167 },
 ]
+
+/**
+ * Kamta from above, shown until KVI has photographs of the farm. The farm's pin
+ * is at `pin` (percent across, percent down) of the picture. Using the same
+ * numbers as object-position keeps the pin on the spot at any crop.
+ */
+export const kamtaView = {
+  src: kamta,
+  srcSet: `${kamtaSmall} 800w, ${kamta} 1600w`,
+  pin: ['50%', '33%'],
+  alt: 'Satellite picture of green fields, villages and a winding river on the Kaimur plain, with a pin at Kaimur Farms - Kamta',
+  caption: 'The fields around Kaimur Farms - Kamta from above, 26 October 2026. Contains modified Copernicus Sentinel data 2026.',
+}
 
 export const place = { lat: 25.04, lon: 83.61 }
 
@@ -59,13 +75,13 @@ export const months = [
 export const valleyCopy = {
   loading: 'The Kaimur hills in three dimensions',
   stageAlt:
-    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south. Kaimur Farms, Madurna and Dhangarha, are marked.',
+    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south. Kaimur Farms, Madurna, Dhangarha and Kamta, are marked.',
   hud: { place: 'Bhabua, Kaimur', up: 'Sun up', down: 'Sun down' },
   caption: {
     ground: 'Real ground: satellite elevation, height exaggerated.',
     farm: 'Kaimur Farms',
     grow: 'Satellite picture, 26 October 2026.',
-    growPins: 'The pins are our two farms.',
+    growPins: 'The pins are our farms.',
     build: 'Rivers, canals, roads and railway from OpenStreetMap.',
     run: 'Links are illustrative. Towns and villages from OpenStreetMap.',
   },

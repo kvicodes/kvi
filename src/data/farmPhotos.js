@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // KVI's own photographs from Kaimur Farms, an integrated farm development
-// project of KVI Greens in Kaimur, India. Kaimur Farms has two farms: Madurna
-// (the photos in `farmPhotos`) and Dhangarha (`dhangarhaPhotos`). These are real KVI photographs, so
+// project of KVI Greens in Kaimur, India. Kaimur Farms has three farms: Madurna
+// (the photos in `farmPhotos`), Dhangarha (`dhangarhaPhotos`) and Kamta (no photos yet). These are real KVI photographs, so
 // they carry no "illustrative" note and need no credit on /credits.
 //
 // Files live in src/assets/photos/kvi/<name>-720.webp and -1200.webp

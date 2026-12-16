@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import FarmPin from '../components/FarmPin.jsx'
 import PouchMock from '../components/PouchMock.jsx'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
@@ -121,7 +122,8 @@ function Farm() {
       </div>
       {scenes.map((f) => (
         <article key={f.name} className="farm-scene">
-          <img src={f.cover.src} srcSet={f.cover.srcSet} sizes="100vw" alt={f.cover.alt} loading="lazy" decoding="async" style={{ objectPosition: f.focus }} />
+          <img src={(f.cover ?? f.view).src} srcSet={(f.cover ?? f.view).srcSet} sizes="100vw" alt={(f.cover ?? f.view).alt} loading="lazy" decoding="async" style={{ objectPosition: f.focus ?? f.view.pin.join(' ') }} />
+          {f.view && <FarmPin name={f.name} at={f.view.pin} />}
           <div className="shell pb-10 pt-[42vh] lg:pb-14">
             <h3 className="h1 !text-[clamp(44px,9vw,136px)]">{f.name}</h3>
             <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
@@ -138,13 +140,14 @@ function Farm() {
                     <figcaption className="small mt-2 text-ink-soft">{f.film.caption}</figcaption>
                   </figure>
                 )}
-                <ul className="grid grid-cols-3 gap-2.5">
+                {f.view && <p className="small text-ink-soft lg:text-right">{f.view.caption}</p>}
+                {f.photos && <ul className="grid grid-cols-3 gap-2.5">
                   {f.photos.map((p) => (
                     <li key={p.src} className="overflow-hidden rounded-xl">
                       <img src={p.src} srcSet={p.srcSet} sizes="(min-width:1024px) 16vw, 32vw" alt={p.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
                     </li>
                   ))}
-                </ul>
+                </ul>}
               </div>
             </div>
           </div>

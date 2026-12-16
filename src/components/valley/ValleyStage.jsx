@@ -8,14 +8,16 @@ import useReducedMotion from '../../lib/useReducedMotion.js'
 // the home page carry data-stage="0".."6"; scrolling blends between them.
 //   sat: satellite colour, lines: contours, build: water and roads,
 //   net: arcs between places, dots: places
+//   narrow: a different camera for phones
+// Grow and the year (2 and 6) are placed so that every farm pin is in view.
 const STAGES = [
   { eye: [0.26, 0.2, -0.5], at: [-0.02, 0.05, 0.4], sat: 0.1, lines: 1, build: 0, net: 0, dots: 0.9, pic: 'oct', shift: [0.2, 0.02] },
   { eye: [-0.2, 0.34, -0.72], at: [0, 0.02, 0.3], sat: 0.16, lines: 0.9, build: 0, net: 0, dots: 0.4, pic: 'oct', shift: [0, -0.1] },
-  { eye: [-0.8, 0.44, -0.8], at: [-0.4, 0, 0.3], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: 'oct', shift: [0.26, 0] },
+  { eye: [0.36, 1.07, -1.15], at: [-0.32, 0, 0.07], narrow: { eye: [0.9, 1.1, -1.2], at: [-0.24, 0, 0.01] }, sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: 'oct', shift: [0.3, 0] },
   { eye: [0.42, 0.5, -0.56], at: [0.06, 0, 0.06], sat: 0.34, lines: 0.28, build: 1, net: 0, dots: 0.3, pic: 'oct', shift: [0.26, 0] },
   { eye: [0.1, 0.5, -0.86], at: [0.06, 0.04, 0.02], sat: 0.1, lines: 0.45, build: 0.6, net: 1, dots: 1, pic: 'oct', shift: [0.26, 0] },
   { eye: [-0.3, 0.86, -0.98], at: [0.02, 0, 0.06], sat: 0.7, lines: 0.14, build: 1, net: 1, dots: 1, pic: 'oct', shift: [0.26, 0] },
-  { eye: [-0.2, 1.02, -1.02], at: [-0.25, 0, 0.12], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: null, shift: [0.24, 0] },
+  { eye: [0.24, 1.26, -1], at: [-0.31, 0, -0.01], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: null, shift: [0.315, 0] },
 ]
 const LABELS = ['Bhabua', 'Mokari', 'Chainpur', 'Bhagwanpur']
 const FARMS = farms.map((f) => f.name)
@@ -148,7 +150,9 @@ export default function ValleyStage({ root, month }) {
       const time = calm ? 0 : now / 1000
       const alt = sunAltitude()
       const day = Math.max(0, Math.min(1, (alt + 6) / 40))
-      const eye = mix3(A.eye, B.eye, t)
+      const camA = (narrow && A.narrow) || A
+      const camB = (narrow && B.narrow) || B
+      const eye = mix3(camA.eye, camB.eye, t)
       const sway = calm ? 0 : Math.sin(time * 0.12) * 0.035
       eye[0] += sway + current.px * 0.09
       eye[1] += current.py * 0.035
@@ -156,7 +160,7 @@ export default function ValleyStage({ root, month }) {
       const has = loaded.has('oct') ? 1 : 0
       const spots = scene.draw({
         eye,
-        at: mix3(A.at, B.at, t),
+        at: mix3(camA.at, camB.at, t),
         fov: narrow ? 1.02 : 0.82,
         shiftX: narrow ? 0 : sh[0] * 1.6,
         shiftY: narrow ? (s > 1.5 ? 0.42 : -0.3) : sh[1],
@@ -175,8 +179,9 @@ export default function ValleyStage({ root, month }) {
         blend: smooth(current.blend),
       })
       const show = s < 0.7
-      // The farms are pinned where they can be seen: the Grow view and the year.
-      const showFarms = Math.abs(s - 2) < 0.45 || s > 5.6
+      // The farms are pinned where all of them can be seen: the Grow view and,
+      // where the panel does not cover the map, the year.
+      const showFarms = Math.abs(s - 2) < 0.45 || (!narrow && s > 5.6)
       spots.forEach(({ name, x, y, front }) => {
         const el = labelRefs.current[name]
         if (!el) return

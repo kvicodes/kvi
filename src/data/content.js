@@ -17,6 +17,7 @@
 
 import { company, whatsappUrl } from './company.js'
 import { farmPhotos, dhangarhaPhotos } from './farmPhotos.js'
+import { kamtaView } from './valley.js'
 import dhangarhaFilm from '../assets/video/dhangarha-tilling.mp4'
 import dhangarhaFilmPoster from '../assets/video/dhangarha-tilling-poster.webp'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
@@ -60,6 +61,7 @@ export const footer = {
   farms: [
     { label: 'Madurna', to: '/greens#kaimur-farms-madurna' },
     { label: 'Dhangarha', to: '/greens#kaimur-farms-dhangarha' },
+    { label: 'Kamta', to: '/greens#kaimur-farms-kamta' },
   ],
   allProducts: 'All products',
   photoNote:
@@ -135,7 +137,7 @@ export const home = {
   farm: {
     eyebrow: 'Kaimur Farms · KVI Greens',
     title: 'Our farm, in Kaimur.',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on two farms.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on three farms.',
     // Each farm fills a screen: one cover photograph and three smaller ones.
     scenes: [
       {
@@ -155,6 +157,13 @@ export const home = {
         photos: [dhangarhaPhotos.mulchedRow, dhangarhaPhotos.plantsTractor, dhangarhaPhotos.pondShed],
         cta: 'See Dhangarha',
         to: '/greens#kaimur-farms-dhangarha',
+      },
+      {
+        name: 'Kamta',
+        body: 'Our third farm, on the open plain north-east of Bhabua.',
+        view: kamtaView,
+        cta: 'See Kamta',
+        to: '/greens#kaimur-farms-kamta',
       },
     ],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
@@ -285,7 +294,7 @@ export const greens = {
   kaimurFarms: {
     eyebrow: 'Integrated farm development',
     title: 'Kaimur Farms',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on two farms, Madurna and Dhangarha, and each is shown below in KVI’s own photographs.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on three farms: Madurna, Dhangarha and Kamta.',
     cta: 'Talk to us about farm development',
     farms: [
       {
@@ -326,6 +335,13 @@ export const greens = {
           label: 'A tractor preparing a field at Kaimur Farms - Dhangarha',
           caption: 'A tractor preparing a field beside the boundary net. Kaimur Farms - Dhangarha, 10 seconds, no sound.',
         },
+      },
+      {
+        // No photographs or farm details supplied yet: say only where it is.
+        id: 'kamta',
+        title: 'Kaimur Farms - Kamta',
+        body: 'The third farm, on the open plain north-east of Bhabua, the district town of Kaimur.',
+        view: kamtaView,
       },
     ],
   },

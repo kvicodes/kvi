@@ -1,3 +1,4 @@
+import FarmPin from '../components/FarmPin.jsx'
 import GreensLogo from '../components/GreensLogo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { Button, Reveal, TextLink } from '../components/ui.jsx'
@@ -67,7 +68,25 @@ export default function Greens() {
                 <h3 className="h3 lg:col-span-6 !text-3xl">{farm.title}</h3>
                 <p className="lead lg:col-span-5 lg:col-start-8">{farm.body}</p>
               </div>
-              <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {farm.view && (
+                <figure className="mt-8">
+                  <div className="relative aspect-square overflow-hidden rounded-img sm:aspect-[16/9] lg:aspect-[21/9]">
+                    <img
+                      src={farm.view.src}
+                      srcSet={farm.view.srcSet}
+                      sizes="100vw"
+                      alt={farm.view.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: farm.view.pin.join(' ') }}
+                    />
+                    <FarmPin name={farm.title.split(' - ')[1]} at={farm.view.pin} />
+                  </div>
+                  <figcaption className="small mt-2.5 text-muted">{farm.view.caption}</figcaption>
+                </figure>
+              )}
+              {farm.photos && <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {farm.photos.map((p, i) => (
                   <li key={p.src} className={i === 0 ? 'col-span-2 lg:col-span-4' : ''}>
                     <PhotoSlot
@@ -78,7 +97,7 @@ export default function Greens() {
                     />
                   </li>
                 ))}
-              </ul>
+              </ul>}
               {farm.film && (
                 <figure className="mt-8 max-w-3xl">
                   <video
@@ -95,7 +114,7 @@ export default function Greens() {
                   <figcaption className="small mt-2.5 text-muted">{farm.film.caption}</figcaption>
                 </figure>
               )}
-              <p className="small mt-6 text-muted">{farm.note}</p>
+              {farm.note && <p className="small mt-6 text-muted">{farm.note}</p>}
             </div>
           ))}
           <Button to={contactPath('farm-development')} className="mt-12">{greens.kaimurFarms.cta}</Button>

@@ -351,6 +351,9 @@
   opacity: 0;
   transition: opacity 0.5s ease;
 }
+.valley-pin.is-fixed {
+  opacity: 1;
+}
 .valley-pin::before {
   content: '';
   position: absolute;
