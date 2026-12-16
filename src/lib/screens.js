@@ -23,6 +23,18 @@ import buQuotation800 from '../assets/products/buildgrid-quotation-800.webp'
 import buQuotation1600 from '../assets/products/buildgrid-quotation-1600.webp'
 import buPdf600 from '../assets/products/buildgrid-pdf-600.webp'
 import buPdf1200 from '../assets/products/buildgrid-pdf-1200.webp'
+import bhLabour800 from '../assets/products/bhattagrid-labour-800.webp'
+import bhLabour1600 from '../assets/products/bhattagrid-labour-1600.webp'
+import bhCompliance800 from '../assets/products/bhattagrid-compliance-800.webp'
+import bhCompliance1600 from '../assets/products/bhattagrid-compliance-1600.webp'
+import bhKilns600 from '../assets/products/bhattagrid-kilns-600.webp'
+import bhKilns1040 from '../assets/products/bhattagrid-kilns-1040.webp'
+import bhSeasons600 from '../assets/products/bhattagrid-seasons-600.webp'
+import bhSeasons1040 from '../assets/products/bhattagrid-seasons-1040.webp'
+import bhStart600 from '../assets/products/bhattagrid-start-600.webp'
+import bhStart1040 from '../assets/products/bhattagrid-start-1040.webp'
+import bhAssets600 from '../assets/products/bhattagrid-assets-600.webp'
+import bhAssets1040 from '../assets/products/bhattagrid-assets-1040.webp'
 
 /** Real product screens, keyed by `screens[].key` in products.js. */
 export const SCREENS = {
@@ -39,4 +51,10 @@ export const SCREENS = {
   buProjects: { src: buProjects1600, srcSet: `${buProjects800} 800w, ${buProjects1600} 1600w`, w: 1600, h: 908 },
   buQuotation: { src: buQuotation1600, srcSet: `${buQuotation800} 800w, ${buQuotation1600} 1600w`, w: 1600, h: 908 },
   buPdf: { src: buPdf1200, srcSet: `${buPdf600} 600w, ${buPdf1200} 1200w`, w: 1200, h: 1047 },
+  bhLabour: { src: bhLabour1600, srcSet: `${bhLabour800} 800w, ${bhLabour1600} 1600w`, w: 1600, h: 904 },
+  bhCompliance: { src: bhCompliance1600, srcSet: `${bhCompliance800} 800w, ${bhCompliance1600} 1600w`, w: 1600, h: 845 },
+  bhKilns: { src: bhKilns1040, srcSet: `${bhKilns600} 600w, ${bhKilns1040} 1040w`, w: 1040, h: 614 },
+  bhSeasons: { src: bhSeasons1040, srcSet: `${bhSeasons600} 600w, ${bhSeasons1040} 1040w`, w: 1040, h: 614 },
+  bhStart: { src: bhStart1040, srcSet: `${bhStart600} 600w, ${bhStart1040} 1040w`, w: 1040, h: 734 },
+  bhAssets: { src: bhAssets1040, srcSet: `${bhAssets600} 600w, ${bhAssets1040} 1040w`, w: 1040, h: 808 },
 }

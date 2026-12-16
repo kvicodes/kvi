@@ -563,7 +563,7 @@
 }
 @media (min-width: 1024px) {
   .deck {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0;
     perspective: 1500px;
     padding-block: 2rem 1rem;
@@ -577,6 +577,10 @@
     transform-origin: 30% 50%;
     box-shadow: -30px 40px 70px -30px rgb(0 0 0 / 0.9);
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+  /* Keep the words clear of the card that overlaps from the right. */
+  .deck > li:not(:last-child) .deck-card > span {
+    padding-right: 24%;
   }
   .deck > li:last-child .deck-card {
     width: 100%;

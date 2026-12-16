@@ -185,14 +185,14 @@ export const home = {
       details: { label: 'Product details', to: '/products/farmgrid' },
     },
     // Products shown with a real screen (first screen in products.js), then the rest as a list.
-    showcase: ['dinegrid', 'buildgrid', 'billgrid'],
+    showcase: ['dinegrid', 'buildgrid', 'bhattagrid', 'billgrid'],
     // One-liners for the product grid, in this order. BuildGrid
     // reuses its existing category line from products.js.
     products: [
       { id: 'dinegrid', line: 'New: restaurants, from counter billing to kitchen display and online ordering' },
       { id: 'billgrid', line: 'Billing, accounts and GST' },
       { id: 'campusgrid', line: 'Schools and colleges' },
-      { id: 'bhattagrid', line: 'Brick kilns' },
+      { id: 'bhattagrid', line: 'Brick kilns, from Pathai to collection' },
       { id: 'contractoros', line: 'Contractors' },
       { id: 'buildgrid', line: 'Interior design & project management' },
     ],
