@@ -3,226 +3,153 @@ import { Link } from 'react-router-dom'
 import PouchMock from '../components/PouchMock.jsx'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
-import { agriProduct, allProducts, company, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
+import { agriProduct, allProducts, company, greens, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
 import { seo } from '../data/seo.js'
+import { valleyCopy } from '../data/valley.js'
+import ValleyStage from '../components/valley/ValleyStage.jsx'
+import YearPanel from '../components/valley/YearPanel.jsx'
+import { kaimurMonth, kaimurTime, sunAltitude } from '../lib/kaimurSun.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
-const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-/** Counts up from 0 to `to` once, on mount. Screen readers get the final number only. */
-function CountUp({ to }) {
-  const [n, setN] = useState(reducedMotion() ? to : 0)
+/** Kaimur's clock and whether its sun is up. Worked out in the browser; nothing is fetched. */
+function KaimurNow() {
+  const [now, setNow] = useState(() => new Date())
   useEffect(() => {
-    if (reducedMotion()) return
-    let raf
-    const start = performance.now() + 500
-    const tick = (now) => {
-      const t = Math.min(Math.max((now - start) / 1500, 0), 1)
-      setN(Math.round(to * (1 - (1 - t) ** 3)))
-      if (t < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [to])
+    const id = setInterval(() => setNow(new Date()), 20000)
+    return () => clearInterval(id)
+  }, [])
+  const alt = sunAltitude(now)
+  const { place, up, down } = valleyCopy.hud
   return (
-    <>
-      <span aria-hidden="true">{n}</span>
-      <span className="sr-only">{to}</span>
-    </>
+    <p className="flex items-center gap-2.5 text-[15px] text-ink">
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${alt > 0 ? 'bg-gold-light' : 'bg-sky'}`} />
+      <span>{place}, {kaimurTime(now)} IST. {alt > 0 ? up : down}</span>
+    </p>
   )
 }
 
-/** Moves its child up the page a little slower than the scroll. `speed` is the fraction of scroll offset. */
-function Parallax({ speed = 0.08, className = '', children }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const node = ref.current
-    if (!node || reducedMotion()) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const y = Math.min(window.scrollY, 900)
-      node.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
-  }, [speed])
-  return <div ref={ref} className={`will-change-transform ${className}`}>{children}</div>
-}
-
-/* 1. Hero: the farm first, in KVI's own photographs. */
+/* 1. Hero: the valley itself. */
 function Hero() {
   const c = home.hero
   return (
-    <section className="on-dark relative overflow-hidden bg-field text-paper">
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(224,180,90,0.28),transparent_65%)]" />
-      <div className="shell relative grid gap-12 pb-12 pt-12 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16">
-        <div className="lg:col-span-6">
-          <Eyebrow className="hero-rise" style={{ '--i': 0 }}>{c.eyebrow}</Eyebrow>
-          <h1 className="h1 mt-6">
-            <span className="hero-rise block" style={{ '--i': 1 }}>{c.titleLines[0]}</span>
-            <span className="hero-rise block" style={{ '--i': 2 }}>{c.titleLines[1]}</span>
-          </h1>
-          <p className="lead hero-rise mt-7 max-w-[560px] text-[#DCE5D6]" style={{ '--i': 4 }}>{c.lead}</p>
-          <div className="hero-rise mt-9 flex flex-wrap gap-3" style={{ '--i': 5 }}>
-            <Button to={c.primary.to} variant="gold">{c.primary.label}</Button>
-            <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
-          </div>
-        </div>
-        <div className="relative pb-10 lg:col-span-6 lg:col-start-7 lg:pb-12 lg:pl-6">
-          <Parallax speed={0.06}>
-            <figure className="hero-wipe overflow-hidden rounded-[20px] bg-field-2">
-              <img
-                src={c.photo.src}
-                srcSet={c.photo.srcSet}
-                sizes="(min-width:1024px) 46vw, 100vw"
-                alt={c.photo.alt}
-                loading="eager"
-                decoding="async"
-                className="hero-zoom aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
-              />
-            </figure>
-          </Parallax>
-          <div className="absolute bottom-0 left-4 w-[44%] lg:-left-2">
-            <Parallax speed={-0.05}>
-              <figure className="hero-float overflow-hidden rounded-2xl border-[6px] border-field bg-field-2 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)]">
-                <img
-                  src={c.inset.src}
-                  srcSet={c.inset.srcSet}
-                  sizes="(min-width:1024px) 20vw, 44vw"
-                  alt={c.inset.alt}
-                  loading="eager"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </figure>
-            </Parallax>
-          </div>
+    <section data-stage="0" className="on-dark relative flex min-h-[100svh] flex-col justify-end text-bone">
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(5_11_8)_0%,rgb(5_11_8/0.75)_38%,transparent_74%)] lg:bg-[linear-gradient(to_right,rgb(5_11_8/0.92)_0%,rgb(5_11_8/0.6)_38%,transparent_66%)]" />
+      <div className="shell relative pb-8 pt-28 lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:pb-4">
+        <h1 className="h1 hero-title">
+          <span className="hero-rise block" style={{ '--i': 1 }}>{c.titleLines[0]}</span>
+          <span className="hero-rise block" style={{ '--i': 2 }}>{c.titleLines[1]}</span>
+        </h1>
+        <p className="lead hero-rise mt-6 max-w-[500px] text-ink-soft" style={{ '--i': 4 }}>{c.lead}</p>
+        <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ '--i': 5 }}>
+          <Button to={c.primary.to}>{c.primary.label}</Button>
+          <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
         </div>
       </div>
-      <div className="relative border-t border-white/15">
-        <dl className="shell grid gap-x-8 gap-y-5 py-7 sm:grid-cols-3">
-          {c.facts.map((f, i) => (
-            <div key={f.k} className="hero-rise" style={{ '--i': 6 + i }}>
-              <dt className="eyebrow !text-gold-light">
-                {f.count != null && <><CountUp to={f.count} />{' '}</>}
-                {f.k}
-              </dt>
-              <dd className="mt-1.5 text-[#DCE5D6]">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
+      <div className="shell relative flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pb-7">
+        <KaimurNow />
+        <p className="ground-note small hidden text-muted md:block">{valleyCopy.caption.ground}</p>
       </div>
     </section>
   )
 }
 
-/* Stats: the numbers KVI can state. A tile with no value is not drawn. */
-function Stats() {
-  const tiles = home.stats.filter((s) => s.value)
-  if (tiles.length < 2) return null
-  return (
-    <section aria-label="KVI in numbers" className="bg-sand">
-      <div className="shell grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:py-12 lg:grid-cols-4">
-        {tiles.map((s) => (
-          <div key={s.label}>
-            <p className="font-display text-[44px] font-medium leading-none tracking-[-0.02em] text-ink md:text-[56px]">{s.value}</p>
-            <p className="small mt-2 text-ink-soft">{s.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
+const TONES = { leaf: 'text-leaf-ink', clay: 'text-clay-ink', sky: 'text-sky-ink', harvest: 'text-gold-light' }
+const STEP_CAPTION = ['grow', 'build', 'run', null]
 
-// Each step has its own colour. Fills carry the number (white on the darker
-// three, field green on the gold); `ink` is the shade safe for small text.
-const TONES = {
-  leaf: { fill: 'bg-leaf-ink text-white', ink: 'text-leaf-ink' },
-  clay: { fill: 'bg-clay text-white', ink: 'text-clay-ink' },
-  sky: { fill: 'bg-sky text-white', ink: 'text-sky-ink' },
-  harvest: { fill: 'bg-harvest text-[#1F2A1F]', ink: 'text-harvest-ink' },
-}
-
-/* 2. The model: grow, build, run, offer. */
+/* 2. The model: grow, build, run, offer, each with its own view of the valley. */
 function Model() {
   const c = home.model
   return (
-    <section id="model" aria-labelledby="model-title" className="band scroll-mt-16 bg-paper-2">
-      <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="model-title" className="h2 max-w-[14em] lg:col-span-7">{c.title}</h2>
-          <p className="lead lg:col-span-4 lg:col-start-9">{c.side}</p>
+    <section id="model" aria-labelledby="model-title">
+      <div data-stage="1" className="relative flex min-h-[100svh] items-center">
+        <div aria-hidden="true" className="absolute inset-0 bg-paper/60" />
+        <div className="shell relative text-center">
+          <h2 id="model-title" className="h1 mx-auto max-w-[13em] text-balance !text-[clamp(36px,5.6vw,80px)]">{c.title}</h2>
+          <p className="lead mx-auto mt-7 max-w-[50ch]">{c.side}</p>
+          <p className="mt-6"><TextLink to={c.about.to} arrow>{c.about.label}</TextLink></p>
         </div>
-        <Reveal className="rule-draw mt-12 h-0.5 bg-field md:mt-16" aria-hidden="true" />
-        <ol className="grid md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
-          {c.steps.map((s, i) => {
-            const tone = TONES[s.tone]
-            return (
-              <Reveal as="li" key={s.to} delay={i * 80} className="border-b border-line lg:border-b-0 lg:px-8 lg:first:pl-0 lg:last:pr-0">
-                <Link to={s.to} className="group flex h-full flex-col py-7 transition-transform duration-300 hover:-translate-y-1">
-                  <span className="flex items-center gap-3">
-                    <span aria-hidden="true" className={`pop flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-semibold ${tone.fill}`}>{s.no}</span>
-                    <span className={`eyebrow !font-semibold ${tone.ink}`}>{s.label}</span>
-                  </span>
-                  <span className="h3 mt-5 block">{s.title}</span>
-                  <span className="mt-3 block flex-1">{s.body}</span>
-                  <span aria-hidden="true" className="arrow mt-5 text-ink">→</span>
-                </Link>
-              </Reveal>
-            )
-          })}
-        </ol>
-        <p className="mt-10"><TextLink to={c.about.to} arrow>{c.about.label}</TextLink></p>
       </div>
+      <ol className="shell">
+        {c.steps.map((s, i) => (
+          <li key={s.to} data-stage={i + 2} className="valley-scene">
+            <div className="valley-panel">
+              <p className={`text-lg font-medium ${TONES[s.tone]}`}>{s.label}</p>
+              <h3 className="h2 mt-3">{s.title}</h3>
+              <p className="mt-4">{s.body}</p>
+              <Link to={s.to} className="btn btn-secondary mt-6" aria-label={`${s.label}: ${s.title}`}>
+                {s.cta}<span aria-hidden="true" className="arrow ml-2">→</span>
+              </Link>
+              {STEP_CAPTION[i] && <p className="small mt-5 text-muted">{valleyCopy.caption[STEP_CAPTION[i]]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
 
-/* 3. Kaimur Farms: the farm itself, in KVI's own photographs. */
-function FarmPhoto({ photo, ratio, sizes, delay = 0 }) {
+/* The opening: one sticky 3D stage, with the hero, the model and the year over it. */
+function Valley() {
+  const root = useRef(null)
+  const [month, setMonth] = useState(kaimurMonth)
   return (
-    <Reveal as="figure" delay={delay} className="settle group relative overflow-hidden rounded-2xl bg-field-2">
-      <div className={ratio}>
-        <img
-          src={photo.src}
-          srcSet={photo.srcSet}
-          sizes={sizes}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+    <div ref={root} className="relative -mt-[4.5rem]">
+      <ValleyStage root={root} month={month} />
+      <div className="valley-over">
+        <Hero />
+        <Model />
+        <section data-stage="6" aria-labelledby="year-title" className="shell valley-scene">
+          <YearPanel month={month} onMonth={setMonth} />
+        </section>
       </div>
-      <figcaption aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-night/90 to-transparent px-4 pb-3 pt-10 text-sm leading-snug text-paper">
-        {photo.caption}
-      </figcaption>
-    </Reveal>
+    </div>
   )
 }
 
+/* 3. Kaimur Farms: each farm gets a whole screen of its own ground. */
 function Farm() {
   const c = home.farm
-  const [wide, ...pair] = c.photos
+  const scenes = c.scenes.map((f) => ({ ...f, film: greens.kaimurFarms.farms.find((x) => x.film && x.title.endsWith(f.name))?.film }))
   return (
-    <section aria-labelledby="farm-title" className="on-dark band bg-field text-paper">
-      <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <div className="lg:col-span-5">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <h2 id="farm-title" className="h2 mt-5">{c.title}</h2>
-          <p className="lead mt-6 text-[#DCE5D6]">{c.body}</p>
-          <p className="mt-8"><TextLink to={c.cta.to} arrow className="!text-gold-light">{c.cta.label}</TextLink></p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:col-span-7">
-          <div className="col-span-2">
-            <FarmPhoto photo={wide} ratio="aspect-[16/9]" sizes="(min-width:1024px) 58vw, 100vw" />
-          </div>
-          {pair.map((p, i) => (
-            <FarmPhoto key={p.src} photo={p} delay={(i + 1) * 140} ratio="aspect-[4/3]" sizes="(min-width:1024px) 29vw, 50vw" />
-          ))}
+    <section aria-labelledby="farm-title" className="on-dark relative bg-paper text-bone">
+      <div className="band shell">
+        <h2 id="farm-title" className="h1 !text-[clamp(38px,6vw,84px)]">{c.title}</h2>
+        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+          <p className="lead lg:col-span-7">{c.body}</p>
+          <p className="lg:col-span-4 lg:col-start-9 lg:self-end lg:text-right"><TextLink to={c.cta.to} arrow>{c.cta.label}</TextLink></p>
         </div>
       </div>
+      {scenes.map((f) => (
+        <article key={f.name} className="farm-scene">
+          <img src={f.cover.src} srcSet={f.cover.srcSet} sizes="100vw" alt={f.cover.alt} loading="lazy" decoding="async" style={{ objectPosition: f.focus }} />
+          <div className="shell pb-10 pt-[42vh] lg:pb-14">
+            <h3 className="h1 !text-[clamp(44px,9vw,136px)]">{f.name}</h3>
+            <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="lead max-w-[40ch]">{f.body}</p>
+                <p className="mt-4"><TextLink to={f.to} arrow>{f.cta}</TextLink></p>
+              </div>
+              <div className="lg:col-span-6 lg:col-start-7">
+                {f.film && (
+                  <figure className="mb-2.5">
+                    <video controls muted playsInline preload="none" poster={f.film.poster} aria-label={f.film.label} className="aspect-video w-full rounded-xl bg-field object-cover">
+                      <source src={f.film.src} type="video/mp4" />
+                    </video>
+                    <figcaption className="small mt-2 text-ink-soft">{f.film.caption}</figcaption>
+                  </figure>
+                )}
+                <ul className="grid grid-cols-3 gap-2.5">
+                  {f.photos.map((p) => (
+                    <li key={p.src} className="overflow-hidden rounded-xl">
+                      <img src={p.src} srcSet={p.srcSet} sizes="(min-width:1024px) 16vw, 32vw" alt={p.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }
@@ -232,9 +159,9 @@ function Rice() {
   const c = home.rice
   const message = `${whatsappUrl}?text=${encodeURIComponent(c.cta.message)}`
   return (
-    <section aria-labelledby="rice-title" className="band">
+    <section aria-labelledby="rice-title" className="band relative bg-paper-2">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-        <Reveal className="flex h-[460px] items-center justify-center overflow-hidden rounded-2xl bg-sand lg:col-span-6">
+        <Reveal className="flex h-[520px] items-center justify-center overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_45%,rgb(240_196_106/0.30),rgb(15_29_21)_68%)] lg:col-span-6">
           {c.image ? (
             <img
               src={c.image.src}
@@ -243,19 +170,19 @@ function Rice() {
               alt={c.image.alt}
               loading="lazy"
               decoding="async"
-              className="h-full w-auto max-w-full object-contain py-6"
+              className="h-full w-auto max-w-full rounded-[40px] object-contain py-6"
             />
           ) : (
             <PouchMock name={c.drawn.name} weight={c.drawn.weight} className="h-[400px] w-auto" />
           )}
         </Reveal>
         <Reveal delay={150} className="lg:col-span-6">
-          <p className="inline-block rounded-full bg-harvest-tint px-3.5 py-1.5 text-sm font-medium text-[#5E400B]">{c.chip}</p>
+          <p className="inline-block rounded-full bg-harvest-tint px-3.5 py-1.5 text-sm font-medium text-gold-light">{c.chip}</p>
           <h2 id="rice-title" className="h2 mt-5">{c.title}</h2>
           <p className="lead mt-5 max-w-[40ch]">{c.body}</p>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             {c.chips.map((x) => (
-              <li key={x} className="rounded-full border border-field/40 px-3.5 py-1.5 text-sm font-medium text-ink">{x}</li>
+              <li key={x} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-medium text-ink">{x}</li>
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -274,26 +201,12 @@ const FARM_UNITS = ['Field', 'Orchard', 'Shed', 'Pond']
 function ShowcaseCard({ p }) {
   const shot = SCREENS[p.screens[0].key]
   return (
-    <Link to={productPath(p)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-[#FBF8F1] transition duration-300 hover:-translate-y-1.5 hover:border-field hover:shadow-[0_24px_40px_-24px_rgba(31,59,45,0.45)]">
-      <div className="overflow-hidden bg-[#0D0D0D]">
-        <img
-          src={shot.src}
-          srcSet={shot.srcSet}
-          sizes="(min-width:1024px) 380px, (min-width:640px) 33vw, 100vw"
-          width={shot.w}
-          height={shot.h}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/10] w-full object-cover object-top transition-[object-position] duration-[2400ms] ease-out group-hover:[object-position:50%_90%]"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <span className="eyebrow !text-sky-ink">{p.sector}</span>
-        <span className="h3 mt-2 block text-[24px]">{p.name}</span>
-        <span className="small mt-2 block flex-1 text-muted">{p.line}</span>
-        <span aria-hidden="true" className="arrow mt-4 text-ink">→</span>
-      </div>
+    <Link to={productPath(p)} className="deck-card">
+      <img src={shot.src} srcSet={shot.srcSet} sizes="(min-width:1024px) 480px, 100vw" width={shot.w} height={shot.h} alt="" loading="lazy" decoding="async" className="aspect-[16/11] w-full object-cover object-top" />
+      <span className="block border-t border-line p-5">
+        <span className="h3 block">{p.name}</span>
+        <span className="small mt-1.5 block text-muted">{p.line}</span>
+      </span>
     </Link>
   )
 }
@@ -306,7 +219,7 @@ function Tech() {
   const showcase = c.showcase.map((id) => ({ ...byId(id), line: lines[id] })).filter((p) => p.listed && p.screens)
   const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: x.line })).filter((p) => p.listed)
   return (
-    <section aria-labelledby="tech-title" className="band bg-paper-2">
+    <section aria-labelledby="tech-title" className="band overflow-hidden">
       <div className="shell">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -316,11 +229,11 @@ function Tech() {
           <p className="lead lg:col-span-4 lg:col-start-9">{c.lead}</p>
         </div>
 
-        <Reveal as="article" className="on-dark mt-12 grid gap-8 rounded-[20px] bg-field p-7 text-paper md:mt-14 md:p-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <Reveal as="article" className="on-dark mt-12 grid gap-8 rounded-[20px] bg-field p-7 text-bone md:mt-14 md:p-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
             <p className="eyebrow">{f.eyebrow}</p>
             <h3 className="h2 mt-4">{f.title}</h3>
-            <p className="mt-5 max-w-[52ch] text-paper/90">{f.body}</p>
+            <p className="mt-5 max-w-[52ch] text-bone/90">{f.body}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href={agriProduct.url} external variant="light" aria-label={`${f.visit} (opens the FarmGrid website)`}>
                 {f.visit} <span aria-hidden="true" className="ml-1.5">→</span>
@@ -331,17 +244,17 @@ function Tech() {
           <div aria-hidden="true" className="lg:col-span-5 lg:col-start-8">
             <div className="grid grid-cols-2 gap-2.5">
               {FARM_UNITS.map((u) => (
-                <span key={u} className="rounded-lg bg-field-2 px-3 py-5 text-center text-sm font-medium text-paper">{u}</span>
+                <span key={u} className="rounded-lg bg-field-2 px-3 py-5 text-center text-sm font-medium text-bone">{u}</span>
               ))}
             </div>
-            <div className="mt-2.5 rounded-lg bg-harvest-light py-3 text-center text-sm font-semibold text-field">One farm view</div>
+            <div className="mt-2.5 rounded-lg bg-harvest-light py-3 text-center text-sm font-semibold text-night">One farm view</div>
           </div>
         </Reveal>
 
         <p className="eyebrow mt-14">The same approach, on other businesses</p>
-        <ul className="mt-4 grid gap-5 md:grid-cols-3">
-          {showcase.map((p, i) => (
-            <Reveal as="li" key={p.id} delay={i * 120}><ShowcaseCard p={p} /></Reveal>
+        <ul className="deck mt-5">
+          {showcase.map((p) => (
+            <li key={p.id}><ShowcaseCard p={p} /></li>
           ))}
         </ul>
 
@@ -353,7 +266,7 @@ function Tech() {
                 <span className="small mt-1 block text-muted">{p.line}</span>
               </>
             )
-            const cls = 'block border-b border-line py-4 hover:text-field'
+            const cls = 'block border-b border-line py-4 hover:border-forest'
             return (
               <li key={p.id}>
                 {hasPage(p) ? (
@@ -377,7 +290,7 @@ function Work() {
   const c = home.work
   const rows = c.slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
   return (
-    <section aria-labelledby="work-title" className="band">
+    <section aria-labelledby="work-title" className="band bg-paper-2">
       <div className="shell grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="work-title" className="h2">{c.title}</h2>
@@ -408,13 +321,13 @@ function Work() {
 function Closing() {
   const c = home.closing
   return (
-    <section aria-labelledby="closing-title" className="band bg-harvest text-[#1F2A1F]">
+    <section aria-labelledby="closing-title" className="band bg-harvest text-night">
       <div className="shell">
-        <h2 id="closing-title" className="h2 max-w-[16em] !text-[#1F2A1F]">{c.title}</h2>
-        <p className="lead mt-4 text-[#1F2A1F]">{c.sub}</p>
+        <h2 id="closing-title" className="h1 max-w-[12em] !text-[clamp(38px,6vw,84px)] !text-night">{c.title}</h2>
+        <p className="lead mt-5 text-night">{c.sub}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button href={whatsappUrl} external>{c.whatsapp}</Button>
-          <Button href={`mailto:${company.email}`} variant="secondary" className="max-w-full !border-[#1F2A1F] !text-[#1F2A1F] hover:!bg-[#1F2A1F] hover:!text-paper">
+          <Button href={whatsappUrl} external className="!border-night !bg-night !text-bone hover:!bg-field">{c.whatsapp}</Button>
+          <Button href={`mailto:${company.email}`} variant="secondary" className="max-w-full !border-[#1F2A1F] !text-[#1F2A1F] hover:!bg-[#1F2A1F] hover:!text-bone">
             {c.email}
           </Button>
         </div>
@@ -435,9 +348,7 @@ export default function Home() {
   })
   return (
     <>
-      <Hero />
-      <Stats />
-      <Model />
+      <Valley />
       <Farm />
       <Rice />
       <Tech />

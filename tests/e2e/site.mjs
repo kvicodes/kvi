@@ -35,7 +35,7 @@ const VIEWPORTS = {
 // The site loads nothing from third parties (the Privacy page says so).
 const ALLOWED_THIRD_PARTY = new Set()
 // Photo credits link to licences and sources (see /credits).
-const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/(licenses|publicdomain)\/|mixkit\.co\/free-stock-video\/)/
+const CREDIT_LINK = /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|creativecommons\.org\/(licenses|publicdomain)\/|mixkit\.co\/free-stock-video\/|dataspace\.copernicus\.eu\/|sentinels\.copernicus\.eu\/|www\.openstreetmap\.org\/copyright|power\.larc\.nasa\.gov\/)/
 const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid']
   .map((p) => `https://${p}.kvinnovations.in/`)
 // Unverified claims that must not appear on the site (see docs/content-claims.md).
@@ -220,7 +220,7 @@ async function interactionChecks(browser) {
 
   // Every briefed homepage headline, in order.
   const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['farm first. everything else grows from it.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
+  const wanted = ['farm first. everything else grows from it.', 'a year in kaimur.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
   check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
   const h1 = (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim()
   check(h1 === 'It starts on the farm.', 'homepage H1 is "It starts on the farm."', `homepage h1: ${h1}`)

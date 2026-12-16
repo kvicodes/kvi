@@ -19,7 +19,6 @@ import { company, whatsappUrl } from './company.js'
 import { farmPhotos, dhangarahPhotos } from './farmPhotos.js'
 import dhangarahFilm from '../assets/video/dhangarah-tilling.mp4'
 import dhangarahFilmPoster from '../assets/video/dhangarah-tilling-poster.webp'
-import { allProducts } from './products.js'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
 import ricePackLarge from '../assets/products/mokari-gobindbhog-1kg-814.webp'
 import { deliversDirectly } from '../lib/submitContact.js'
@@ -68,7 +67,7 @@ export const footer = {
   legal: [
     { label: 'Privacy', to: '/privacy' },
     { label: 'Terms', to: '/terms' },
-    { label: 'Photo credits', to: '/credits' },
+    { label: 'Credits', to: '/credits' },
   ],
 }
 
@@ -89,27 +88,7 @@ export const home = {
     lead: 'KVI is a farm company from Kaimur. We grow on our own land, build the infrastructure our farm needs, and write the software that runs it. What works for us, we offer to other farms and businesses.',
     primary: { label: 'See how we work', to: '/#model' },
     secondary: { label: 'WhatsApp us', href: whatsappUrl },
-    // The landscape under the hero is a drawing. Set this to a photo entry
-    // (for example farmPhotos.landscape) to show a photograph instead.
-    bandPhoto: null,
-    // Two of KVI's own Kaimur Farms photographs beside the headline.
-    photo: farmPhotos.landscape,
-    inset: farmPhotos.egrets,
-    // Three facts under the hero. All are stated elsewhere on the site.
-    facts: [
-      { k: 'Our own farms', v: 'Kaimur Farms: Madurna and Dhangarah' },
-      { k: 'First harvest', v: 'Mokari Gobindbhog Rice, pre-launch' },
-      { count: allProducts.filter((p) => p.listed && p.status === 'live').length, k: 'live products', v: 'Software from KVI Tech' },
-    ],
   },
-  // Numbers for the strip under the hero. `null` hides a tile, and the strip
-  // hides itself with fewer than two values. Fill in only what is true.
-  stats: [
-    { value: null, label: 'acres farmed in Kaimur' },
-    { value: null, label: 'ponds' },
-    { value: String(allProducts.filter((p) => p.listed).length), label: 'KVI Tech products' },
-    { value: null, label: 'on our own ground since' },
-  ],
   model: {
     title: 'Farm first. Everything else grows from it.',
     side: "We don't run separate businesses. We run a farm, and solve what the farm needs, in the order it needs it.",
@@ -120,6 +99,7 @@ export const home = {
         tone: 'leaf',
         title: 'KVI Greens',
         body: 'Crops, orchards, ponds and livestock on our own and partner farms, and produce sold under our own name.',
+        cta: 'See what we grow',
         to: '/greens',
       },
       {
@@ -128,6 +108,7 @@ export const home = {
         tone: 'clay',
         title: 'KVI Infra',
         body: 'The water, roads, power, sheds and structures a working farm stands on. Farm infrastructure, not general construction.',
+        cta: 'See what we build',
         to: '/infra',
       },
       {
@@ -136,6 +117,7 @@ export const home = {
         tone: 'sky',
         title: 'KVI Tech',
         body: 'Software that keeps land, labour, inputs, stock and cash in one place, starting with FarmGrid, which manages and operates farms.',
+        cta: 'See the software',
         to: '/tech',
       },
       {
@@ -144,6 +126,7 @@ export const home = {
         tone: 'harvest',
         title: 'To others',
         body: 'What proves itself on our ground becomes a product or service for other farms and businesses.',
+        cta: 'See the products',
         to: '/products',
       },
     ],
@@ -152,9 +135,28 @@ export const home = {
   farm: {
     eyebrow: 'Kaimur Farms · KVI Greens',
     title: 'Our farm, in Kaimur.',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on two farms. At Madurna: fish ponds, poultry and field crops such as paddy and mustard. At Dhangarah: a pond, young plantings along a netted boundary and fields being prepared.',
-    // One wide photo, then two side by side. farmPhotos.poultryShed also fits.
-    photos: [farmPhotos.pond, farmPhotos.fishHarvest, dhangarahPhotos.pondNet],
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on two farms.',
+    // Each farm fills a screen: one cover photograph and three smaller ones.
+    scenes: [
+      {
+        name: 'Madurna',
+        body: 'Fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm.',
+        cover: farmPhotos.landscape,
+        focus: '50% 60%',
+        photos: [farmPhotos.fishHarvest, farmPhotos.poultryRun, farmPhotos.mustard],
+        cta: 'See Madurna',
+        to: '/greens#kaimur-farms-madurna',
+      },
+      {
+        name: 'Dhangarah',
+        body: 'A pond below the hill, young plantings along a netted boundary, and fields being prepared.',
+        cover: dhangarahPhotos.pondHill,
+        focus: '50% 55%',
+        photos: [dhangarahPhotos.mulchedRow, dhangarahPhotos.plantsTractor, dhangarahPhotos.pondShed],
+        cta: 'See Dhangarah',
+        to: '/greens#kaimur-farms-dhangarah',
+      },
+    ],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
   },
   rice: {
@@ -618,8 +620,11 @@ export const legal = {
 }
 
 export const credits = {
-  title: 'Photo credits.',
-  lead: 'Photographs on this site are free-licence images from Wikimedia Commons. They are illustrative and do not show KVI projects.',
+  title: 'Credits.',
+  dataTitle: 'Open data',
+  dataLead: 'The 3D valley and the year on our home page are made from these open sources.',
+  photosTitle: 'Photographs and film',
+  lead: 'The open data behind our 3D valley, and the free-licence photographs we use. Photographs not captioned Kaimur Farms are images from Wikimedia Commons. They are illustrative and do not show KVI projects.',
   by: 'By',
   licence: 'Licence:',
   original: 'Original on Wikimedia Commons',

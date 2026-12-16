@@ -3,9 +3,10 @@ import Logo from './Logo.jsx'
 import { VerticalMark } from './ui.jsx'
 import { allProducts, company, footer, hasPage, productPath, ui, whatsappUrl } from '../data/content.js'
 import { footerNav, footerVerticals } from '../data/navigation.js'
+import { registration, registrationText as reg } from '../data/registration.js'
 
 const HEAD = 'eyebrow !text-gold-light'
-const LINK = 'inline-flex min-h-[44px] items-center text-[#C9D3C3] hover:text-paper hover:underline underline-offset-4'
+const LINK = 'inline-flex min-h-[44px] items-center text-[#C9D3C3] hover:text-bone hover:underline underline-offset-4'
 
 export default function Footer() {
   const listed = allProducts.filter((p) => p.listed)
@@ -57,7 +58,7 @@ export default function Footer() {
                   )}
                 </li>
               ))}
-              <li><Link to="/products" className={`${LINK} font-medium !text-paper`}>{footer.allProducts}</Link></li>
+              <li><Link to="/products" className={`${LINK} font-medium !text-bone`}>{footer.allProducts}</Link></li>
             </ul>
           </nav>
 
@@ -71,14 +72,30 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-paper/15 pt-6 text-sm text-[#B4C1AE] lg:flex-row lg:items-start lg:justify-between">
+        {registration.udyamRegistered && (
+          <section aria-labelledby="footer-registration" className="mt-14 flex items-start gap-3.5 border-t border-bone/15 pt-6">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-gold-light">
+              <path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.3 7.5 9.5 4.4-1.2 7.5-5.1 7.5-9.5V6L12 3Z" />
+              <path d="m8.8 12.2 2.3 2.3 4.3-4.5" />
+            </svg>
+            <div className="text-sm leading-relaxed text-[#B4C1AE]">
+              <h2 id="footer-registration" className="font-medium text-bone">
+                {registration.enterpriseName} <span className="font-normal text-[#B4C1AE]">· {reg.footerStatus}</span>
+              </h2>
+              <p className="mt-1 max-w-[62ch]">{reg.footerAuthority}</p>
+              <p>{reg.footerLine}</p>
+            </div>
+          </section>
+        )}
+
+        <div className="mt-6 flex flex-col gap-4 border-t border-bone/15 pt-6 text-sm text-[#B4C1AE] lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-1">
             <p>© {new Date().getFullYear()} {company.legalName} · {company.origin}, {company.region}</p>
             <p>{footer.photoNote}</p>
           </div>
           <p className="flex shrink-0 gap-6">
             {footer.legal.map((l) => (
-              <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-paper hover:underline underline-offset-4">{l.label}</Link>
+              <Link key={l.to} to={l.to} className="inline-flex min-h-[44px] items-center hover:text-bone hover:underline underline-offset-4">{l.label}</Link>
             ))}
           </p>
         </div>

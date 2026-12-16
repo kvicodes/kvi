@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 // ---------------------------------------------------------------------------
-// KVI "Field Journal" design tokens.
+// KVI "Living Valley" design tokens.
 //
 // Colours are defined once as RGB triplets on :root in src/index.css and
 // consumed here, so the palette has one source of truth.
@@ -23,6 +23,8 @@ export default {
     extend: {
       colors: {
         paper: v('--paper'),
+        bone: v('--bone'),
+        night: v('--night'),
         'paper-2': v('--paper-2'),
         line: v('--line'),
         'line-strong': v('--line-strong'),
@@ -50,7 +52,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Fraunces', 'ui-serif', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['Archivo Variable', 'Archivo', 'Arial', 'sans-serif'],
       },
       maxWidth: {
         content: '1200px',

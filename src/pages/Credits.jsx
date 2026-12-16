@@ -1,6 +1,7 @@
 import { PageHero } from '../components/shared.jsx'
 import { credits } from '../data/content.js'
 import { credited, video } from '../data/media.js'
+import { dataCredits } from '../data/valley.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -11,7 +12,18 @@ export default function Credits() {
       <PageHero title={credits.title} lede={credits.lead} />
       <section className="band">
         <div className="shell max-w-prose">
-          <ul className="ruled">
+          <h2 id="open-data" className="h2 scroll-mt-24">{credits.dataTitle}</h2>
+          <p className="mt-4">{credits.dataLead}</p>
+          <ul className="ruled mb-16 mt-8">
+            {dataCredits.map((d) => (
+              <li key={d.title} className="py-5">
+                <h3 className="h3">{d.title}</h3>
+                <p className="mt-2">{d.body} <a href={d.href} target="_blank" rel="noreferrer noopener" className="tlink">{credits.source}</a>.</p>
+              </li>
+            ))}
+          </ul>
+          <h2 className="h2">{credits.photosTitle}</h2>
+          <ul className="ruled mt-8">
             {credited.map((m) => (
               <li key={m.slot} className="py-5">
                 <p className="h3">{m.credit.title}</p>

@@ -70,7 +70,7 @@ export default function Infra() {
       </section>
 
       <section aria-labelledby="on-farm-title" className="shell pb-16 md:pb-24">
-        <div className="grid grid-cols-1 gap-6 border-t-2 border-ink pt-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 border-t border-line-strong pt-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">{infra.onFarm.eyebrow}</p>
             <h2 id="on-farm-title" className="h2 mt-4">{infra.onFarm.title}</h2>
@@ -93,7 +93,7 @@ export default function Infra() {
           </div>
           <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {infraScope.map((group) => (
-              <div key={group.heading} className="border-t-2 border-ink pt-4">
+              <div key={group.heading} className="border-t border-line-strong pt-4">
                 <h3 className="h3">{group.heading}</h3>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((item) => <li key={item}>{item}</li>)}
@@ -107,7 +107,7 @@ export default function Infra() {
       <section className="band">
         <div className="shell">
           <h2 className="h2 max-w-[14em]">{infra.stagesTitle}</h2>
-          <ol className="mt-10 grid grid-cols-2 border-t-2 border-ink md:grid-cols-3 xl:grid-cols-6">
+          <ol className="mt-10 grid grid-cols-2 border-t border-line-strong md:grid-cols-3 xl:grid-cols-6">
             {buildStages.map((s) => (
               <li key={s.no} className="border-b border-line py-5 pr-4">
                 <p className="small index-no font-medium text-gold">{s.no}</p>

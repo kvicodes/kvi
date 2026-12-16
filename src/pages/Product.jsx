@@ -43,7 +43,7 @@ function DesktopDownload({ product: p }) {
 
         <div className="lg:col-span-5 lg:col-start-8">
           <h3 className="eyebrow">{t.installTitle}</h3>
-          <ol className="mt-3 list-decimal space-y-2 border-t-2 border-ink pl-5 pt-3">
+          <ol className="mt-3 list-decimal space-y-2 border-t border-line-strong pl-5 pt-3">
             {t.steps(d, p).map((s) => <li key={s} className="break-words">{s}</li>)}
           </ol>
           {d.note && <p className="small mt-6 text-ink">{d.note}</p>}
@@ -106,9 +106,9 @@ function ProductView({ product: p }) {
       )}
 
       {p.surfaces && (
-        <section aria-labelledby="surfaces-title" className="on-dark band bg-ink text-paper">
+        <section aria-labelledby="surfaces-title" className="on-dark band bg-field text-bone">
           <div className="shell">
-            <h2 id="surfaces-title" className="h2 !text-paper">{productPage.surfacesTitle(p)}</h2>
+            <h2 id="surfaces-title" className="h2 !text-bone">{productPage.surfacesTitle(p)}</h2>
             <Surfaces items={p.surfaces} />
           </div>
         </section>

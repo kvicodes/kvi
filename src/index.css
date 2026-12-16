@@ -3,44 +3,45 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   KVI "Field Journal" tokens. RGB triplets, consumed by Tailwind as
+   KVI "Living Valley" tokens. RGB triplets, consumed by Tailwind as
    rgb(var(--token) / <alpha>). Re-skin the site from here.
 
-   Colours come from the KVI Greens logo: field green, a gold, sky blue and
-   roof red, on warm paper. Each step of the model has its own colour (leaf,
-   clay, sky, harvest). The *-ink shades are the ones safe for small text on
-   paper. Thin ruled lines do the structural work: no gradients, glows or glass.
+   The valley at night: near-black green ground, crop-green light for action,
+   harvest gold for emphasis. Each step of the model keeps its own colour
+   (leaf, clay, sky, harvest). `paper` is always the page ground and `bone`
+   is always light text. Every text shade clears 4.5:1 on paper and paper-2.
    ========================================================================== */
 :root {
-  --paper: 244 239 228;       /* #F4EFE4 page background, text on dark */
-  --paper-2: 239 232 216;     /* #EFE8D8 alternate section background */
-  --sand: 233 225 207;        /* #E9E1CF stats strip, product backdrop */
-  --line: 220 209 186;        /* #DCD1BA hairlines and dividers */
-  --line-strong: 201 191 168; /* #C9BFA8 column dividers */
-  --ink: 31 59 45;            /* #1F3B2D field green: headings, hero, dark bands */
-  --field: 31 59 45;          /* same colour, named for its role on bands */
-  --field-2: 47 90 63;        /* #2F5A3F tiles on field */
-  --ink-soft: 46 58 48;       /* #2E3A30 body text */
-  --muted: 91 107 92;         /* #5B6B5C eyebrows, captions, meta */
-  --forest: 31 59 45;         /* primary buttons */
-  --forest-night: 23 41 31;   /* #17291F footer */
-  --leaf: 92 138 85;          /* #5C8A55 Grow (fills, not small text) */
-  --leaf-ink: 63 107 58;      /* #3F6B3A Grow, small text on paper */
-  --clay: 181 82 59;          /* #B5523B Build */
-  --clay-ink: 154 67 48;      /* #9A4330 Build, small text on paper */
-  --sky: 59 111 143;          /* #3B6F8F Run */
-  --sky-ink: 47 94 122;       /* #2F5E7A Run, small text on paper */
-  --sky-light: 143 183 207;   /* #8FB7CF illustrations */
-  --harvest: 200 147 46;      /* #C8932E Offer, contact band */
-  --harvest-tint: 243 223 176;/* #F3DFB0 "In development" chips (text #5E400B) */
-  --gold: 122 84 16;          /* #7A5410 harvest-ink: small gold text on paper */
-  --gold-light: 224 179 86;   /* #E0B356 harvest-light: accents on dark green */
+  --paper: 5 11 8;            /* page ground; the 3D scene clears to it too */
+  --paper-2: 10 20 15;        /* alternate section ground */
+  --sand: 15 29 21;           /* raised surfaces, product backdrop */
+  --bone: 238 245 232;        /* light text on any dark surface */
+  --night: 6 18 11;           /* dark text on crop green or gold */
+  --line: 34 52 42;           /* hairlines and dividers */
+  --line-strong: 62 86 70;    /* stronger dividers */
+  --ink: 238 245 232;         /* headings */
+  --field: 14 34 24;          /* green-tinted panels */
+  --field-2: 27 58 42;        /* tiles on field */
+  --ink-soft: 198 211 197;    /* body text */
+  --muted: 146 165 149;       /* captions, meta */
+  --forest: 168 240 107;      /* crop green: primary buttons, focus */
+  --forest-night: 3 7 5;      /* footer */
+  --leaf: 124 196 92;
+  --leaf-ink: 168 240 107;    /* Grow */
+  --clay: 232 132 92;
+  --clay-ink: 243 156 118;    /* Build */
+  --sky: 92 180 224;
+  --sky-ink: 130 205 240;     /* Run */
+  --sky-light: 143 183 207;
+  --harvest: 240 196 106;     /* Offer, contact band */
+  --harvest-tint: 56 44 20;   /* "In development" chips */
+  --gold: 240 196 106;
+  --gold-light: 240 200 120;
 
   /* Legacy names still read by the SVG drawings (Drawings, SitePlan, Photo
      plates). Mapped onto the Field Journal palette; not exposed to Tailwind. */
   --graphite: var(--ink);
-  --olive: var(--forest);
-  --field: var(--ink);
+  --olive: var(--leaf);
   --copper: var(--gold);
   --copper-light: var(--gold-light);
   --rice: var(--gold-light);
@@ -49,10 +50,10 @@
   --stone: var(--paper-2);
 
   /* Image placeholder stripe */
-  --stripe-a: #e3dccb;
-  --stripe-b: #ddd5c2;
+  --stripe-a: #0f1d15;
+  --stripe-b: #13251b;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -81,7 +82,7 @@
   }
   ::selection {
     background: rgb(var(--gold-light));
-    color: rgb(var(--ink));
+    color: rgb(var(--night));
   }
 }
 
@@ -100,18 +101,20 @@
     }
   }
 
-  /* Type scale. Fraunces for headings, Inter for everything else. */
+  /* Type scale. Wide Archivo for headings, Inter for everything else. */
   .h1 {
     @apply font-display font-medium text-ink;
-    font-size: clamp(48px, 7vw, 96px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-stretch: 118%;
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
   .h2 {
     @apply font-display font-medium text-ink;
-    font-size: 34px;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-stretch: 116%;
+    font-size: 32px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
   @media (min-width: 768px) {
     .h2 {
@@ -125,9 +128,10 @@
   }
   .h3 {
     @apply font-display font-medium text-ink;
-    font-size: 24px;
+    font-stretch: 110%;
+    font-size: 22px;
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
   .lead {
     font-size: 20px;
@@ -139,13 +143,12 @@
   }
   .eyebrow {
     @apply font-sans font-medium text-muted;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.4;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
   }
 
-  /* Buttons: pills. Primary is forest, secondary is an ink outline. */
+  /* Buttons: pills. Primary is crop green, secondary is an outline. */
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center rounded-full text-center font-medium;
     padding: 15px 26px;
@@ -161,28 +164,28 @@
     cursor: progress;
   }
   .btn-primary {
-    @apply border border-forest bg-forest text-paper hover:border-field-2 hover:bg-field-2;
+    @apply border border-forest bg-forest text-night hover:border-bone hover:bg-bone;
   }
   .btn-secondary {
-    @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
+    @apply border border-line-strong bg-transparent text-ink hover:border-forest hover:text-forest;
   }
   /* On ink or forest backgrounds. */
   .btn-light {
-    @apply border border-paper bg-paper text-ink hover:border-gold-light hover:bg-gold-light;
+    @apply border border-bone bg-bone text-night hover:border-forest hover:bg-forest;
   }
   /* Gold on field green: the one loud button of a dark band. */
   .btn-gold {
-    @apply border border-gold-light bg-gold-light text-field hover:border-paper hover:bg-paper;
+    @apply border border-gold-light bg-gold-light text-night hover:border-bone hover:bg-bone;
   }
   .btn-secondary-light {
-    @apply border border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
+    @apply border border-bone/40 bg-transparent text-bone hover:border-forest hover:text-forest;
   }
 
   /* Dark bands: headings and eyebrows switch to the on-paper colours. */
   .on-dark h1,
   .on-dark h2,
   .on-dark h3 {
-    color: rgb(var(--paper));
+    color: rgb(var(--bone));
   }
   .on-dark .eyebrow {
     color: rgb(var(--gold-light));
@@ -193,12 +196,12 @@
     @apply font-medium text-ink underline decoration-1 underline-offset-4 transition-[text-decoration-color,text-decoration-thickness] hover:decoration-2;
   }
   .on-dark .tlink {
-    @apply text-paper;
+    @apply text-bone;
   }
 
   /* Ruled lists: a 2px ink rule on top, 1px lines between rows. */
   .ruled {
-    border-top: 2px solid rgb(var(--ink));
+    border-top: 1px solid rgb(var(--line-strong));
   }
   .ruled > * {
     border-bottom: 1px solid rgb(var(--line));
@@ -224,19 +227,19 @@
 }
 
 /* ==========================================================================
-   The site plan drawing (KVI Infra), light tone only.
+   The site plan drawing (KVI Infra), on the dark ground.
    ========================================================================== */
 .plan {
   --plan-ground: transparent;
   --plan-contour: rgb(var(--forest) / 0.2);
-  --plan-parcel-a: #d3d6bd;
-  --plan-parcel-b: #c4caa9;
-  --plan-parcel-c: #b3ba95;
+  --plan-parcel-a: #16301f;
+  --plan-parcel-b: #1d3c26;
+  --plan-parcel-c: #27492c;
   --plan-pattern: rgb(var(--forest) / 0.5);
-  --plan-water: #a9bdb7;
+  --plan-water: #1d4d63;
   --plan-infra: rgb(var(--gold));
   --plan-infra-soft: rgb(var(--gold) / 0.5);
-  --plan-tech: rgb(var(--ink));
+  --plan-tech: rgb(var(--sky-ink));
   --plan-label: rgb(var(--ink));
   width: 100%;
   height: 100%;
@@ -295,41 +298,253 @@
 }
 
 
-/* Home page motion. All of it is switched off under prefers-reduced-motion. */
+/* ==========================================================================
+   The Living Valley: a sticky 3D stage with the opening sections over it.
+   ========================================================================== */
+.valley-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: rgb(var(--paper));
+}
+.valley-canvas,
+.valley-flat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.valley-flat {
+  object-fit: cover;
+}
+.valley-canvas.is-on {
+  opacity: 1;
+}
+.valley-flat.is-on {
+  opacity: 0.45;
+}
+.valley-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 0 0 18px;
+  margin-top: -0.75em;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(var(--bone));
+  text-shadow: 0 0 8px rgb(var(--paper)), 0 0 3px rgb(var(--paper));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  white-space: nowrap;
+}
+/* The flat fallback shows no elevation, so it must not claim any. */
+[data-valley='flat'] ~ .valley-over .ground-note {
+  visibility: hidden;
+}
+/* Sections that ride over the stage. Pulled up by exactly the stage height. */
+.valley-over {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100lvh;
+}
+.valley-scene {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: 6rem 1.25rem;
+}
+.valley-panel {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgb(var(--paper) / 0.9);
+  border: 1px solid rgb(var(--line));
+}
+@media (min-width: 1024px) {
+  .valley-scene {
+    min-height: 125vh;
+    align-items: center;
+    padding-block: 6rem;
+  }
+  .valley-panel {
+    max-width: 500px;
+    padding: 2rem 2.25rem;
+  }
+}
+
+/* A year in Kaimur */
+.year-month {
+  font-family: 'Archivo Variable', Arial, sans-serif;
+  font-stretch: 122%;
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: rgb(var(--bone));
+}
+.year-value {
+  font-family: 'Archivo Variable', Arial, sans-serif;
+  font-stretch: 112%;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.year-value span {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.year-scale {
+  position: relative;
+}
+.year-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+.year-bars span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 84px;
+  text-align: center;
+}
+.year-bars i {
+  display: block;
+  flex: none;
+  height: max(2px, calc((100% - 26px) * var(--rain)));
+  border-radius: 3px 3px 0 0;
+  background: rgb(var(--sky) / 0.38);
+  transition: background-color 0.25s ease;
+}
+.year-bars b {
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgb(var(--muted));
+}
+.year-bars span[data-on='true'] i {
+  background: rgb(var(--sky-ink));
+}
+.year-bars span[data-on='true'] b {
+  color: rgb(var(--bone));
+}
+.year-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.year-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgb(var(--line-strong));
+}
+.year-range::-moz-range-track {
+  height: 2px;
+  background: rgb(var(--line-strong));
+}
+.year-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--forest));
+  box-shadow: 0 0 0 6px rgb(var(--forest) / 0.18);
+}
+.year-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--forest));
+  box-shadow: 0 0 0 6px rgb(var(--forest) / 0.18);
+}
+
+/* Farm scenes: each farm fills a screen. */
+.farm-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 92svh;
+  background: rgb(var(--paper));
+}
+.farm-scene > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.farm-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(var(--paper)) 4%, rgb(var(--paper) / 0.82) 34%, rgb(var(--paper) / 0.05) 72%);
+}
+/* Product screens standing in depth. They face you when pointed at. */
+.deck {
+  display: grid;
+  gap: 1.5rem;
+}
+.deck-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--line-strong));
+  background: rgb(var(--paper));
+}
+@media (min-width: 1024px) {
+  .deck {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    perspective: 1500px;
+    padding-block: 2rem 1rem;
+  }
+  .deck > li {
+    transform-style: preserve-3d;
+  }
+  .deck-card {
+    width: 118%;
+    transform: rotateY(24deg) translateZ(0);
+    transform-origin: 30% 50%;
+    box-shadow: -30px 40px 70px -30px rgb(0 0 0 / 0.9);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+  .deck > li:last-child .deck-card {
+    width: 100%;
+  }
+  .deck > li:hover,
+  .deck > li:focus-within {
+    z-index: 2;
+  }
+  .deck-card:hover,
+  .deck-card:focus-visible {
+    transform: rotateY(0deg) translateZ(70px);
+    border-color: rgb(var(--forest));
+  }
+}
+
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(26px); }
-}
-@keyframes hero-wipe {
-  from { clip-path: inset(0 0 100% 0 round 20px); }
-  to { clip-path: inset(0 0 0 0 round 20px); }
-}
-@keyframes hero-zoom {
-  from { transform: scale(1.14); }
-  to { transform: scale(1); }
-}
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes hero-glow {
-  from { opacity: 0.55; transform: scale(1); }
-  to { opacity: 1; transform: scale(1.18); }
 }
 .hero-rise {
   animation: hero-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i, 0) * 120ms + 120ms);
-}
-.hero-wipe {
-  animation: hero-wipe 1.3s cubic-bezier(0.65, 0, 0.2, 1) 0.2s both;
-}
-.hero-zoom {
-  animation: hero-zoom 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-.hero-float {
-  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both, hero-float 7s ease-in-out 2s infinite;
-}
-.hero-glow {
-  animation: hero-glow 7s ease-in-out infinite alternate;
 }
 
 /* A rule that draws itself, and badges that pop in, once their row is seen. */
@@ -399,10 +614,6 @@ a:focus-visible .arrow {
   .js .reveal.rule-draw {
     opacity: 1;
     transform: none;
-  }
-  .hero-float,
-  .hero-glow {
-    animation: none !important;
   }
 }
 

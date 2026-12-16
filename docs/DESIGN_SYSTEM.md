@@ -2,7 +2,16 @@
 
 Source of truth: `src/index.css` (tokens), `tailwind.config.js` (mapping), `src/components/` (parts).
 
-## 2026-12: farm-first visual evolution (current)
+## 2026-12: The Living Valley (current)
+Supersedes everything below it.
+
+- Dark throughout. `paper` is the near-black green page ground, `bone` is light text on it, `night` is dark text on crop green or gold. Crop green (`forest`) is for actions only; harvest gold is for emphasis and the contact band. Grow, Build, Run and Offer keep leaf, clay, sky and harvest.
+- Type: Archivo (variable, set wide with `font-stretch`) for headings, Inter for text. Both self-hosted.
+- Header logo: the supplied white art. Do not recolour it.
+- Home opens on a 3D model of the Kaimur hills (`src/components/valley/`), plain WebGL2 with no library. Data, licences and rebuild steps: `docs/VALLEY.md`.
+- Motion-off visitors get still views; slow devices drop resolution, then stop idle motion; no WebGL2 falls back to a flat satellite picture. All text is ordinary HTML over the scene.
+
+## 2026-12: farm-first visual evolution (replaced)
 Supersedes the colours and display type described in the sections below.
 
 - Tokens are in `src/index.css`. Field green #1F3B2D (hero, dark bands, buttons), paper #F4EFE4, and one colour per step of the model: leaf (Grow), clay (Build), sky (Run), harvest gold (Offer). Use the `*-ink` shades for small text on paper. Gold text on paper is always `harvest-ink` #7A5410.

@@ -57,7 +57,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/[0.94]">
+      <header className="sticky top-0 z-40 border-b border-line/60 bg-paper/[0.97]">
         <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 

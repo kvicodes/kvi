@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import mark from '../assets/brand/kv-mark.webp'
+import mark from '../assets/brand/kv-mark-white.webp'
 import stackedLogo from '../assets/brand/kv-stacked.webp'
 import stackedWhite from '../assets/brand/kv-stacked-white.webp'
-import wordmark from '../assets/brand/kv-wordmark.webp'
+import wordmark from '../assets/brand/kv-wordmark-white.webp'
 import { company } from '../data/company.js'
 
 /**
@@ -10,6 +10,7 @@ import { company } from '../data/company.js'
  * without the descriptor line, which is unreadable at header size. `stacked`
  * is the full logo with the descriptor, for places with room; `reverse` is
  * its white version, for dark green backgrounds.
+ * The header art is cut from the supplied white logo.
  * The artwork is raster and supplied by KVI: do not recolour or redraw it.
  */
 export default function Logo({ onClick, stacked = false, reverse = false, className = '' }) {
@@ -24,8 +25,8 @@ export default function Logo({ onClick, stacked = false, reverse = false, classN
         <img src={reverse ? stackedWhite : stackedLogo} width={640} height={reverse ? 318 : 336} alt="" className="h-auto w-full max-w-[260px]" />
       ) : (
         <>
-          <img src={mark} width={160} height={125} alt="" className="h-9 w-auto shrink-0 sm:h-10" />
-          <img src={wordmark} width={640} height={58} alt="" className="h-[14px] w-auto sm:h-4" />
+          <img src={mark} width={257} height={206} alt="" className="h-9 w-auto shrink-0 sm:h-10" />
+          <img src={wordmark} width={575} height={56} alt="" className="h-[14px] w-auto sm:h-4" />
         </>
       )}
     </Link>

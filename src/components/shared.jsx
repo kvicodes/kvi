@@ -99,9 +99,9 @@ export function Surfaces({ items }) {
   return (
     <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
-        <li key={x.title} className="border-t-2 border-paper pt-4">
-          <h3 className="h3 !text-paper">{x.title}</h3>
-          <p className="mt-3 text-paper/85">{x.body}</p>
+        <li key={x.title} className="border-t border-bone/50 pt-4">
+          <h3 className="h3 !text-bone">{x.title}</h3>
+          <p className="mt-3 text-bone/85">{x.body}</p>
         </li>
       ))}
     </ul>

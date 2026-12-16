@@ -26,12 +26,12 @@ export default function Tech() {
         </div>
       </section>
 
-      <section id="farmgrid" className="on-dark band scroll-mt-16 bg-ink text-paper">
+      <section id="farmgrid" className="on-dark band scroll-mt-16 bg-field text-bone">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow !text-gold-light">{agriProduct.category}</p>
-            <h2 className="h2 mt-5 !text-paper">{agriProduct.name}</h2>
-            <p className="lead mt-6 max-w-[46ch] text-paper/90">{agriProduct.intro}</p>
+            <h2 className="h2 mt-5 !text-bone">{agriProduct.name}</h2>
+            <p className="lead mt-6 max-w-[46ch] text-bone/90">{agriProduct.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={agriProduct.url} external variant="light" aria-label="FarmGrid website">{tech.farmgrid.visit}</Button>
               <Button to="/products/farmgrid" variant="secondary-light">{tech.farmgrid.details}</Button>
@@ -39,8 +39,8 @@ export default function Tech() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <h3 className="eyebrow !text-gold-light">{tech.farmgrid.coversTitle}</h3>
-            <ul className="mt-4 border-t-2 border-paper">
-              {agriProduct.modules.map((m) => <li key={m} className="border-b border-paper/20 py-2.5">{m}</li>)}
+            <ul className="mt-4 border-t border-bone/50">
+              {agriProduct.modules.map((m) => <li key={m} className="border-b border-bone/20 py-2.5">{m}</li>)}
             </ul>
           </div>
         </div>

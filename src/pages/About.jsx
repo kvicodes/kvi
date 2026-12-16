@@ -4,6 +4,7 @@ import { Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
 import VerticalLogo from '../components/VerticalLogo.jsx'
 import { PageHero, Partnerships } from '../components/shared.jsx'
 import { about, operatingChain, projects, scenes, verticalById, verticals } from '../data/content.js'
+import { registration, registrationRows, registrationText as reg } from '../data/registration.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
@@ -16,11 +17,11 @@ export default function About() {
 
       <section className="band">
         <div className="shell grid gap-10 md:grid-cols-2">
-          <div className="border-t-2 border-ink pt-6">
+          <div className="border-t border-line-strong pt-6">
             <Eyebrow as="h2">{about.visionLabel}</Eyebrow>
             <p className="h3 mt-4">{about.vision}</p>
           </div>
-          <div className="border-t-2 border-ink pt-6">
+          <div className="border-t border-line-strong pt-6">
             <Eyebrow as="h2">{about.missionLabel}</Eyebrow>
             <p className="h3 mt-4">{about.mission}</p>
           </div>
@@ -46,10 +47,41 @@ export default function About() {
         </div>
       </section>
 
+      <section id="registrations" aria-labelledby="registrations-title" className="band scroll-mt-16">
+        <div className="shell grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 id="registrations-title" className="h2 max-w-[14em]">{reg.title}</h2>
+            <p className="h3 mt-6">{registration.enterpriseName}</p>
+            <p className="lead mt-2">{reg.summary}</p>
+            <p className="small mt-6 max-w-prose text-muted">{reg.note}</p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <dl className="ruled border-t border-line-strong">
+              {registrationRows.map(([k, v]) => (
+                <div key={k} className="grid gap-x-6 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[13rem_1fr]">
+                  <dt className="small font-medium text-muted">{k}</dt>
+                  <dd className="text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="h3 mt-12">{reg.structureTitle}</h3>
+            <p className="mt-3">{reg.structureBody}</p>
+            <ul className="mt-5 space-y-3">
+              {reg.structure.map((v) => (
+                <li key={v.name} className="border-t border-line pt-3">
+                  <span className="font-medium text-ink">{v.name}</span>
+                  <span className="text-muted"> · {v.body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="band">
         <div className="shell">
           <h2 className="h2 max-w-[16em]">{about.chainTitle}</h2>
-          <ol className="mt-12 grid grid-cols-2 border-t-2 border-ink md:grid-cols-3 xl:grid-cols-6">
+          <ol className="mt-12 grid grid-cols-2 border-t border-line-strong md:grid-cols-3 xl:grid-cols-6">
             {operatingChain.map((step, i) => (
               <Reveal as="li" key={step} delay={i * 60} className="border-b border-line py-5 pr-4">
                 <span className="small index-no font-medium text-gold">{String(i + 1).padStart(2, '0')}</span>
@@ -79,7 +111,7 @@ export default function About() {
           <p className="mt-5 max-w-prose">{about.stateLead}</p>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {about.state.map((s) => (
-              <div key={s.status} className="border-t-2 border-ink pt-6">
+              <div key={s.status} className="border-t border-line-strong pt-6">
                 <StatusLabel status={s.status} />
                 <h3 className="h3 mt-4">{s.heading}</h3>
                 <p className="mt-3">{s.body}</p>

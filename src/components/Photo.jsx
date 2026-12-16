@@ -119,7 +119,7 @@ export function FieldFilm({ className = '' }) {
   }
 
   return (
-    <div className={`relative overflow-hidden bg-ink ${className}`}>
+    <div className={`relative overflow-hidden bg-field ${className}`}>
       <video
         ref={ref}
         src={url}

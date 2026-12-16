@@ -53,20 +53,20 @@ export default function Rice() {
         </div>
       </section>
 
-      <section aria-labelledby="uses-title" className="on-dark band bg-forest text-paper">
+      <section aria-labelledby="uses-title" className="on-dark band bg-field text-bone">
         <div className="shell">
           <Eyebrow className="!text-gold-light">{c.usesEyebrow}</Eyebrow>
-          <h2 id="uses-title" className="h2 mt-5 max-w-[14em] !text-paper">{c.usesTitle}</h2>
+          <h2 id="uses-title" className="h2 mt-5 max-w-[14em] !text-bone">{c.usesTitle}</h2>
           <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
             {c.uses.map((u) => (
               <li key={u.title}>
                 <Photo slot={u.slot} sizes="(min-width:768px) 33vw, 100vw" className="mb-5 aspect-[4/3] rounded-img" />
-                <h3 className="h3 border-t-2 border-paper pt-4 !text-paper">{u.title}</h3>
-                <p className="mt-3 text-paper/90">{u.body}</p>
+                <h3 className="h3 border-t border-bone/50 pt-4 !text-bone">{u.title}</h3>
+                <p className="mt-3 text-bone/90">{u.body}</p>
               </li>
             ))}
           </ul>
-          <p className="small mt-8 text-paper/75">{c.usesNote}</p>
+          <p className="small mt-8 text-bone/75">{c.usesNote}</p>
         </div>
       </section>
 

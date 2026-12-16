@@ -12,19 +12,19 @@ export default function Products() {
       <PageHero title={productsPage.title} lede={productsPage.lead} />
       <section className="band">
         <div className="shell">
-          <article className="grid gap-6 rounded-img bg-forest p-7 text-paper md:p-10 lg:grid-cols-12">
-            <PhotoFigure slot="aerial-farm" className="lg:col-span-5 [&_figcaption]:!text-paper/70" sizes="(min-width:1024px) 40vw, 100vw" />
+          <article className="grid gap-6 rounded-img bg-field p-7 text-bone md:p-10 lg:grid-cols-12">
+            <PhotoFigure slot="aerial-farm" className="lg:col-span-5 [&_figcaption]:!text-bone/70" sizes="(min-width:1024px) 40vw, 100vw" />
             <div className="on-dark lg:col-span-6 lg:col-start-7 lg:self-center">
-              <h2 className="h2 mb-4 !text-paper">{agriProduct.name}</h2>
+              <h2 className="h2 mb-4 !text-bone">{agriProduct.name}</h2>
               <p className="eyebrow !text-gold-light">{agriProduct.category}</p>
               <p className="lead mt-3">{agriProduct.summary}</p>
               <Button to="/products/farmgrid" variant="light" className="mt-6">{productsPage.details}</Button>
             </div>
           </article>
-          <article className="mt-5 grid gap-6 rounded-img bg-ink p-7 text-paper md:p-10 lg:grid-cols-12">
-            <PhotoFigure slot="thali" className="lg:col-span-5 [&_figcaption]:!text-paper/70" sizes="(min-width:1024px) 40vw, 100vw" />
+          <article className="mt-5 grid gap-6 rounded-img bg-field p-7 text-bone md:p-10 lg:grid-cols-12">
+            <PhotoFigure slot="thali" className="lg:col-span-5 [&_figcaption]:!text-bone/70" sizes="(min-width:1024px) 40vw, 100vw" />
             <div className="on-dark lg:col-span-6 lg:col-start-7 lg:self-center">
-              <h2 className="h2 mb-4 !text-paper">{newProduct.name}</h2>
+              <h2 className="h2 mb-4 !text-bone">{newProduct.name}</h2>
               <p className="eyebrow !text-gold-light">{productsPage.newEyebrow} · {newProduct.category}</p>
               <p className="lead mt-3">{newProduct.summary}</p>
               <Button to={productPath(newProduct)} variant="light" className="mt-6" aria-label={`${newProduct.name} ${productsPage.details}`}>{productsPage.details}</Button>

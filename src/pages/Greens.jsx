@@ -62,7 +62,7 @@ export default function Greens() {
             ))}
           </ul>
           {greens.kaimurFarms.farms.map((farm) => (
-            <div key={farm.id} id={`kaimur-farms-${farm.id}`} className="mt-16 scroll-mt-20 border-t-2 border-ink pt-8">
+            <div key={farm.id} id={`kaimur-farms-${farm.id}`} className="mt-16 scroll-mt-20 border-t border-line-strong pt-8">
               <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <h3 className="h3 lg:col-span-6 !text-3xl">{farm.title}</h3>
                 <p className="lead lg:col-span-5 lg:col-start-8">{farm.body}</p>
@@ -88,7 +88,7 @@ export default function Greens() {
                     preload="none"
                     poster={farm.film.poster}
                     aria-label={farm.film.label}
-                    className="aspect-video w-full rounded-img bg-ink object-cover"
+                    className="aspect-video w-full rounded-img bg-field object-cover"
                   >
                     <source src={farm.film.src} type="video/mp4" />
                   </video>
@@ -102,12 +102,12 @@ export default function Greens() {
         </div>
       </section>
 
-      <section id="agri-products" className="on-dark band scroll-mt-16 bg-forest text-paper">
+      <section id="agri-products" className="on-dark band scroll-mt-16 bg-field text-bone">
         <div className="shell grid gap-10 lg:grid-cols-12">
-          <PhotoSlot photo={ricePack} captioned ratio="aspect-[814/1312]" sizes="(min-width:520px) 420px, 100vw" className="mx-auto w-full max-w-[420px] lg:col-span-5 [&_figcaption]:!text-paper/70" />
+          <PhotoSlot photo={ricePack} captioned ratio="aspect-[814/1312]" sizes="(min-width:520px) 420px, 100vw" className="mx-auto w-full max-w-[420px] lg:col-span-5 [&_figcaption]:!text-bone/70" />
           <div className="lg:col-span-6 lg:col-start-7 lg:self-center">
             <p className="eyebrow !text-gold-light">{greens.product.statusLine(featuredProduct)}</p>
-            <h2 className="h2 mt-5 !text-paper">{featuredProduct.name}</h2>
+            <h2 className="h2 mt-5 !text-bone">{featuredProduct.name}</h2>
             <p className="lead mt-6 max-w-[46ch]">{featuredProduct.body}</p>
             <p className="mt-6">{featuredProduct.variety}</p>
             <p className="mt-5">{greens.product.packs(featuredProduct)}</p>
@@ -128,7 +128,7 @@ export default function Greens() {
           </div>
           <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {greensScope.map((group) => (
-              <div key={group.heading} className="border-t-2 border-ink pt-4">
+              <div key={group.heading} className="border-t border-line-strong pt-4">
                 <h3 className="h3">{group.heading}</h3>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((item) => <li key={item}>{item}</li>)}
@@ -144,7 +144,7 @@ export default function Greens() {
           <h2 className="h2 max-w-[14em]">{greens.partnersTitle}</h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {partnershipModels.map((m) => (
-              <div key={m.title} className="border-t-2 border-ink pt-4">
+              <div key={m.title} className="border-t border-line-strong pt-4">
                 <h3 className="text-lg font-medium">{m.title}</h3>
                 <p className="small mt-2 text-muted">{m.body}</p>
               </div>

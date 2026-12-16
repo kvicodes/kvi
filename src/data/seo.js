@@ -13,7 +13,7 @@ export const seo = {
     path: '/about',
     title: 'About KVI',
     description:
-      'Kaimur Valley Innovations is a farm company from Kaimur, India. Read our vision and mission, and how KVI Greens, KVI Infra and KVI Tech work the same ground.',
+      'Kaimur Valley Innovations is a farm company from Kaimur, India. KV Innovations is a Udyam Registered Proprietorship Enterprise in Bhabua, Kaimur, Bihar, working through KVI Greens, KVI Infra and KVI Tech.',
   },
   greens: {
     path: '/greens',

@@ -69,8 +69,8 @@ export function VerticalMark({ id, size = 22, className = '' }) {
 }
 
 const STATUS_STYLE = {
-  operational: 'bg-field text-paper',
-  development: 'bg-harvest-tint text-[#5E400B]',
+  operational: 'bg-field text-bone',
+  development: 'bg-harvest-tint text-gold-light',
   planned: 'border border-ink/50 text-ink',
   research: 'border border-dashed border-ink/50 text-ink',
 }
