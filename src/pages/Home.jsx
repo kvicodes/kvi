@@ -79,7 +79,7 @@ function Model() {
               <Link to={s.to} className="btn btn-secondary mt-6" aria-label={`${s.label}: ${s.title}`}>
                 {s.cta}<span aria-hidden="true" className="arrow ml-2">→</span>
               </Link>
-              {STEP_CAPTION[i] && <p className="small mt-5 text-muted">{valleyCopy.caption[STEP_CAPTION[i]]}</p>}
+              {STEP_CAPTION[i] && <p className="small mt-5 text-muted">{valleyCopy.caption[STEP_CAPTION[i]]}{i === 0 && <span className="ground-note"> {valleyCopy.caption.growPins}</span>}</p>}
             </div>
           </li>
         ))}

@@ -11,6 +11,10 @@
 
 const N = 256
 const LOW = 70
+// Edges of the area, and the map projection the data is stored in.
+const EAST = [83.42, 83.78]
+const NORTH = [24.855, 25.18]
+const mercator = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
 const UNIT_M = 18150 // metres in one world unit
 const LIFT = 7.5 // vertical exaggeration
 
@@ -182,9 +186,9 @@ function makeMesh(gl, data, sizes, index) {
 /**
  * Builds the scene on `canvas`. Returns null when WebGL2 is not available.
  * `heights` is the Uint16Array of elevations in centimetres; `map` is
- * kaimurMap.json.
+ * kaimurMap.json; `marks` are extra [{ name, lat, lon }] to report positions for.
  */
-export function createValley(canvas, heights, map) {
+export function createValley(canvas, heights, map, marks = []) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' })
   if (!gl) return null
 
@@ -263,6 +267,13 @@ export function createValley(canvas, heights, map) {
   /* Places and the arcs that join them. */
   const places = map.places.map(([name, u, v, kind]) => ({ name, kind, p: world(u, v, 0.004) }))
   const meshDots = makeMesh(gl, new Float32Array(places.flatMap((x) => [...x.p, x.kind ? 0.03 : 0.017])), [4])
+  const farms = marks.map(({ name, lat, lon }) => ({
+    name,
+    p: world(
+      (lon - EAST[0]) / (EAST[1] - EAST[0]),
+      (mercator(NORTH[1]) - mercator(lat)) / (mercator(NORTH[1]) - mercator(NORTH[0])),
+    ),
+  }))
   const hub = places.find((x) => x.name === 'Bhabua') || places[0]
   const arcs = []
   places.filter((x) => x !== hub).forEach((x, n) => {
@@ -321,7 +332,7 @@ export function createValley(canvas, heights, map) {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(ht * dpr)
     },
-    /** Draws one frame and returns the screen position (0..1) of each place. */
+    /** Draws one frame and returns the screen position (0..1) of each place and mark. */
     draw(s) {
       const w = canvas.width
       const ht = canvas.height
@@ -402,7 +413,7 @@ export function createValley(canvas, heights, map) {
       }
       gl.bindVertexArray(null)
 
-      return places.map(({ name, p }) => {
+      return [...places, ...farms].map(({ name, p }) => {
         const q = [0, 1, 3].map((r) => vp[r] * p[0] + vp[4 + r] * p[1] + vp[8 + r] * p[2] + vp[12 + r])
         return { name, x: (q[0] / q[2]) * 0.5 + 0.5, y: 0.5 - (q[1] / q[2]) * 0.5, front: q[2] > 0 }
       })

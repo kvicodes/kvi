@@ -7,8 +7,8 @@
 // The area is about 36 x 36 km: 83.42-83.78 E, 24.855-25.18 N. To rebuild the
 // files, see docs/VALLEY.md.
 //
-// Madurna and Dhangarah are not marked: neither village could be found in
-// OpenStreetMap, and their positions must come from KVI, never from a guess.
+// The two farms are marked at the positions KVI supplied (see `farms`). Never
+// add or move a marker by guess.
 // ---------------------------------------------------------------------------
 
 import feb from '../assets/valley/kaimur-feb.webp'
@@ -19,6 +19,12 @@ import oct from '../assets/valley/kaimur-oct.webp'
 import octSmall from '../assets/valley/kaimur-oct-1024.webp'
 import dec from '../assets/valley/kaimur-dec.webp'
 import decSmall from '../assets/valley/kaimur-dec-1024.webp'
+
+/** Kaimur Farms, at the map pins supplied by KVI. */
+export const farms = [
+  { name: 'Madurna', lat: 25.025889, lon: 83.47775 },
+  { name: 'Dhangarha', lat: 24.955406, lon: 83.579159 },
+]
 
 export const place = { lat: 25.04, lon: 83.61 }
 
@@ -53,11 +59,13 @@ export const months = [
 export const valleyCopy = {
   loading: 'The Kaimur hills in three dimensions',
   stageAlt:
-    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south.',
+    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south. Kaimur Farms, Madurna and Dhangarha, are marked.',
   hud: { place: 'Bhabua, Kaimur', up: 'Sun up', down: 'Sun down' },
   caption: {
     ground: 'Real ground: satellite elevation, height exaggerated.',
+    farm: 'Kaimur Farms',
     grow: 'Satellite picture, 26 October 2026.',
+    growPins: 'The pins are our two farms.',
     build: 'Rivers, canals, roads and railway from OpenStreetMap.',
     run: 'Links are illustrative. Towns and villages from OpenStreetMap.',
   },

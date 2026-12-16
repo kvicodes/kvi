@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import heightsUrl from '../../assets/valley/kaimur-elevation.bin?url'
-import { months, pictures, valleyCopy } from '../../data/valley.js'
+import { farms, months, pictures, valleyCopy } from '../../data/valley.js'
 import { sunAltitude } from '../../lib/kaimurSun.js'
 import useReducedMotion from '../../lib/useReducedMotion.js'
 
@@ -11,13 +11,14 @@ import useReducedMotion from '../../lib/useReducedMotion.js'
 const STAGES = [
   { eye: [0.26, 0.2, -0.5], at: [-0.02, 0.05, 0.4], sat: 0.1, lines: 1, build: 0, net: 0, dots: 0.9, pic: 'oct', shift: [0.2, 0.02] },
   { eye: [-0.2, 0.34, -0.72], at: [0, 0.02, 0.3], sat: 0.16, lines: 0.9, build: 0, net: 0, dots: 0.4, pic: 'oct', shift: [0, -0.1] },
-  { eye: [-0.46, 0.4, -0.6], at: [-0.06, 0, 0.2], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: 'oct', shift: [0.26, 0] },
+  { eye: [-0.8, 0.44, -0.8], at: [-0.4, 0, 0.3], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: 'oct', shift: [0.26, 0] },
   { eye: [0.42, 0.5, -0.56], at: [0.06, 0, 0.06], sat: 0.34, lines: 0.28, build: 1, net: 0, dots: 0.3, pic: 'oct', shift: [0.26, 0] },
   { eye: [0.1, 0.5, -0.86], at: [0.06, 0.04, 0.02], sat: 0.1, lines: 0.45, build: 0.6, net: 1, dots: 1, pic: 'oct', shift: [0.26, 0] },
   { eye: [-0.3, 0.86, -0.98], at: [0.02, 0, 0.06], sat: 0.7, lines: 0.14, build: 1, net: 1, dots: 1, pic: 'oct', shift: [0.26, 0] },
-  { eye: [0, 1.02, -1.02], at: [0, 0, 0.12], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: null, shift: [0.24, 0] },
+  { eye: [-0.2, 1.02, -1.02], at: [-0.25, 0, 0.12], sat: 1, lines: 0, build: 0, net: 0, dots: 0, pic: null, shift: [0.24, 0] },
 ]
 const LABELS = ['Bhabua', 'Mokari', 'Chainpur', 'Bhagwanpur']
+const FARMS = farms.map((f) => f.name)
 
 const lerp = (a, b, t) => a + (b - a) * t
 const mix3 = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
@@ -174,10 +175,14 @@ export default function ValleyStage({ root, month }) {
         blend: smooth(current.blend),
       })
       const show = s < 0.7
+      // The farms are pinned where they can be seen: the Grow view and the year.
+      const showFarms = Math.abs(s - 2) < 0.45 || s > 5.6
       spots.forEach(({ name, x, y, front }) => {
         const el = labelRefs.current[name]
         if (!el) return
-        const ok = show && front && x > (narrow ? 0.06 : 0.54) && x < 0.9 && y > 0.12 && y < 0.86
+        const ok = FARMS.includes(name)
+          ? showFarms && front && x > (narrow ? 0.1 : 0.48) && x < (narrow ? 0.9 : 0.95) && y > 0.2 && y < 0.9
+          : show && front && x > (narrow ? 0.06 : 0.54) && x < 0.9 && y > 0.12 && y < 0.86
         el.style.opacity = ok ? 1 : 0
         el.style.transform = `translate3d(${(x * w).toFixed(1)}px, ${(y * ht).toFixed(1)}px, 0)`
       })
@@ -223,7 +228,7 @@ export default function ValleyStage({ root, month }) {
       import('../../data/kaimurMap.json'),
     ]).then(([buf, { createValley }, map]) => {
       if (dead) return
-      scene = createValley(canvas, new Uint16Array(buf), map.default)
+      scene = createValley(canvas, new Uint16Array(buf), map.default, farms)
       if (!scene) return setState('flat')
       size()
       setState('live')
@@ -250,6 +255,11 @@ export default function ValleyStage({ root, month }) {
       <div aria-hidden="true">
         {LABELS.map((n) => (
           <span key={n} ref={(el) => { labelRefs.current[n] = el }} className="valley-label">{n}</span>
+        ))}
+        {FARMS.map((n) => (
+          <span key={n} ref={(el) => { labelRefs.current[n] = el }} className="valley-pin">
+            <span><small>{valleyCopy.caption.farm}</small>{n}</span>
+          </span>
         ))}
       </div>
     </div>

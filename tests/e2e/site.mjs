@@ -41,7 +41,7 @@ const LIVE_PRODUCT_LINKS = ['farmgrid', 'dinegrid', 'billgrid', 'campusgrid', 'b
 // Unverified claims that must not appear on the site (see docs/content-claims.md).
 // Published files (public/downloads/): every download link must be one of these.
 const DOWNLOADS = allProducts.filter((p) => p.desktopApp).map((p) => p.desktopApp)
-const FORBIDDEN_TEXT = [/Mokari Premium/i, /Mokari brand/i, /\bModi\b/, /Ayodhya/i, /Ram Lalla/i, /KV Infra/, /AgroTech/, /verified carbon/i, /certified/i]
+const FORBIDDEN_TEXT = [/Mokari Premium/i, /Mokari brand/i, /\bModi\b/, /Ayodhya/i, /Ram Lalla/i, /KV Infra/, /AgroTech/, /verified carbon/i, /certified/i, /Pvt\.? Ltd/i]
 
 const results = []
 const fail = (msg) => results.push(`FAIL ${msg}`)
@@ -244,7 +244,7 @@ async function interactionChecks(browser) {
 
   // Work under way: existing project statuses, unchanged.
   const work = await page.locator('section[aria-labelledby="work-title"] li').allInnerTexts()
-  const statusOk = [/Kaimur Farms - Madurna[\s\S]*In Development/, /Kaimur Farms - Dhangarah[\s\S]*In Development/, /Mokari Gobindbhog Rice[\s\S]*In Development/, /FarmGrid[\s\S]*Operational/, /Partner farm development model[\s\S]*In Development/, /Integrated farm infrastructure practice[\s\S]*In Development/]
+  const statusOk = [/Kaimur Farms - Madurna[\s\S]*In Development/, /Kaimur Farms - Dhangarha[\s\S]*In Development/, /Mokari Gobindbhog Rice[\s\S]*In Development/, /FarmGrid[\s\S]*Operational/, /Partner farm development model[\s\S]*In Development/, /Integrated farm infrastructure practice[\s\S]*In Development/]
     .every((re, i) => re.test(work[i] || ''))
   check(work.length === 6 && statusOk, 'work under way shows both Kaimur Farms farms and four more projects with their recorded statuses', `work rows: ${work.join(' | ')}`)
 
@@ -291,7 +291,7 @@ async function interactionChecks(browser) {
   // Privacy text must match the deployed delivery mode and third parties.
   await page.goto(BASE + '/privacy', { waitUntil: 'networkidle' })
   const privacy = await page.locator('main').innerText()
-  if (!/Google/.test(privacy) && /access logs/.test(privacy) && /Kaimur Valley Innovations Pvt\. Ltd\./.test(privacy)) {
+  if (!/Google/.test(privacy) && /access logs/.test(privacy) && /KV Innovations/.test(privacy)) {
     ok('privacy notice covers access logs and the legal name, and no third-party fonts')
   } else fail('privacy notice is missing a disclosure')
 

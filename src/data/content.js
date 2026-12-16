@@ -16,9 +16,9 @@
 // ---------------------------------------------------------------------------
 
 import { company, whatsappUrl } from './company.js'
-import { farmPhotos, dhangarahPhotos } from './farmPhotos.js'
-import dhangarahFilm from '../assets/video/dhangarah-tilling.mp4'
-import dhangarahFilmPoster from '../assets/video/dhangarah-tilling-poster.webp'
+import { farmPhotos, dhangarhaPhotos } from './farmPhotos.js'
+import dhangarhaFilm from '../assets/video/dhangarha-tilling.mp4'
+import dhangarhaFilmPoster from '../assets/video/dhangarha-tilling-poster.webp'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
 import ricePackLarge from '../assets/products/mokari-gobindbhog-1kg-814.webp'
 import { deliversDirectly } from '../lib/submitContact.js'
@@ -59,11 +59,11 @@ export const footer = {
   columns: { company: 'Company', work: 'Our work', farms: 'Kaimur Farms', products: 'Products', contact: 'Contact' },
   farms: [
     { label: 'Madurna', to: '/greens#kaimur-farms-madurna' },
-    { label: 'Dhangarah', to: '/greens#kaimur-farms-dhangarah' },
+    { label: 'Dhangarha', to: '/greens#kaimur-farms-dhangarha' },
   ],
   allProducts: 'All products',
   photoNote:
-    'Photographs captioned Kaimur Farms are KVI’s own, from our farms at Madurna and Dhangarah. Other photographs and site plans are illustrative and do not depict KVI projects.',
+    'Photographs captioned Kaimur Farms are KVI’s own, from our farms at Madurna and Dhangarha. Other photographs and site plans are illustrative and do not depict KVI projects.',
   legal: [
     { label: 'Privacy', to: '/privacy' },
     { label: 'Terms', to: '/terms' },
@@ -148,13 +148,13 @@ export const home = {
         to: '/greens#kaimur-farms-madurna',
       },
       {
-        name: 'Dhangarah',
+        name: 'Dhangarha',
         body: 'A pond below the hill, young plantings along a netted boundary, and fields being prepared.',
-        cover: dhangarahPhotos.pondHill,
+        cover: dhangarhaPhotos.pondHill,
         focus: '50% 55%',
-        photos: [dhangarahPhotos.mulchedRow, dhangarahPhotos.plantsTractor, dhangarahPhotos.pondShed],
-        cta: 'See Dhangarah',
-        to: '/greens#kaimur-farms-dhangarah',
+        photos: [dhangarhaPhotos.mulchedRow, dhangarhaPhotos.plantsTractor, dhangarhaPhotos.pondShed],
+        cta: 'See Dhangarha',
+        to: '/greens#kaimur-farms-dhangarha',
       },
     ],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
@@ -200,7 +200,7 @@ export const home = {
   work: {
     title: 'Work under way.',
     // Project slugs from projects.js, shown with their existing statuses.
-    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarah', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
+    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarha', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
     verticalLabel: { greens: 'Greens', infra: 'Infra', tech: 'Tech' },
     lead: 'What we are building now, with its real status.',
     all: { label: 'All projects and initiatives', to: '/projects' },
@@ -231,7 +231,7 @@ export const scenes = {
 export const about = {
   title: 'A farm company, building outward from the ground.',
   intro:
-    'Kaimur Valley Innovations Pvt. Ltd. is a farm company based in Kaimur, India. We grow on our own and partner farms, build the infrastructure those farms need, and write the software that runs them. When something works on our ground, we turn it into a product or service for other farms and businesses.',
+    'KV Innovations is a farm company based in Kaimur, India. We grow on our own and partner farms, build the infrastructure those farms need, and write the software that runs them. When something works on our ground, we turn it into a product or service for other farms and businesses.',
   visionLabel: 'Vision',
   vision: 'To build a working model of modern farming in rural India, and share what works.',
   missionLabel: 'Mission',
@@ -285,7 +285,7 @@ export const greens = {
   kaimurFarms: {
     eyebrow: 'Integrated farm development',
     title: 'Kaimur Farms',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on two farms, Madurna and Dhangarah, and each is shown below in KVI’s own photographs.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on two farms, Madurna and Dhangarha, and each is shown below in KVI’s own photographs.',
     cta: 'Talk to us about farm development',
     farms: [
       {
@@ -307,24 +307,24 @@ export const greens = {
         ],
       },
       {
-        id: 'dhangarah',
-        title: 'Kaimur Farms - Dhangarah',
+        id: 'dhangarha',
+        title: 'Kaimur Farms - Dhangarha',
         body: 'The second farm, beside a hill in Kaimur. It has a pond with a shed on its bank, a netted boundary with young plants growing along it, and fields prepared by tractor. Work here is under way.',
-        note: 'All photographs and the film in this section are from Kaimur Farms - Dhangarah.',
+        note: 'All photographs and the film in this section are from Kaimur Farms - Dhangarha.',
         photos: [
-          dhangarahPhotos.pondHill,
-          dhangarahPhotos.pondNet,
-          dhangarahPhotos.pondShed,
-          dhangarahPhotos.mulchedRow,
-          dhangarahPhotos.tilling,
-          dhangarahPhotos.tillingPlants,
-          dhangarahPhotos.plantsTractor,
+          dhangarhaPhotos.pondHill,
+          dhangarhaPhotos.pondNet,
+          dhangarhaPhotos.pondShed,
+          dhangarhaPhotos.mulchedRow,
+          dhangarhaPhotos.tilling,
+          dhangarhaPhotos.tillingPlants,
+          dhangarhaPhotos.plantsTractor,
         ],
         film: {
-          src: dhangarahFilm,
-          poster: dhangarahFilmPoster,
-          label: 'A tractor preparing a field at Kaimur Farms - Dhangarah',
-          caption: 'A tractor preparing a field beside the boundary net. Kaimur Farms - Dhangarah, 10 seconds, no sound.',
+          src: dhangarhaFilm,
+          poster: dhangarhaFilmPoster,
+          label: 'A tractor preparing a field at Kaimur Farms - Dhangarha',
+          caption: 'A tractor preparing a field beside the boundary net. Kaimur Farms - Dhangarha, 10 seconds, no sound.',
         },
       },
     ],
@@ -358,7 +358,7 @@ export const ricePage = {
     ['Grown in', 'Mokari, Kaimur, India'],
     ['Planned packs', '500 g and 1 kg'],
     ['Status', 'Pre-launch, not yet on sale'],
-    ['Offered by', 'KVI Greens, part of Kaimur Valley Innovations Pvt. Ltd.'],
+    ['Offered by', 'KVI Greens, part of KV Innovations'],
   ],
   usesEyebrow: 'In the kitchen',
   usesTitle: 'A small grain with a big fragrance.',
@@ -390,7 +390,7 @@ export const infra = {
   onFarm: {
     eyebrow: 'On our own farm',
     title: 'Water first.',
-    body: 'Ponds and irrigation lines at Kaimur Farms - Madurna and Dhangarah, the KVI Greens integrated farm development project in Kaimur, India.',
+    body: 'Ponds and irrigation lines at Kaimur Farms - Madurna and Dhangarha, the KVI Greens integrated farm development project in Kaimur, India.',
   },
   structuresTitle: 'Purpose-built agricultural structures.',
   structuresNote: 'Illustrative sections, not to scale.',
@@ -600,7 +600,7 @@ export const legal = {
     title: 'Privacy Policy',
     // Interim notice. Keep every sentence literally true of the deployed site.
     body: [
-      `This website is an informational site for ${company.legalName} It does not set cookies and does not use advertising or analytics trackers.`,
+      `This website is an informational site for ${company.legalName}. It does not set cookies and does not use advertising or analytics trackers.`,
       'Fonts, photographs and video are served from our own server. Our web server keeps standard access logs (IP address, page requested, browser) for security and operations.',
       deliversDirectly
         ? 'When you submit the enquiry form, your details are delivered to us by a form-processing service.'

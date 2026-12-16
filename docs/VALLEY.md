@@ -14,7 +14,7 @@ Licence wording shown to visitors is `dataCredits` in `src/data/valley.js`, on `
 ## What is real and what is not
 - Ground, pictures, rivers, roads and place positions are real. Height is exaggerated, and the page says so.
 - The arcs in the Run step are illustrative, and the page says so. They are not customers or sites.
-- The farms are not marked on the map. Add them only from positions KVI supplies.
+- The two farm pins are `farms` in `src/data/valley.js`, from the positions KVI supplied on 16 December 2026. Never move or add one by guess.
 - Each month shows the nearest clear satellite picture, with its true date.
 
 ## Rebuild

@@ -32,15 +32,15 @@ export const projects = [
     link: { to: '/greens#kaimur-farms-madurna', label: 'See Madurna' },
   },
   {
-    slug: 'kaimur-farms-dhangarah',
-    title: 'Kaimur Farms - Dhangarah',
+    slug: 'kaimur-farms-dhangarha',
+    title: 'Kaimur Farms - Dhangarha',
     category: 'Integrated farm development',
     vertical: 'greens',
     status: 'development',
     description:
       'The second Kaimur Farms farm, from KVI Greens: a pond, young plantings along a netted boundary and fields being prepared. Work is under way.',
-    location: 'Dhangarah, Kaimur, India',
-    link: { to: '/greens#kaimur-farms-dhangarah', label: 'See Dhangarah' },
+    location: 'Dhangarha, Kaimur, India',
+    link: { to: '/greens#kaimur-farms-dhangarha', label: 'See Dhangarha' },
   },
   {
     slug: 'farmgrid',

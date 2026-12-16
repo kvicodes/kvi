@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // KVI's own photographs from Kaimur Farms, an integrated farm development
 // project of KVI Greens in Kaimur, India. Kaimur Farms has two farms: Madurna
-// (the photos in `farmPhotos`) and Dhangarah (`dhangarahPhotos`). These are real KVI photographs, so
+// (the photos in `farmPhotos`) and Dhangarha (`dhangarhaPhotos`). These are real KVI photographs, so
 // they carry no "illustrative" note and need no credit on /credits.
 //
 // Files live in src/assets/photos/kvi/<name>-720.webp and -1200.webp
@@ -31,14 +31,14 @@ export const farmPhotos = {
   dog: photo('farm-dog-fodder', 'The farm dog sitting in a green fodder field at Kaimur Farms - Madurna', 'The farm dog in a fodder field.'),
 }
 
-// Kaimur Farms - Dhangarah, the second farm. Captions say only what the
+// Kaimur Farms - Dhangarha, the second farm. Captions say only what the
 // photograph shows.
-export const dhangarahPhotos = {
-  pondHill: photo('dhangarah-pond-hill', 'A pond at Kaimur Farms - Dhangarah in the evening, with a rock-topped hill behind and a thatched shed on the far bank', 'The pond at Kaimur Farms - Dhangarah, with the hill behind.'),
-  pondNet: photo('dhangarah-pond-net', 'A netted fence in the foreground and a pond beyond it at Kaimur Farms - Dhangarah, with a shed and a hill on the far side', 'The netted boundary and the pond at Kaimur Farms - Dhangarah.'),
-  pondShed: photo('dhangarah-pond-shed', 'The pond at Kaimur Farms - Dhangarah, with the shed on the bank and the hill behind', 'The pond and the shed on its bank.'),
-  tilling: photo('dhangarah-tilling', 'A red tractor preparing a field beside a netted boundary at Kaimur Farms - Dhangarah', 'A tractor preparing the field beside the boundary net.'),
-  tillingPlants: photo('dhangarah-tilling-plants', 'Young plants beside the netted boundary, with a tractor working the field and the Kaimur hills behind, at Kaimur Farms - Dhangarah', 'Young plants along the boundary while the field is prepared.'),
-  plantsTractor: photo('dhangarah-plants-tractor', 'Young plants beside the boundary net with a tractor in the field beyond, at Kaimur Farms - Dhangarah', 'Young plants along the netted boundary.'),
-  mulchedRow: photo('dhangarah-mulched-row', 'A mulched row of young plants beside a netted boundary at Kaimur Farms - Dhangarah, with the Kaimur hills in the evening light', 'A mulched row of young plants along the boundary.'),
+export const dhangarhaPhotos = {
+  pondHill: photo('dhangarha-pond-hill', 'A pond at Kaimur Farms - Dhangarha in the evening, with a rock-topped hill behind and a thatched shed on the far bank', 'The pond at Kaimur Farms - Dhangarha, with the hill behind.'),
+  pondNet: photo('dhangarha-pond-net', 'A netted fence in the foreground and a pond beyond it at Kaimur Farms - Dhangarha, with a shed and a hill on the far side', 'The netted boundary and the pond at Kaimur Farms - Dhangarha.'),
+  pondShed: photo('dhangarha-pond-shed', 'The pond at Kaimur Farms - Dhangarha, with the shed on the bank and the hill behind', 'The pond and the shed on its bank.'),
+  tilling: photo('dhangarha-tilling', 'A red tractor preparing a field beside a netted boundary at Kaimur Farms - Dhangarha', 'A tractor preparing the field beside the boundary net.'),
+  tillingPlants: photo('dhangarha-tilling-plants', 'Young plants beside the netted boundary, with a tractor working the field and the Kaimur hills behind, at Kaimur Farms - Dhangarha', 'Young plants along the boundary while the field is prepared.'),
+  plantsTractor: photo('dhangarha-plants-tractor', 'Young plants beside the boundary net with a tractor in the field beyond, at Kaimur Farms - Dhangarha', 'Young plants along the netted boundary.'),
+  mulchedRow: photo('dhangarha-mulched-row', 'A mulched row of young plants beside a netted boundary at Kaimur Farms - Dhangarha, with the Kaimur hills in the evening light', 'A mulched row of young plants along the boundary.'),
 }

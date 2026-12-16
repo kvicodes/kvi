@@ -1,12 +1,12 @@
 # Kaimur Valley Innovations: Corporate Website
 
-The corporate website for **Kaimur Valley Innovations Pvt. Ltd. (KVI)**, an
+The corporate website for **KV Innovations (KVI, Kaimur Valley Innovations)**, an
 integrated farm development and agritech company.
 
 ## Structure
 
 ```
-Kaimur Valley Innovations Pvt. Ltd.
+KV Innovations
 ├── KVI Greens   Agriculture, agribusiness and natural resources
 ├── KVI Tech     Agritech, software, AI and automation
 │   ├── FarmGrid       farmgrid.kvinnovations.in (agricultural platform)

@@ -3,7 +3,7 @@ import { Typology } from '../components/Drawings.jsx'
 import Photo from '../components/Photo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { PhotoBand } from '../components/Scenes.jsx'
-import { farmPhotos, dhangarahPhotos } from '../data/farmPhotos.js'
+import { farmPhotos, dhangarhaPhotos } from '../data/farmPhotos.js'
 import { Button } from '../components/ui.jsx'
 import { PageHero, Partnerships, VerticalEyebrow } from '../components/shared.jsx'
 import { buildStages, contactPath, infra, infraScope, infraTypologies, scenes, ui } from '../data/content.js'
@@ -78,7 +78,7 @@ export default function Infra() {
           </div>
           <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
             <PhotoSlot photo={farmPhotos.landscape} captioned sizes="(min-width:1024px) 33vw, 100vw" ratio="aspect-[4/3]" />
-            <PhotoSlot photo={dhangarahPhotos.pondHill} captioned sizes="(min-width:1024px) 33vw, 100vw" ratio="aspect-[4/3]" />
+            <PhotoSlot photo={dhangarhaPhotos.pondHill} captioned sizes="(min-width:1024px) 33vw, 100vw" ratio="aspect-[4/3]" />
           </div>
         </div>
       </section>

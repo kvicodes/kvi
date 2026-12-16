@@ -8,7 +8,7 @@ unverified wording below from appearing on the site.
 ## Published (founder-confirmed facts)
 
 - **Mokari Gobindbhog Rice** is a product offered by KVI Greens, a division of
-  Kaimur Valley Innovations Pvt. Ltd. There is no separate Mokari brand or
+  KV Innovations (a proprietorship). There is no separate Mokari brand or
   company.
 - Premium aromatic Gobindbhog rice. Planned retail packs: **500 g and 1 kg**.
   Not yet on sale — shown as "Pre-launch".

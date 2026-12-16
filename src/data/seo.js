@@ -19,7 +19,7 @@ export const seo = {
     path: '/greens',
     title: 'KVI Greens: What Our Farm Grows',
     description:
-      'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project on two farms, Madurna and Dhangarah, in Kaimur, India.',
+      'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project on two farms, Madurna and Dhangarha, in Kaimur, India.',
   },
   rice: {
     path: '/greens/mokari-gobindbhog-rice',
@@ -73,7 +73,7 @@ export const seo = {
     path: '/terms',
     title: 'Terms',
     description:
-      'Terms for using the Kaimur Valley Innovations Pvt. Ltd. website: general information only, not an offer, commitment or professional advice.',
+      'Terms for using the KV Innovations website: general information only, not an offer, commitment or professional advice.',
   },
   credits: {
     path: '/credits',
