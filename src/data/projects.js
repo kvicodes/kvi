@@ -43,6 +43,17 @@ export const projects = [
     link: { to: '/greens#kaimur-farms-dhangarha', label: 'See Dhangarha' },
   },
   {
+    slug: 'kaimur-farms-kamta',
+    title: 'Kaimur Farms - Kamta',
+    category: 'Integrated farm development',
+    vertical: 'greens',
+    status: 'development',
+    description:
+      'The third Kaimur Farms farm, from KVI Greens, on the open plain north-east of Bhabua. Work is under way.',
+    location: 'Kamta, Kaimur, India',
+    link: { to: '/greens#kaimur-farms-kamta', label: 'See Kamta' },
+  },
+  {
     slug: 'farmgrid',
     title: 'FarmGrid',
     category: 'Agricultural technology',

@@ -209,7 +209,7 @@ export const home = {
   work: {
     title: 'Work under way.',
     // Project slugs from projects.js, shown with their existing statuses.
-    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarha', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
+    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarha', 'kaimur-farms-kamta', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
     verticalLabel: { greens: 'Greens', infra: 'Infra', tech: 'Tech' },
     lead: 'What we are building now, with its real status.',
     all: { label: 'All projects and initiatives', to: '/projects' },
@@ -340,7 +340,7 @@ export const greens = {
         // No photographs or farm details supplied yet: say only where it is.
         id: 'kamta',
         title: 'Kaimur Farms - Kamta',
-        body: 'The third farm, on the open plain north-east of Bhabua, the district town of Kaimur.',
+        body: 'The third farm, on the open plain north-east of Bhabua, the district town of Kaimur. Work here is under way.',
         view: kamtaView,
       },
     ],
