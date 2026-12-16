@@ -6,7 +6,7 @@ The home page model covers longitude 83.42 to 83.78 and latitude 24.855 to 25.18
 | --- | --- |
 | `src/assets/valley/kaimur-elevation.bin` (256 x 256, 16-bit, centimetres) | Copernicus DEM GLO-30 |
 | `src/assets/valley/kaimur-{feb,may,oct,dec}.webp` and `-1024` for phones | Copernicus Sentinel-2, passes of 18 Feb, 14 May, 26 Oct and 15 Dec 2026 |
-| `src/assets/valley/kamta-oct.webp` and `-800`, close-up of Kamta (`scripts/valley/kamta.sh`) | Copernicus Sentinel-2, pass of 26 Oct 2026 |
+| `src/assets/valley/{kamta,betari}-oct.webp` and `-800`, close-ups of two farms (`scripts/valley/farm-view.sh`) | Copernicus Sentinel-2, pass of 26 Oct 2026 |
 | `src/data/kaimurMap.json` (water, roads, railway, places) | OpenStreetMap, ODbL |
 | rain and temperature in `src/data/valley.js` | NASA POWER climatology, 2001 to 2025 |
 
@@ -15,7 +15,7 @@ Licence wording shown to visitors is `dataCredits` in `src/data/valley.js`, on `
 ## What is real and what is not
 - Ground, pictures, rivers, roads and place positions are real. Height is exaggerated, and the page says so.
 - The arcs in the Run step are illustrative, and the page says so. They are not customers or sites.
-- The farm pins (Madurna, Dhangarha, Kamta) are `farms` in `src/data/valley.js`, from the positions KVI supplied on 16 December 2026. Never move or add one by guess.
+- The farm pins (Madurna, Dhangarha, Kamta, Betari) are `farms` in `src/data/valley.js`, from the positions KVI supplied on 16 December 2026. Never move or add one by guess.
 - Each month shows the nearest clear satellite picture, with its true date.
 
 ## Rebuild

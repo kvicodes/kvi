@@ -21,25 +21,33 @@ import dec from '../assets/valley/kaimur-dec.webp'
 import decSmall from '../assets/valley/kaimur-dec-1024.webp'
 import kamta from '../assets/valley/kamta-oct.webp'
 import kamtaSmall from '../assets/valley/kamta-oct-800.webp'
+import betari from '../assets/valley/betari-oct.webp'
+import betariSmall from '../assets/valley/betari-oct-800.webp'
 
 /** Kaimur Farms, at the map pins supplied by KVI. */
 export const farms = [
   { name: 'Madurna', lat: 25.025889, lon: 83.47775 },
   { name: 'Dhangarha', lat: 24.955406, lon: 83.579159 },
   { name: 'Kamta', lat: 25.07475, lon: 83.640167 },
+  { name: 'Betari', lat: 25.042694, lon: 83.551472 },
 ]
 
 /**
- * Kamta from above, shown until KVI has photographs of the farm. The farm's pin
- * is at `pin` (percent across, percent down) of the picture. Using the same
+ * A farm from above, shown until KVI has photographs of it. The farm's pin is
+ * at `pin` (percent across, percent down) of the picture. Using the same
  * numbers as object-position keeps the pin on the spot at any crop.
+ * Pictures are made by scripts/valley/farm-view.sh.
  */
-export const kamtaView = {
-  src: kamta,
-  srcSet: `${kamtaSmall} 800w, ${kamta} 1600w`,
+const view = (name, src, small, shows) => ({
+  src,
+  srcSet: `${small} 800w, ${src} 1600w`,
   pin: ['50%', '33%'],
-  alt: 'Satellite picture of green fields, villages and a winding river on the Kaimur plain, with a pin at Kaimur Farms - Kamta',
-  caption: 'The fields around Kaimur Farms - Kamta from above, 26 October 2026. Contains modified Copernicus Sentinel data 2026.',
+  alt: `Satellite picture of ${shows} on the Kaimur plain, with a pin at Kaimur Farms - ${name}`,
+  caption: `The fields around Kaimur Farms - ${name} from above, 26 October 2026. Contains modified Copernicus Sentinel data 2026.`,
+})
+export const farmViews = {
+  kamta: view('Kamta', kamta, kamtaSmall, 'green fields, villages and a winding river'),
+  betari: view('Betari', betari, betariSmall, 'green fields and villages'),
 }
 
 export const place = { lat: 25.04, lon: 83.61 }
@@ -75,7 +83,7 @@ export const months = [
 export const valleyCopy = {
   loading: 'The Kaimur hills in three dimensions',
   stageAlt:
-    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south. Kaimur Farms, Madurna, Dhangarha and Kamta, are marked.',
+    'A three-dimensional map of the Kaimur valley: a flat plain of fields to the north, and the steep edge of the Kaimur hills to the south. Kaimur Farms, Madurna, Dhangarha, Kamta and Betari, are marked.',
   hud: { place: 'Bhabua, Kaimur', up: 'Sun up', down: 'Sun down' },
   caption: {
     ground: 'Real ground: satellite elevation, height exaggerated.',

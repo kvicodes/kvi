@@ -54,6 +54,17 @@ export const projects = [
     link: { to: '/greens#kaimur-farms-kamta', label: 'See Kamta' },
   },
   {
+    slug: 'kaimur-farms-betari',
+    title: 'Kaimur Farms - Betari',
+    category: 'Integrated farm development',
+    vertical: 'greens',
+    status: 'development',
+    description:
+      'The fourth Kaimur Farms farm, from KVI Greens, on the plain west of Bhabua. It is under development.',
+    location: 'Betari, Kaimur, India',
+    link: { to: '/greens#kaimur-farms-betari', label: 'See Betari' },
+  },
+  {
     slug: 'farmgrid',
     title: 'FarmGrid',
     category: 'Agricultural technology',

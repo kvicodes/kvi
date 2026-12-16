@@ -244,9 +244,9 @@ async function interactionChecks(browser) {
 
   // Work under way: existing project statuses, unchanged.
   const work = await page.locator('section[aria-labelledby="work-title"] li').allInnerTexts()
-  const statusOk = [/Kaimur Farms - Madurna[\s\S]*In Development/, /Kaimur Farms - Dhangarha[\s\S]*In Development/, /Kaimur Farms - Kamta[\s\S]*In Development/, /Mokari Gobindbhog Rice[\s\S]*In Development/, /FarmGrid[\s\S]*Operational/, /Partner farm development model[\s\S]*In Development/, /Integrated farm infrastructure practice[\s\S]*In Development/]
+  const statusOk = [/Kaimur Farms - Madurna[\s\S]*In Development/, /Kaimur Farms - Dhangarha[\s\S]*In Development/, /Kaimur Farms - Kamta[\s\S]*In Development/, /Kaimur Farms - Betari[\s\S]*In Development/, /Mokari Gobindbhog Rice[\s\S]*In Development/, /FarmGrid[\s\S]*Operational/, /Partner farm development model[\s\S]*In Development/, /Integrated farm infrastructure practice[\s\S]*In Development/]
     .every((re, i) => re.test(work[i] || ''))
-  check(work.length === 7 && statusOk, 'work under way shows all three Kaimur Farms farms and four more projects with their recorded statuses', `work rows: ${work.join(' | ')}`)
+  check(work.length === 8 && statusOk, 'work under way shows all four Kaimur Farms farms and four more projects with their recorded statuses', `work rows: ${work.join(' | ')}`)
 
   // Mokari Gobindbhog Rice facts.
   await page.goto(BASE + '/greens', { waitUntil: 'networkidle' })
@@ -272,7 +272,7 @@ async function interactionChecks(browser) {
   const before = await page.locator('main article').count()
   await page.getByRole('button', { name: 'KVI Tech' }).click()
   const after = await page.locator('main article').count()
-  check(before === 9 && after === 2, 'projects filter narrows 9 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
+  check(before === 10 && after === 2, 'projects filter narrows 10 entries to 2 for KVI Tech', `projects filter ${before} -> ${after}`)
 
   // Portfolio: BuildGrid has a product page; FamGrid is not shown anywhere.
   await page.goto(BASE + '/tech', { waitUntil: 'networkidle' })

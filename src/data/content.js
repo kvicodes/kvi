@@ -17,7 +17,7 @@
 
 import { company, whatsappUrl } from './company.js'
 import { farmPhotos, dhangarhaPhotos } from './farmPhotos.js'
-import { kamtaView } from './valley.js'
+import { farmViews } from './valley.js'
 import dhangarhaFilm from '../assets/video/dhangarha-tilling.mp4'
 import dhangarhaFilmPoster from '../assets/video/dhangarha-tilling-poster.webp'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
@@ -62,6 +62,7 @@ export const footer = {
     { label: 'Madurna', to: '/greens#kaimur-farms-madurna' },
     { label: 'Dhangarha', to: '/greens#kaimur-farms-dhangarha' },
     { label: 'Kamta', to: '/greens#kaimur-farms-kamta' },
+    { label: 'Betari', to: '/greens#kaimur-farms-betari' },
   ],
   allProducts: 'All products',
   photoNote:
@@ -137,7 +138,7 @@ export const home = {
   farm: {
     eyebrow: 'Kaimur Farms · KVI Greens',
     title: 'Our farm, in Kaimur.',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on three farms.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on four farms.',
     // Each farm fills a screen: one cover photograph and three smaller ones.
     scenes: [
       {
@@ -161,9 +162,16 @@ export const home = {
       {
         name: 'Kamta',
         body: 'Our third farm, on the open plain north-east of Bhabua.',
-        view: kamtaView,
+        view: farmViews.kamta,
         cta: 'See Kamta',
         to: '/greens#kaimur-farms-kamta',
+      },
+      {
+        name: 'Betari',
+        body: 'Our fourth farm, on the plain west of Bhabua. It is under development.',
+        view: farmViews.betari,
+        cta: 'See Betari',
+        to: '/greens#kaimur-farms-betari',
       },
     ],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
@@ -209,7 +217,7 @@ export const home = {
   work: {
     title: 'Work under way.',
     // Project slugs from projects.js, shown with their existing statuses.
-    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarha', 'kaimur-farms-kamta', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
+    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarha', 'kaimur-farms-kamta', 'kaimur-farms-betari', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
     verticalLabel: { greens: 'Greens', infra: 'Infra', tech: 'Tech' },
     lead: 'What we are building now, with its real status.',
     all: { label: 'All projects and initiatives', to: '/projects' },
@@ -294,7 +302,7 @@ export const greens = {
   kaimurFarms: {
     eyebrow: 'Integrated farm development',
     title: 'Kaimur Farms',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on three farms: Madurna, Dhangarha and Kamta.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on four farms: Madurna, Dhangarha, Kamta and Betari.',
     cta: 'Talk to us about farm development',
     farms: [
       {
@@ -341,7 +349,14 @@ export const greens = {
         id: 'kamta',
         title: 'Kaimur Farms - Kamta',
         body: 'The third farm, on the open plain north-east of Bhabua, the district town of Kaimur. Work here is under way.',
-        view: kamtaView,
+        view: farmViews.kamta,
+      },
+      {
+        // No photographs or farm details supplied yet, as for Kamta.
+        id: 'betari',
+        title: 'Kaimur Farms - Betari',
+        body: 'The fourth farm, on the plain west of Bhabua, the district town of Kaimur. It is under development.',
+        view: farmViews.betari,
       },
     ],
   },
