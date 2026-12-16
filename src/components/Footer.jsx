@@ -31,6 +31,12 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <h2 className={`${HEAD} mt-8`}>{footer.columns.farms}</h2>
+            <ul className="mt-3">
+              {footer.farms.map((f) => (
+                <li key={f.to}><Link to={f.to} className={LINK}>{f.label}</Link></li>
+              ))}
+            </ul>
             <h2 className={`${HEAD} mt-8`}>{footer.columns.company}</h2>
             <ul className="mt-3">
               {footerNav.map((l) => (

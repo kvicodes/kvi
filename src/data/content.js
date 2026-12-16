@@ -57,7 +57,11 @@ export const ui = {
 export const footer = {
   summary: company.summary,
   cta: 'Talk to us',
-  columns: { company: 'Company', work: 'Our work', products: 'Products', contact: 'Contact' },
+  columns: { company: 'Company', work: 'Our work', farms: 'Kaimur Farms', products: 'Products', contact: 'Contact' },
+  farms: [
+    { label: 'Madurna', to: '/greens#kaimur-farms-madurna' },
+    { label: 'Dhangarah', to: '/greens#kaimur-farms-dhangarah' },
+  ],
   allProducts: 'All products',
   photoNote:
     'Photographs captioned Kaimur Farms are KVI’s own, from our farms at Madurna and Dhangarah. Other photographs and site plans are illustrative and do not depict KVI projects.',
