@@ -16,7 +16,9 @@
 // ---------------------------------------------------------------------------
 
 import { company, whatsappUrl } from './company.js'
-import { farmPhotos } from './farmPhotos.js'
+import { farmPhotos, dhangarahPhotos } from './farmPhotos.js'
+import dhangarahFilm from '../assets/video/dhangarah-tilling.mp4'
+import dhangarahFilmPoster from '../assets/video/dhangarah-tilling-poster.webp'
 import { allProducts } from './products.js'
 import ricePackSmall from '../assets/products/mokari-gobindbhog-1kg-480.webp'
 import ricePackLarge from '../assets/products/mokari-gobindbhog-1kg-814.webp'
@@ -58,7 +60,7 @@ export const footer = {
   columns: { company: 'Company', work: 'Our work', products: 'Products', contact: 'Contact' },
   allProducts: 'All products',
   photoNote:
-    'Photographs captioned Kaimur Farms are KVI’s own. Other photographs and site plans are illustrative and do not depict KVI projects.',
+    'Photographs captioned Kaimur Farms are KVI’s own, from our farms at Madurna and Dhangarah. Other photographs and site plans are illustrative and do not depict KVI projects.',
   legal: [
     { label: 'Privacy', to: '/privacy' },
     { label: 'Terms', to: '/terms' },
@@ -91,7 +93,7 @@ export const home = {
     inset: farmPhotos.egrets,
     // Three facts under the hero. All are stated elsewhere on the site.
     facts: [
-      { k: 'Our own farm', v: 'Kaimur Farms, Kaimur' },
+      { k: 'Our own farms', v: 'Kaimur Farms: Madurna and Dhangarah' },
       { k: 'First harvest', v: 'Mokari Gobindbhog Rice, pre-launch' },
       { count: allProducts.filter((p) => p.listed && p.status === 'live').length, k: 'live products', v: 'Software from KVI Tech' },
     ],
@@ -146,9 +148,9 @@ export const home = {
   farm: {
     eyebrow: 'Kaimur Farms · KVI Greens',
     title: 'Our farm, in Kaimur.',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens: fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm in Kaimur, India.',
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India, worked on two farms. At Madurna: fish ponds, poultry and field crops such as paddy and mustard. At Dhangarah: a pond, young plantings along a netted boundary and fields being prepared.',
     // One wide photo, then two side by side. farmPhotos.poultryShed also fits.
-    photos: [farmPhotos.pond, farmPhotos.fishHarvest, farmPhotos.mustard],
+    photos: [farmPhotos.pond, farmPhotos.fishHarvest, dhangarahPhotos.pondNet],
     cta: { label: 'See Kaimur Farms', to: '/greens#kaimur-farms' },
   },
   rice: {
@@ -192,7 +194,7 @@ export const home = {
   work: {
     title: 'Work under way.',
     // Project slugs from projects.js, shown with their existing statuses.
-    slugs: ['kaimur-farms', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
+    slugs: ['kaimur-farms-madurna', 'kaimur-farms-dhangarah', 'mokari-gobindbhog-rice', 'farmgrid', 'greens-farm-model', 'infra-farm-development'],
     verticalLabel: { greens: 'Greens', infra: 'Infra', tech: 'Tech' },
     lead: 'What we are building now, with its real status.',
     all: { label: 'All projects and initiatives', to: '/projects' },
@@ -277,21 +279,49 @@ export const greens = {
   kaimurFarms: {
     eyebrow: 'Integrated farm development',
     title: 'Kaimur Farms',
-    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. Fish ponds, poultry and field crops such as paddy and mustard are worked together on one farm.',
-    note: 'All photographs in this section are from Kaimur Farms.',
-    photos: [
-      farmPhotos.pond,
-      farmPhotos.fishHarvest,
-      farmPhotos.fishCatch,
-      farmPhotos.poultryShed,
-      farmPhotos.rooster,
-      farmPhotos.poultryRun,
-      farmPhotos.chick,
-      farmPhotos.mustard,
-      farmPhotos.egrets,
-      farmPhotos.dog,
-    ],
+    body: 'Kaimur Farms is an integrated farm development project from KVI Greens in Kaimur, India. It is worked on two farms, Madurna and Dhangarah, and each is shown below in KVI’s own photographs.',
     cta: 'Talk to us about farm development',
+    farms: [
+      {
+        id: 'madurna',
+        title: 'Kaimur Farms - Madurna',
+        body: 'The first farm. Fish ponds, poultry and field crops such as paddy and mustard are worked together on one farm.',
+        note: 'All photographs in this section are from Kaimur Farms - Madurna.',
+        photos: [
+          farmPhotos.pond,
+          farmPhotos.fishHarvest,
+          farmPhotos.fishCatch,
+          farmPhotos.poultryShed,
+          farmPhotos.rooster,
+          farmPhotos.poultryRun,
+          farmPhotos.chick,
+          farmPhotos.mustard,
+          farmPhotos.egrets,
+          farmPhotos.dog,
+        ],
+      },
+      {
+        id: 'dhangarah',
+        title: 'Kaimur Farms - Dhangarah',
+        body: 'The second farm, beside a hill in Kaimur. It has a pond with a shed on its bank, a netted boundary with young plants growing along it, and fields prepared by tractor. Work here is under way.',
+        note: 'All photographs and the film in this section are from Kaimur Farms - Dhangarah.',
+        photos: [
+          dhangarahPhotos.pondHill,
+          dhangarahPhotos.pondNet,
+          dhangarahPhotos.pondShed,
+          dhangarahPhotos.mulchedRow,
+          dhangarahPhotos.tilling,
+          dhangarahPhotos.tillingPlants,
+          dhangarahPhotos.plantsTractor,
+        ],
+        film: {
+          src: dhangarahFilm,
+          poster: dhangarahFilmPoster,
+          label: 'A tractor preparing a field at Kaimur Farms - Dhangarah',
+          caption: 'A tractor preparing a field beside the boundary net. Kaimur Farms - Dhangarah, 10 seconds, no sound.',
+        },
+      },
+    ],
   },
   chainTitle: 'From production to commercialization.',
   product: {
@@ -354,7 +384,7 @@ export const infra = {
   onFarm: {
     eyebrow: 'On our own farm',
     title: 'Water first.',
-    body: 'Ponds and irrigation lines at Kaimur Farms, the KVI Greens integrated farm development project in Kaimur, India.',
+    body: 'Ponds and irrigation lines at Kaimur Farms - Madurna and Dhangarah, the KVI Greens integrated farm development project in Kaimur, India.',
   },
   structuresTitle: 'Purpose-built agricultural structures.',
   structuresNote: 'Illustrative sections, not to scale.',

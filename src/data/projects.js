@@ -21,15 +21,26 @@ export const statuses = {
 
 export const projects = [
   {
-    slug: 'kaimur-farms',
-    title: 'Kaimur Farms',
+    slug: 'kaimur-farms-madurna',
+    title: 'Kaimur Farms - Madurna',
     category: 'Integrated farm development',
     vertical: 'greens',
     status: 'development',
     description:
-      'An integrated farm development project from KVI Greens: fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm.',
-    location: 'Kaimur, India',
-    link: { to: '/greens#kaimur-farms', label: 'See Kaimur Farms' },
+      'The first Kaimur Farms farm, from KVI Greens: fish ponds, poultry and field crops such as paddy and mustard, worked together on one farm.',
+    location: 'Madurna, Kaimur, India',
+    link: { to: '/greens#kaimur-farms-madurna', label: 'See Madurna' },
+  },
+  {
+    slug: 'kaimur-farms-dhangarah',
+    title: 'Kaimur Farms - Dhangarah',
+    category: 'Integrated farm development',
+    vertical: 'greens',
+    status: 'development',
+    description:
+      'The second Kaimur Farms farm, from KVI Greens: a pond, young plantings along a netted boundary and fields being prepared. Work is under way.',
+    location: 'Dhangarah, Kaimur, India',
+    link: { to: '/greens#kaimur-farms-dhangarah', label: 'See Dhangarah' },
   },
   {
     slug: 'farmgrid',

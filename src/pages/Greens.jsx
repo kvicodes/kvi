@@ -56,20 +56,49 @@ export default function Greens() {
             </div>
             <p className="lead lg:col-span-5 lg:col-start-8">{greens.kaimurFarms.body}</p>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {greens.kaimurFarms.photos.map((p, i) => (
-              <li key={p.src} className={i === 0 ? 'col-span-2 lg:col-span-4' : ''}>
-                <PhotoSlot
-                  photo={p}
-                  captioned
-                  sizes={i === 0 ? '100vw' : '(min-width:1024px) 25vw, 50vw'}
-                  ratio={i === 0 ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/5]'}
-                />
-              </li>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+            {greens.kaimurFarms.farms.map((f) => (
+              <li key={f.id}><TextLink to={`/greens#kaimur-farms-${f.id}`} arrow>{f.title}</TextLink></li>
             ))}
           </ul>
-          <p className="small mt-6 text-muted">{greens.kaimurFarms.note}</p>
-          <Button to={contactPath('farm-development')} className="mt-8">{greens.kaimurFarms.cta}</Button>
+          {greens.kaimurFarms.farms.map((farm) => (
+            <div key={farm.id} id={`kaimur-farms-${farm.id}`} className="mt-16 scroll-mt-20 border-t-2 border-ink pt-8">
+              <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                <h3 className="h3 lg:col-span-6 !text-3xl">{farm.title}</h3>
+                <p className="lead lg:col-span-5 lg:col-start-8">{farm.body}</p>
+              </div>
+              <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {farm.photos.map((p, i) => (
+                  <li key={p.src} className={i === 0 ? 'col-span-2 lg:col-span-4' : ''}>
+                    <PhotoSlot
+                      photo={p}
+                      captioned
+                      sizes={i === 0 ? '100vw' : '(min-width:1024px) 25vw, 50vw'}
+                      ratio={i === 0 ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/5]'}
+                    />
+                  </li>
+                ))}
+              </ul>
+              {farm.film && (
+                <figure className="mt-8 max-w-3xl">
+                  <video
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    poster={farm.film.poster}
+                    aria-label={farm.film.label}
+                    className="aspect-video w-full rounded-img bg-ink object-cover"
+                  >
+                    <source src={farm.film.src} type="video/mp4" />
+                  </video>
+                  <figcaption className="small mt-2.5 text-muted">{farm.film.caption}</figcaption>
+                </figure>
+              )}
+              <p className="small mt-6 text-muted">{farm.note}</p>
+            </div>
+          ))}
+          <Button to={contactPath('farm-development')} className="mt-12">{greens.kaimurFarms.cta}</Button>
         </div>
       </section>
 

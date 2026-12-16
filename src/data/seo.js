@@ -19,7 +19,7 @@ export const seo = {
     path: '/greens',
     title: 'KVI Greens: What Our Farm Grows',
     description:
-      'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project with fish ponds, poultry and field crops in Kaimur, India.',
+      'KVI Greens is the farm itself, including Kaimur Farms, an integrated farm development project on two farms, Madurna and Dhangarah, in Kaimur, India.',
   },
   rice: {
     path: '/greens/mokari-gobindbhog-rice',
