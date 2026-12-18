@@ -36,6 +36,7 @@ export default function Projects() {
               </button>
             ))}
           </div>
+          <h2 className="sr-only">{projectsPage.listTitle}</h2>
           <div className="ruled mt-8">
             {shown.map((p) => <ProjectEntry key={p.slug} project={p} />)}
           </div>

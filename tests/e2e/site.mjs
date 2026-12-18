@@ -126,7 +126,81 @@ const inspect = () => {
       ...[...document.querySelectorAll('input, select, textarea')]
         .filter((el) => !(el.id && document.querySelector(`label[for="${el.id}"]`)) && !el.getAttribute('aria-label'))
         .map((el) => `unlabelled field: ${el.outerHTML.slice(0, 80)}`),
+      ...headingJumps(),
+      ...lowContrast(),
+      ...smallTargets(),
     ],
+  }
+
+  // Headings never skip a level going down (h2 -> h4).
+  function headingJumps() {
+    const out = []
+    let last = 0
+    for (const h of document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')) {
+      const n = +h.tagName[1]
+      if (last && n > last + 1) out.push(`heading jumps h${last} -> h${n}: ${h.textContent.trim().slice(0, 40)}`)
+      last = n
+    }
+    return out
+  }
+
+  // WCAG AA text contrast against the nearest solid background. Text over a
+  // photo, film or canvas is skipped (checked by eye; it sits on a scrim).
+  function lowContrast() {
+    const rgba = (s) => (s.match(/[\d.]+/g) || []).map(Number)
+    const lum = ([r, g, b]) => {
+      const c = [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    }
+    const blend = (fg, bg) => { const a = fg[3] ?? 1; return [0, 1, 2].map((i) => fg[i] * a + bg[i] * (1 - a)) }
+    const media = [...document.querySelectorAll('img, video, canvas, picture')].filter((m) => m.getBoundingClientRect().width > 200)
+    const overMedia = (r) => media.some((m) => { const b = m.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top })
+    const out = []
+    const seen = new Set()
+    const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const t = walker.currentNode
+      if (!t.textContent.trim()) continue
+      const el = t.parentElement
+      if (seen.has(el)) continue
+      seen.add(el)
+      const cs = getComputedStyle(el)
+      if (cs.visibility === 'hidden' || +cs.opacity === 0 || el.closest('[aria-hidden="true"], .sr-only, svg')) continue
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) continue
+      let bg = null
+      let image = false
+      for (let n = el; n; n = n.parentElement) {
+        const s = getComputedStyle(n)
+        if (s.backgroundImage !== 'none') { image = true; break }
+        const c = rgba(s.backgroundColor)
+        if (c.length >= 3 && (c[3] ?? 1) > 0.9) { bg = c; break }
+      }
+      if (image || !bg) continue
+      // Positioned text laid over a photo or the 3D map.
+      let positioned = false
+      for (let n = el; n && n !== document.body; n = n.parentElement) if (['absolute', 'fixed'].includes(getComputedStyle(n).position)) { positioned = true; break }
+      if (positioned && overMedia(r)) continue
+      if (el.closest('.farm-scene, .valley, [data-over-media]')) continue
+      const fg = blend(rgba(cs.color), bg)
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x)
+      const ratio = (a + 0.05) / (b + 0.05)
+      const size = parseFloat(cs.fontSize)
+      const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700)
+      if (ratio < (large ? 3 : 4.5)) out.push(`contrast ${ratio.toFixed(2)} on "${t.textContent.trim().slice(0, 30)}" (${cs.color} on rgb(${bg.slice(0, 3).join(',')}))`)
+    }
+    return out
+  }
+
+  // Buttons and stand-alone links are at least 44 px tall (inline text links
+  // inside a sentence are exempt, as WCAG 2.5.8 allows).
+  function smallTargets() {
+    const out = []
+    for (const el of document.querySelectorAll('main button, main .btn, main [role=button], header button, header .btn')) {
+      const r = el.getBoundingClientRect()
+      if (r.width && r.height < 43.5) out.push(`target ${Math.round(r.width)}x${Math.round(r.height)}: ${el.textContent.trim().slice(0, 30)}`)
+    }
+    return out
   }
 }
 
@@ -400,6 +474,38 @@ async function productChecks(browser) {
   await ctx.close()
 }
 
+// Keyboard: the skip link comes first and works, and every focus stop is visible.
+async function keyboardChecks(browser) {
+  const bad = []
+  for (const path of ['/', '/products/dinegrid', '/greens/mokari-gobindbhog-rice', '/contact']) {
+    const ctx = await newContext(browser, VIEWPORTS.desktop)
+    const page = await ctx.newPage()
+    await page.goto(BASE + path, { waitUntil: 'networkidle' })
+    await page.keyboard.press('Tab')
+    const first = await page.evaluate(() => ({ text: document.activeElement.textContent.trim(), href: document.activeElement.getAttribute('href') }))
+    if (!/skip/i.test(first.text)) bad.push(`${path} first Tab lands on "${first.text}"`)
+    await page.keyboard.press('Enter')
+    const inMain = await page.evaluate(() => !!document.activeElement.closest('main') || document.activeElement.id === document.querySelector('main')?.id)
+    if (!inMain) bad.push(`${path} skip link does not move focus to main`)
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press('Tab')
+      const f = await page.evaluate(() => {
+        const el = document.activeElement
+        if (!el || el === document.body) return null
+        // Focus inside a film's native controls: the browser draws that ring.
+        if (el.tagName === 'VIDEO' && !el.matches(':focus')) return null
+        const target = el.matches('input[type=radio]') ? el.nextElementSibling : el
+        const s = getComputedStyle(target)
+        const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none'
+        return { ring, what: `${el.tagName.toLowerCase()} "${(el.textContent || el.value || '').trim().slice(0, 30)}"` }
+      })
+      if (f && !f.ring) bad.push(`${path} no focus ring on ${f.what}`)
+    }
+    await ctx.close()
+  }
+  check(bad.length === 0, 'keyboard: skip link first and working; every focus stop shows a ring (home, product, rice, contact)', `keyboard: ${[...new Set(bad)].join('; ')}`)
+}
+
 // Home "What brings you here?": four links to the right places.
 async function audienceChecks(browser) {
   const want = ['/products/farmgrid', '/products', '/greens/mokari-gobindbhog-rice', '/contact?enquiry=general#enquiry']
@@ -536,6 +642,7 @@ try {
   await riceChecks(browser)
   await audienceChecks(browser)
   await proofChecks(browser)
+  await keyboardChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

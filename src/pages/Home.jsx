@@ -76,7 +76,7 @@ function Hero() {
       <Audience />
       <div className="shell relative flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pb-7">
         <KaimurNow />
-        <p className="ground-note small hidden text-muted md:block">{valleyCopy.caption.ground}</p>
+        <p className="ground-note small hidden md:block">{valleyCopy.caption.ground}</p>
       </div>
     </section>
   )

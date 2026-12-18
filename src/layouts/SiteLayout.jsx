@@ -29,7 +29,7 @@ export default function SiteLayout() {
         {ui.skipLink}
       </a>
       <Nav />
-      <main id="main" key={pathname} className="page-enter flex-1">
+      <main id="main" tabIndex={-1} key={pathname} className="page-enter flex-1">
         <Suspense fallback={<div className="min-h-[100svh]" />}>
           <Outlet />
         </Suspense>

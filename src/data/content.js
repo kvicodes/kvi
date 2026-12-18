@@ -540,6 +540,7 @@ export const productPage = {
 /* ---------------------------------------------------------------- Projects */
 
 export const projectsPage = {
+  listTitle: 'Project list',
   title: 'Work under way.',
   lead: 'Each entry carries a status, so it is always clear what runs today and what is still ahead.',
   all: 'All',

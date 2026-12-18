@@ -80,6 +80,10 @@
   .on-dark :focus-visible {
     outline-color: rgb(var(--gold-light));
   }
+  /* The skip link moves focus to <main>; no ring on the whole page. */
+  main:focus {
+    outline: none;
+  }
   ::selection {
     background: rgb(var(--gold-light));
     color: rgb(var(--night));
@@ -465,6 +469,13 @@ picture {
   color: rgb(var(--forest));
 }
 /* The flat fallback shows no elevation or pins, so it must not claim any. */
+/* The data caption sits over the brightest contours: give it a solid backing. */
+.ground-note {
+  border-radius: 999px;
+  background: rgb(var(--paper) / 0.9);
+  padding: 0.2rem 0.75rem;
+  color: rgb(var(--ink-soft));
+}
 [data-valley='flat'] ~ .valley-over .ground-note {
   visibility: hidden;
 }
@@ -618,7 +629,13 @@ picture {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(var(--paper)) 4%, rgb(var(--paper) / 0.82) 34%, rgb(var(--paper) / 0.05) 72%);
+  /* Dark enough behind the copy for AA contrast even on the brightest photo. */
+  background:
+    linear-gradient(to top, rgb(var(--paper)) 4%, rgb(var(--paper) / 0.9) 38%, rgb(var(--paper) / 0.6) 58%, rgb(var(--paper) / 0) 85%),
+    rgb(var(--paper) / 0.35);
+}
+.farm-scene h3 {
+  text-shadow: 0 2px 24px rgb(var(--paper) / 0.9), 0 1px 3px rgb(var(--paper) / 0.8);
 }
 /* Product screens standing in depth. They face you when pointed at. */
 .deck {
