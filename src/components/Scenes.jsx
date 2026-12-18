@@ -1,13 +1,16 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link.jsx'
 import Photo from './Photo.jsx'
 import { Reveal } from './ui.jsx'
-import { ui } from '../data/content.js'
+import { ui as uiEn } from '../data/content.js'
+import { ui as uiHi } from '../i18n/hi/ui.js'
+import { useT } from '../lib/locale.js'
 
 /**
  * An edge-to-edge illustrative photograph with its line set underneath, never
  * over it. `scene` is an entry from `scenes` in content.js.
  */
 export function PhotoBand({ scene, eager = false }) {
+  const ui = useT(uiEn, uiHi, 'ui')
   return (
     <figure className="border-b border-line">
       <Reveal className="settle overflow-hidden">
@@ -26,6 +29,7 @@ export function PhotoBand({ scene, eager = false }) {
 
 /** An illustrative photograph in a column, with its caption. */
 export function PhotoFigure({ slot, note, ratio = 'aspect-[4/3]', eager = false, sizes = '(min-width:1024px) 50vw, 100vw', className = '' }) {
+  const ui = useT(uiEn, uiHi, 'ui')
   return (
     <figure className={`min-w-0 ${className}`}>
       <Photo slot={slot} eager={eager} sizes={sizes} className={`rounded-img ${ratio}`} />

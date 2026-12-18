@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { LANG, hasHindi, hindiPath, useLocale } from './locale.js'
 import { company } from '../data/company.js'
 import { fullTitle } from '../data/seo.js'
 
@@ -22,11 +23,28 @@ function setMeta(selector, attr, value) {
  *
  * Prerendered pages already carry their own JSON-LD (data-page). It is removed
  * here and written again, so a page never holds it twice.
+ *
+ * `path` is always the English path. On a Hindi page the canonical becomes
+ * /hi<path>, <html lang> becomes hi, and both versions are linked by hreflang.
  */
-export default function useDocumentMeta({ title, description, path, robots, jsonLd, image } = {}) {
+export default function useDocumentMeta({ title, description, path: enPath, robots, jsonLd, image } = {}) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : null
+  const locale = useLocale()
+  const path = enPath && locale === 'hi' ? hindiPath(enPath) : enPath
 
   useEffect(() => {
+    document.documentElement.lang = LANG[locale]
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove())
+    if (enPath && hasHindi(enPath)) {
+      for (const [lang, p] of [['en-IN', enPath], ['hi-IN', hindiPath(enPath)], ['x-default', enPath]]) {
+        const link = document.createElement('link')
+        link.rel = 'alternate'
+        link.hreflang = lang
+        link.href = `${company.domain}${p}`
+        document.head.appendChild(link)
+      }
+    }
+
     const full = fullTitle(title)
     document.title = full
 
@@ -62,5 +80,5 @@ export default function useDocumentMeta({ title, description, path, robots, json
       document.head.appendChild(node)
       return () => node.remove()
     }
-  }, [title, description, path, robots, ld, image])
+  }, [title, description, path, enPath, locale, robots, ld, image])
 }

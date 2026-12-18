@@ -454,7 +454,7 @@ picture {
   border-radius: 8px;
   background: rgb(var(--paper) / 0.92);
   color: rgb(var(--bone));
-  font-family: 'Archivo Variable', Arial, sans-serif;
+  font-family: 'Archivo Variable', 'Noto Sans Devanagari', Arial, sans-serif;
   font-stretch: 112%;
   font-size: 17px;
   font-weight: 500;
@@ -463,7 +463,7 @@ picture {
 }
 .valley-pin small {
   display: block;
-  font-family: Inter, sans-serif;
+  font-family: Inter, 'Noto Sans Devanagari', sans-serif;
   font-size: 12px;
   font-weight: 400;
   color: rgb(var(--forest));
@@ -512,7 +512,7 @@ picture {
 
 /* A year in Kaimur */
 .year-month {
-  font-family: 'Archivo Variable', Arial, sans-serif;
+  font-family: 'Archivo Variable', 'Noto Sans Devanagari', Arial, sans-serif;
   font-stretch: 122%;
   font-weight: 500;
   font-size: clamp(34px, 4vw, 48px);
@@ -521,7 +521,7 @@ picture {
   color: rgb(var(--bone));
 }
 .year-value {
-  font-family: 'Archivo Variable', Arial, sans-serif;
+  font-family: 'Archivo Variable', 'Noto Sans Devanagari', Arial, sans-serif;
   font-stretch: 112%;
   font-size: 28px;
   font-weight: 500;
@@ -767,4 +767,24 @@ a:focus-visible .arrow {
   footer {
     display: none;
   }
+}
+
+/* Hindi pages. Devanagari hangs its vowel signs above and below the line, so
+   headings need more line height, and any letter-spacing pulls joined letters
+   apart. The Latin brand and product names in the same lines are unaffected. */
+html[lang='hi'] .h1,
+html[lang='hi'] .h2,
+html[lang='hi'] .h3,
+html[lang='hi'] .year-month,
+html[lang='hi'] .valley-pin {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+html[lang='hi'] .eyebrow,
+html[lang='hi'] .lead,
+html[lang='hi'] .btn {
+  letter-spacing: 0;
+}
+html[lang='hi'] body {
+  line-height: 1.75;
 }

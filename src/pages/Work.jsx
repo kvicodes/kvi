@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../components/Link.jsx'
 import NotFound from './NotFound.jsx'
 import { PageHero } from '../components/shared.jsx'
 import { formatDate, proofCopy } from '../data/proof.js'

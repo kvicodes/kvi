@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../components/Link.jsx'
 import { PageHero } from '../components/shared.jsx'
 import { TextLink } from '../components/ui.jsx'
 import { insightsPage } from '../data/content.js'

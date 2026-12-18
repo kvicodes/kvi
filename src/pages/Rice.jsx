@@ -4,15 +4,24 @@ import PhotoSlot from '../components/PhotoSlot.jsx'
 import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
 import RicePreorder from '../components/RicePreorder.jsx'
-import { contactPath, featuredProduct, ricePack, ricePage, scenes } from '../data/content.js'
-import { seo } from '../data/seo.js'
+import { contactPath, featuredProduct as productEn, ricePack as packEn, ricePage as pageEn, scenes } from '../data/content.js'
+import { seo as seoEn } from '../data/seo.js'
+import * as hi from '../i18n/hi/rice.js'
+import { seo as seoHi } from '../i18n/hi/ui.js'
+import { useLocale, useT } from '../lib/locale.js'
+import { riceLd } from '../lib/structuredData.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
 const ENQUIRY = contactPath('product-partnership', { product: 'mokari' })
 
 export default function Rice() {
-  useDocumentMeta(seo.rice)
-  const c = ricePage
+  const locale = useLocale()
+  const seo = useT(seoEn.rice, seoHi.rice, 'seo.rice')
+  useDocumentMeta({ ...seo, jsonLd: riceLd(locale) })
+  const c = useT(pageEn, hi.ricePage, 'ricePage')
+  const featuredProduct = useT(productEn, hi.featuredProduct, 'featuredProduct')
+  const ricePack = useT(packEn, hi.ricePack, 'ricePack')
+  const harvest = useT(scenes.riceHarvest, hi.riceHarvest, 'scenes.riceHarvest')
   return (
     <>
       <section className="border-b border-line">
@@ -29,7 +38,7 @@ export default function Rice() {
         </div>
       </section>
 
-      <PhotoBand scene={scenes.riceHarvest} />
+      <PhotoBand scene={harvest} />
 
       <section aria-labelledby="facts-title" className="band bg-paper-2">
         <div className="shell grid gap-10 lg:grid-cols-12">
@@ -74,7 +83,7 @@ export default function Rice() {
           <div>
             <h2 id="trade-title" className="h2 max-w-[16em]">{c.tradeTitle}</h2>
             <p className="lead mt-5 max-w-[44ch]">{c.tradeBody}</p>
-            <p className="mt-6"><TextLink to="/greens#kaimur-farms" arrow>Kaimur Farms</TextLink></p>
+            <p className="mt-6"><TextLink to="/greens#kaimur-farms" arrow>{c.farms}</TextLink></p>
           </div>
           <Button to={ENQUIRY} className="shrink-0 self-start lg:self-auto">{c.tradeCta}</Button>
         </div>

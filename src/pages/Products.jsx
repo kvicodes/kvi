@@ -1,12 +1,19 @@
 import { PageHero, Portfolio } from '../components/shared.jsx'
 import { PhotoFigure } from '../components/Scenes.jsx'
 import { Button, TextLink } from '../components/ui.jsx'
-import { agriProduct, newProduct, productPath, productsNote, productsPage } from '../data/content.js'
-import { seo } from '../data/seo.js'
+import { agriProduct as agriEn, newProduct as newEn, productPath, productsNote as noteEn, productsPage as pageEn } from '../data/content.js'
+import { seo as seoEn } from '../data/seo.js'
+import * as hiP from '../i18n/hi/products.js'
+import { seo as seoHi } from '../i18n/hi/ui.js'
+import { useT } from '../lib/locale.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
 export default function Products() {
-  useDocumentMeta(seo.products)
+  const productsPage = useT(pageEn, hiP.productsPage, 'productsPage')
+  const productsNote = useT(noteEn, hiP.productsNote, 'productsNote')
+  const agriProduct = useT(agriEn, hiP.products.farmgrid, 'products.farmgrid')
+  const newProduct = useT(newEn, hiP.products[newEn.id], `products.${newEn.id}`)
+  useDocumentMeta(useT(seoEn.products, seoHi.products, 'seo.products'))
   return (
     <>
       <PageHero title={productsPage.title} lede={productsPage.lead} />

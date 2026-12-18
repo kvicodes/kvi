@@ -1,14 +1,21 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link.jsx'
 import Logo from './Logo.jsx'
 import { VerticalMark } from './ui.jsx'
-import { allProducts, company, footer, hasPage, productPath, ui, whatsappUrl } from '../data/content.js'
-import { footerNav, footerVerticals } from '../data/navigation.js'
-import { registration, registrationText as reg } from '../data/registration.js'
+import { allProducts, company as companyEn, footer as footerEn, hasPage, productPath, ui as uiEn, whatsappUrl } from '../data/content.js'
+import { footerNav as footerNavEn, footerVerticals } from '../data/navigation.js'
+import { registration, registrationText as regEn } from '../data/registration.js'
+import * as hi from '../i18n/hi/ui.js'
+import { useLocale, useT } from '../lib/locale.js'
 
 const HEAD = 'eyebrow !text-gold-light'
 const LINK = 'inline-flex min-h-[44px] items-center text-[#C9D3C3] hover:text-bone hover:underline underline-offset-4'
 
 export default function Footer() {
+  const footer = useT(footerEn, hi.footer, 'footer')
+  const footerNav = useT(footerNavEn, hi.footerNav, 'footerNav')
+  const ui = useT(uiEn, hi.ui, 'ui')
+  const reg = useT(regEn, hi.registrationText, 'registrationText')
+  const company = useLocale() === 'hi' ? { ...companyEn, ...hi.company } : companyEn
   const listed = allProducts.filter((p) => p.listed)
   return (
     <footer className="bg-forest-night text-[#C9D3C3]">
@@ -20,7 +27,7 @@ export default function Footer() {
             <Link to="/contact" className="btn btn-gold mt-6">{footer.cta}</Link>
           </div>
 
-          <nav aria-label="Our work" className="md:col-span-4 lg:col-span-3">
+          <nav aria-label={footer.columns.work} className="md:col-span-4 lg:col-span-3">
             <h2 className={HEAD}>{footer.columns.work}</h2>
             <ul className="mt-3">
               {footerVerticals.map((v) => (
@@ -46,7 +53,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Products" className="md:col-span-4 lg:col-span-2">
+          <nav aria-label={footer.columns.products} className="md:col-span-4 lg:col-span-2">
             <h2 className={HEAD}>{footer.columns.products}</h2>
             <ul className="mt-3">
               {listed.map((p) => (

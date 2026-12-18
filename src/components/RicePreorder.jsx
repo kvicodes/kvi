@@ -1,6 +1,8 @@
 import { useId, useState } from 'react'
 import { Button, TextLink } from './ui.jsx'
-import { rice, riceCopy } from '../data/rice.js'
+import { rice as riceEn, riceCopy as riceCopyEn } from '../data/rice.js'
+import { packs as packsHi, riceCopy as riceCopyHi } from '../i18n/hi/rice.js'
+import { useT } from '../lib/locale.js'
 import { whatsappLink } from '../lib/whatsapp.js'
 
 /**
@@ -10,6 +12,8 @@ import { whatsappLink } from '../lib/whatsapp.js'
  */
 export default function RicePreorder({ interestTo, className = '' }) {
   const id = useId()
+  const rice = useT(riceEn, { packs: packsHi }, 'rice')
+  const riceCopy = useT(riceCopyEn, riceCopyHi, 'riceCopy')
   const [packId, setPackId] = useState(rice.defaultPack)
   const pack = rice.packs.find((p) => p.id === packId)
   return (

@@ -22,7 +22,10 @@ import { articlePath, articles } from '../src/data/insights.js'
 import { caseStudies, workPath } from '../src/data/work/index.js'
 import { diaries, diaryPath, farmNames, hasDiary } from '../src/data/diary/index.js'
 import { proofCopy } from '../src/data/proof.js'
-import { articleLd, softwareLd, websiteLd } from '../src/lib/structuredData.js'
+import { articleLd, riceLd, softwareLd, websiteLd } from '../src/lib/structuredData.js'
+import { hindiPages, hindiPath } from '../src/lib/locale.js'
+import { seo as seoHi } from '../src/i18n/hi/ui.js'
+import { products as productsHi } from '../src/i18n/hi/products.js'
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '../dist')
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -57,6 +60,34 @@ export const pages = [
   })),
 ]
 
+// Hindi versions (lib/locale.js `hindiPages`), with their own title,
+// description and JSON-LD, linked to the English page by hreflang.
+const english = new Map(pages.map((p) => [p.path, p]))
+const hindiMeta = (path) => {
+  const id = path.match(/^\/products\/(.+)$/)?.[1]
+  if (id) {
+    const p = products.find((x) => x.id === id)
+    const h = productsHi[id]
+    return { title: `${p.name}: ${h.category}`, description: h.summary, image: `/og/${id}.jpg`, jsonLd: softwareLd({ ...p, ...h }, hindiPath(path)) }
+  }
+  if (path === '/') return { ...seoHi.home, jsonLd: websiteLd('hi') }
+  if (path === '/products') return seoHi.products
+  if (path === '/contact') return seoHi.contact
+  if (path === '/greens/mokari-gobindbhog-rice') return { ...seoHi.rice, jsonLd: riceLd('hi') }
+  throw new Error(`no Hindi metadata for ${path}`)
+}
+for (const path of hindiPages) {
+  const en = english.get(path)
+  en.alternates = { en: path, hi: hindiPath(path) }
+  pages.push({ ...hindiMeta(path), path: hindiPath(path), lang: 'hi', alternates: en.alternates })
+}
+const hreflang = (alt) =>
+  alt
+    ? [['en-IN', alt.en], ['hi-IN', alt.hi], ['x-default', alt.en]]
+        .map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${company.domain}${p}" />`)
+        .join('\n    ')
+    : ''
+
 const template = await readFile(join(DIST, 'index.html'), 'utf8')
 
 const metaContent = (html, attr, name, value) =>
@@ -71,7 +102,10 @@ for (const page of pages) {
   const title = fullTitle(page.title)
   const url = `${company.domain}${page.path}`
   const image = `${company.domain}${page.image || '/og.png'}`
-  let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`).replace(/\s*<link[^>]*data-home-only[^>]*>/g, '')
+  let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`)
+  // The hero stills are preloaded on the home page only, English or Hindi.
+  if (page.path !== '/hi') html = html.replace(/\s*<link[^>]*data-home-only[^>]*>/g, '')
+  if (page.lang === 'hi') html = html.replace('<html lang="en-IN">', '<html lang="hi">')
   html = metaContent(html, 'name', 'description', page.description)
   html = metaContent(html, 'property', 'og:title', title)
   html = metaContent(html, 'property', 'og:description', page.description)
@@ -81,7 +115,7 @@ for (const page of pages) {
   html = metaContent(html, 'name', 'twitter:image', image)
   html = html.replace(
     '</head>',
-    `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta name="robots" content="${page.robots || 'index, follow'}" />\n    ${ldTag(page.jsonLd)}\n  </head>`,
+    `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta name="robots" content="${page.robots || 'index, follow'}" />\n    ${hreflang(page.alternates)}\n    ${ldTag(page.jsonLd)}\n  </head>`,
   )
   const dir = join(DIST, page.path.slice(1))
   await mkdir(dir, { recursive: true })
@@ -91,8 +125,17 @@ for (const page of pages) {
 
 const indexable = pages.filter((p) => !(p.robots || '').includes('noindex'))
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map((p) => `  <url><loc>${company.domain}${p.path}</loc><priority>${PRIORITY[p.path] || '0.5'}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${indexable
+  .map((p) => {
+    const alt = p.alternates
+      ? [['en-IN', p.alternates.en], ['hi-IN', p.alternates.hi], ['x-default', p.alternates.en]]
+          .map(([l, a]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${company.domain}${a}" />`)
+          .join('')
+      : ''
+    return `  <url><loc>${company.domain}${p.path}</loc><priority>${PRIORITY[p.path] || '0.5'}</priority>${alt}</url>`
+  })
+  .join('\n')}
 </urlset>
 `
 await writeFile(join(DIST, 'sitemap.xml'), sitemap)

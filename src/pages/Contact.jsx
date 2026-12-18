@@ -1,10 +1,16 @@
 import ContactForm from '../components/ContactForm.jsx'
-import { company, contactPage, ui, whatsappUrl } from '../data/content.js'
-import { seo } from '../data/seo.js'
+import { company as companyEn, contactPage as pageEn, ui as uiEn, whatsappUrl } from '../data/content.js'
+import { seo as seoEn } from '../data/seo.js'
+import { contactPage as pageHi } from '../i18n/hi/contact.js'
+import { company as companyHi, seo as seoHi, ui as uiHi } from '../i18n/hi/ui.js'
+import { useLocale, useT } from '../lib/locale.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 
 export default function Contact() {
-  useDocumentMeta(seo.contact)
+  useDocumentMeta(useT(seoEn.contact, seoHi.contact, 'seo.contact'))
+  const contactPage = useT(pageEn, pageHi, 'contactPage')
+  const ui = useT(uiEn, uiHi, 'ui')
+  const company = useLocale() === 'hi' ? { ...companyEn, ...companyHi } : companyEn
   return (
     <section className="band bg-paper-2">
       <div className="shell grid gap-12 lg:grid-cols-12">

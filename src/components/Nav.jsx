@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from './Link.jsx'
 import Logo from './Logo.jsx'
 import { company, whatsappUrl } from '../data/company.js'
-import { ui } from '../data/content.js'
-import { navCta, primaryNav } from '../data/navigation.js'
+import { ui as uiEn } from '../data/content.js'
+import { navCta as navCtaEn, primaryNav as primaryNavEn } from '../data/navigation.js'
+import { langSwitch, navCta as navCtaHi, primaryNav as primaryNavHi, ui as uiHi } from '../i18n/hi/ui.js'
+import { englishPath, hasHindi, hindiPath, useLocale, useT } from '../lib/locale.js'
 
 const LINK =
   'inline-flex min-h-[44px] items-center text-[15px] font-medium text-ink underline-offset-[6px] decoration-1 hover:underline'
@@ -28,6 +31,32 @@ function NavItem({ item, onClick, className }) {
 }
 
 /**
+ * The other language: the same page when it has a Hindi version, otherwise
+ * the Hindi home page. A plain router link, so it is not localized again.
+ */
+function LangSwitch({ onClick, className = '' }) {
+  const { pathname, search, hash } = useLocation()
+  const locale = useLocale()
+  const here = pathname + search + hash
+  const toHindi = locale !== 'hi'
+  const s = toHindi ? langSwitch.toHindi : langSwitch.toEnglish
+  const to = toHindi ? (hasHindi(pathname) ? hindiPath(here) : '/hi') : englishPath(here)
+  return (
+    <RouterLink
+      to={to}
+      onClick={onClick}
+      lang={toHindi ? 'hi' : 'en'}
+      hrefLang={toHindi ? 'hi-IN' : 'en-IN'}
+      aria-label={s.aria}
+      data-lang-switch
+      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[15px] font-medium text-ink underline decoration-1 underline-offset-[6px] hover:text-forest ${className}`}
+    >
+      {s.label}
+    </RouterLink>
+  )
+}
+
+/**
  * Sticky header on paper with a hairline underneath. Below `lg` the links
  * move into a full-screen menu that stays mounted, so focus cannot reach it
  * while closed (`inert`).
@@ -35,6 +64,9 @@ function NavItem({ item, onClick, className }) {
 export default function Nav() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const ui = useT(uiEn, uiHi, 'ui')
+  const primaryNav = useT(primaryNavEn, primaryNavHi, 'nav')
+  const navCta = useT(navCtaEn, navCtaHi, 'navCta')
 
   // Route change closes the menu (state adjusted during render).
   const [seen, setSeen] = useState(pathname)
@@ -61,24 +93,30 @@ export default function Nav() {
         <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-            {primaryNav.map((item) => (
-              <NavItem key={item.to} item={item} className={LINK} />
-            ))}
-            <Link to={navCta.to} className="btn btn-primary">{navCta.label}</Link>
-          </nav>
+          <div className="hidden items-center gap-7 lg:flex">
+            <nav aria-label="Primary" className="flex items-center gap-7">
+              {primaryNav.map((item) => (
+                <NavItem key={item.to} item={item} className={LINK} />
+              ))}
+              <Link to={navCta.to} className="btn btn-primary">{navCta.label}</Link>
+            </nav>
+            <LangSwitch />
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label={ui.openMenu}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="-mr-2 flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] text-ink lg:hidden"
-          >
-            <span className="h-[1.5px] w-6 bg-current" />
-            <span className="h-[1.5px] w-6 bg-current" />
-          </button>
+          <div className="flex items-center gap-3 lg:hidden">
+            <LangSwitch />
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={ui.openMenu}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="-mr-2 flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] text-ink lg:hidden"
+            >
+              <span className="h-[1.5px] w-6 bg-current" />
+              <span className="h-[1.5px] w-6 bg-current" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -109,7 +147,10 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <Link to={navCta.to} onClick={close} className="btn btn-primary mt-8 self-start">{navCta.label}</Link>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link to={navCta.to} onClick={close} className="btn btn-primary">{navCta.label}</Link>
+              <LangSwitch onClick={close} />
+            </div>
             <div className="mt-auto flex flex-wrap gap-x-6 py-8 text-base text-muted">
               <a href={`tel:${company.phoneE164}`} className="inline-flex min-h-[44px] items-center">{company.phone}</a>
               <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-[44px] items-center">{ui.whatsapp}</a>

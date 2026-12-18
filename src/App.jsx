@@ -48,6 +48,12 @@ export default function App() {
           <Route path="/credits" element={<Credits />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
+          {/* Hindi: the same pages, read through useT (lib/locale.js). */}
+          <Route path="/hi" element={<Home />} />
+          <Route path="/hi/products" element={<Products />} />
+          <Route path="/hi/products/:slug" element={<Product />} />
+          <Route path="/hi/greens/mokari-gobindbhog-rice" element={<Rice />} />
+          <Route path="/hi/contact" element={<Contact />} />
           {/* Proof pages: each renders NotFound until it has published entries. */}
           <Route path="/work" element={<Work />} />
           <Route path="/work/:slug" element={<WorkItem />} />

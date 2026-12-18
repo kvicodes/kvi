@@ -3,18 +3,22 @@ import NotFound from './NotFound.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
 import { PageHero, Surfaces } from '../components/shared.jsx'
 import ProductScreens from '../components/ProductScreens.jsx'
-import { contactPath, productBySlug, productPage, productPath } from '../data/content.js'
-import { statusLabels } from '../data/products.js'
+import { contactPath, productBySlug, productPage as productPageEn, productPath } from '../data/content.js'
+import { statusLabels as statusLabelsEn } from '../data/products.js'
+import * as hiP from '../i18n/hi/products.js'
+import { statusLabels as statusLabelsHi } from '../i18n/hi/ui.js'
+import { hindiPath, useLocale, useT } from '../lib/locale.js'
 import { whatsappLink } from '../lib/whatsapp.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 import { softwareLd } from '../lib/structuredData.js'
 import billgridDesktopIcon from '../assets/billgrid-desktop-icon.png'
 
 const DESKTOP_ICONS = { billgrid: billgridDesktopIcon }
-const t = productPage.desktop
+const useCopy = () => useT(productPageEn, hiP.productPage, 'productPage')
 
 /** Windows download for products that ship a desktop launcher (data: `desktopApp`). */
 function DesktopDownload({ product: p }) {
+  const t = useCopy().desktop
   const d = p.desktopApp
   return (
     <section id="desktop" aria-labelledby="desktop-title" className="band scroll-mt-16 bg-paper-2">
@@ -61,6 +65,7 @@ function DesktopDownload({ product: p }) {
 
 /** Desktop, tablet and phone setup for products with `deviceApps`. */
 function DeviceApps({ product: p }) {
+  const productPage = useCopy()
   return (
     <section id="devices" aria-labelledby="devices-title" className="band scroll-mt-16 bg-paper-2">
       <div className="shell">
@@ -83,6 +88,7 @@ function DeviceApps({ product: p }) {
 
 /** Shown when a product has no screens yet: a quiet frame, never an empty gallery. */
 function NoScreens({ product: p }) {
+  const productPage = useCopy()
   return (
     <section aria-labelledby="screens-title" className="band bg-paper-2">
       <div className="shell">
@@ -107,12 +113,15 @@ function NoScreens({ product: p }) {
 }
 
 function ProductView({ product: p }) {
+  const productPage = useCopy()
+  const locale = useLocale()
+  const statusLabels = locale === 'hi' ? statusLabelsHi : statusLabelsEn
   useDocumentMeta({
     title: `${p.name}: ${p.category}`,
     description: p.summary,
     path: productPath(p),
     image: `/og/${p.id}.jpg`,
-    jsonLd: softwareLd(p, productPath(p)),
+    jsonLd: softwareLd(p, locale === 'hi' ? hindiPath(productPath(p)) : productPath(p)),
   })
 
   return (
@@ -224,6 +233,7 @@ function ProductView({ product: p }) {
 
 export default function Product() {
   const { slug } = useParams()
-  const product = productBySlug(slug)
+  // On /hi/products/<slug> the product's Hindi text is laid over the English.
+  const product = useT(productBySlug(slug), hiP.products[slug], `products.${slug}`)
   return product ? <ProductView product={product} /> : <NotFound />
 }

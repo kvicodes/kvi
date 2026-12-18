@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link.jsx'
 import stackedLogo from '../assets/brand/kv-stacked.webp'
 import stackedWhite from '../assets/brand/kv-stacked-white.webp'
 import { company } from '../data/company.js'

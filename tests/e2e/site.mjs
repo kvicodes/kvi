@@ -19,6 +19,7 @@ import { company } from '../../src/data/company.js'
 import { caseStudies, workPath } from '../../src/data/work/index.js'
 import { diaries, diaryPath, hasDiary } from '../../src/data/diary/index.js'
 import { numbers } from '../../src/data/numbers.js'
+import { hindiPages, hindiPath } from '../../src/lib/locale.js'
 import workExample from '../../src/data/work/_example.js'
 import { infraProjects } from '../../src/data/infraProjects.js'
 
@@ -37,6 +38,9 @@ const ROUTES = [
   ...(caseStudies.length ? ['/work', ...caseStudies.map(workPath)] : []),
   ...Object.keys(diaries).filter(hasDiary).map(diaryPath),
 ]
+// Hindi versions of some pages (src/lib/locale.js).
+const HINDI = hindiPages.map(hindiPath)
+ROUTES.push(...HINDI)
 const NOT_FOUND = ['/products/famgrid', '/products/athletixgrid', '/does-not-exist']
 const KNOWN = new Set(ROUTES)
 const VIEWPORTS = {
@@ -221,7 +225,8 @@ async function routeChecks(browser) {
       if (errors.length) fail(`${tag} ${errors.join(' | ')}`)
       if (info.overflow > 0) fail(`${tag} horizontal overflow ${info.overflow}px`)
       if (info.h1.length !== 1) fail(`${tag} expected one h1, found ${info.h1.length}`)
-      if (info.lang !== 'en-IN') fail(`${tag} html lang=${info.lang}`)
+      const wantLang = /^\/hi(\/|$)/.test(route) ? 'hi' : 'en-IN'
+      if (info.lang !== wantLang) fail(`${tag} html lang=${info.lang}, want ${wantLang}`)
       if (info.a11y.length) fail(`${tag} accessibility: ${info.a11y.join(' | ')}`)
       for (const re of FORBIDDEN_TEXT) if (re.test(info.text)) fail(`${tag} contains forbidden text ${re}`)
       const unlisted = info.links.filter((h) => /athletixgrid|famgrid/i.test(h))
@@ -506,6 +511,45 @@ async function keyboardChecks(browser) {
   check(bad.length === 0, 'keyboard: skip link first and working; every focus stop shows a ring (home, product, rice, contact)', `keyboard: ${[...new Set(bad)].join('; ')}`)
 }
 
+// Hindi: mostly Devanagari text, hreflang both ways, links stay in Hindi
+// where a Hindi page exists, and the switch goes to the same page.
+async function hindiChecks(browser) {
+  const bad = []
+  const ctx = await newContext(browser, VIEWPORTS.mobile)
+  const page = await ctx.newPage()
+  for (const path of HINDI) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' })
+    const r = await page.evaluate(() => {
+      const text = document.querySelector('main').innerText
+      const deva = (text.match(/[\u0900-\u097F]/g) || []).length
+      const latin = (text.match(/[A-Za-z]/g) || []).length
+      const alt = [...document.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => `${l.hreflang}=${new URL(l.href).pathname}`)
+      const links = [...document.querySelectorAll('main a[href^="/"]')].map((a) => a.getAttribute('href'))
+      const sw = document.querySelector('header [data-lang-switch]')?.getAttribute('href')
+      return { share: deva / Math.max(1, deva + latin), alt, links, sw }
+    })
+    const en = path.replace(/^\/hi/, '') || '/'
+    if (r.share < 0.6) bad.push(`${path} only ${Math.round(r.share * 100)}% Devanagari`)
+    if (!r.alt.includes(`hi-IN=${path}`) || !r.alt.includes(`en-IN=${en}`)) bad.push(`${path} hreflang ${r.alt.join(' ')}`)
+    if (r.sw?.split(/[?#]/)[0] !== en) bad.push(`${path} switch goes to ${r.sw}`)
+    const leaked = r.links.filter((h) => !h.startsWith('/hi') && hindiPages.includes(h.split(/[?#]/)[0] || '/'))
+    if (leaked.length) bad.push(`${path} links to English ${[...new Set(leaked)].join(', ')}`)
+  }
+  await page.goto(BASE + '/products/dinegrid', { waitUntil: 'networkidle' })
+  if ((await page.locator('header [data-lang-switch]').first().getAttribute('href')) !== '/hi/products/dinegrid') bad.push('English switch does not go to the Hindi page')
+  await page.goto(BASE + '/about', { waitUntil: 'networkidle' })
+  if ((await page.locator('header [data-lang-switch]').first().getAttribute('href')) !== '/hi') bad.push('switch on a page without Hindi should go to /hi')
+  await page.goto(BASE + '/hi/products/dinegrid', { waitUntil: 'networkidle' })
+  const demo = new URL(await page.locator('a[href^="https://wa.me/"]').first().getAttribute('href'))
+  if (demo.pathname !== '/918755948184' || !/DineGrid/.test(demo.searchParams.get('text'))) bad.push(`Hindi demo link ${demo}`)
+  const html = await (await fetch(BASE + '/hi/products/dinegrid')).text()
+  if (!/<html lang="hi">/.test(html) || !/hreflang="en-IN" href="https:\/\/kvinnovations.in\/products\/dinegrid"/.test(html)) bad.push('prerendered Hindi page lacks lang or hreflang')
+  const sitemap = await (await fetch(BASE + '/sitemap.xml')).text()
+  if (!/<loc>https:\/\/kvinnovations.in\/hi<\/loc>/.test(sitemap) || !/xhtml:link rel="alternate" hreflang="hi-IN"/.test(sitemap)) bad.push('sitemap lacks Hindi pages or alternates')
+  await ctx.close()
+  check(bad.length === 0, `Hindi: ${HINDI.length} pages mostly in Devanagari, hreflang both ways, links and language switch stay paired, prerendered and in the sitemap`, `hindi: ${bad.join('; ')}`)
+}
+
 // Home "What brings you here?": four links to the right places.
 async function audienceChecks(browser) {
   const want = ['/products/farmgrid', '/products', '/greens/mokari-gobindbhog-rice', '/contact?enquiry=general#enquiry']
@@ -643,6 +687,7 @@ try {
   await audienceChecks(browser)
   await proofChecks(browser)
   await keyboardChecks(browser)
+  await hindiChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

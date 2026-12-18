@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { enquiryTypes, enquiryLabel, normaliseEnquiry } from '../data/contact.js'
+import { enquiryTypes as enquiryTypesEn, enquiryLabel, normaliseEnquiry } from '../data/contact.js'
 import { productBySlug } from '../data/products.js'
-import { featuredProduct } from '../data/verticals.js'
+import { featuredProduct as riceEn } from '../data/verticals.js'
 import { whatsappUrl } from '../data/company.js'
-import { contactForm as t } from '../data/content.js'
+import { contactForm as formEn } from '../data/content.js'
+import * as hi from '../i18n/hi/contact.js'
+import { featuredProduct as riceHi } from '../i18n/hi/rice.js'
+import { useT } from '../lib/locale.js'
 import { submitContact } from '../lib/submitContact.js'
 import { Button } from './ui.jsx'
 
@@ -20,6 +23,9 @@ const label = 'eyebrow'
  * fake "sent" confirmation. See lib/submitContact.js.
  */
 export default function ContactForm() {
+  const t = useT(formEn, hi.contactForm, 'contactForm')
+  const enquiryTypes = useT(enquiryTypesEn, hi.enquiryTypes, 'enquiryTypes')
+  const featuredProduct = useT(riceEn, riceHi, 'featuredProduct')
   const [params] = useSearchParams()
   const paramType = normaliseEnquiry(params.get('enquiry'))
   const productParam = params.get('product') || ''

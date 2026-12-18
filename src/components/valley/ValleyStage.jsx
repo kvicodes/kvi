@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import heightsUrl from '../../assets/valley/kaimur-elevation.bin?url'
-import { farms, months, pictures, valleyCopy } from '../../data/valley.js'
+import { farms, months, pictures, valleyCopy as valleyCopyEn } from '../../data/valley.js'
+import { valleyCopy as valleyCopyHi } from '../../i18n/hi/home.js'
+import { useT } from '../../lib/locale.js'
 import { sunAltitude } from '../../lib/kaimurSun.js'
 import { canRun3D, whenEngaged } from '../../lib/deviceTier.js'
 import useReducedMotion from '../../lib/useReducedMotion.js'
@@ -49,6 +51,7 @@ const loadImage = (src) => new Promise((done, fail) => {
  * still and then the flat satellite pictures stay.
  */
 export default function ValleyStage({ root, month }) {
+  const valleyCopy = useT(valleyCopyEn, valleyCopyHi, 'valleyCopy')
   const canvasRef = useRef(null)
   const boxRef = useRef(null)
   const labelRefs = useRef({})

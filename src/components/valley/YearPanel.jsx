@@ -1,11 +1,17 @@
-import { Link } from 'react-router-dom'
-import { months, pictures, valleyCopy } from '../../data/valley.js'
+import { Link } from '../Link.jsx'
+import { months as monthsEn, pictures as picturesEn, valleyCopy } from '../../data/valley.js'
+import * as hi from '../../i18n/hi/home.js'
+import { useLocale, useT } from '../../lib/locale.js'
 
-const c = valleyCopy.year
-const MAX_RAIN = Math.max(...months.map((m) => m.rain))
+const MAX_RAIN = Math.max(...monthsEn.map((m) => m.rain))
+const valueTextEn = (m) => `${m.name}: ${m.rain.toFixed(1)} millimetres of rain a day, ${m.temp.toFixed(1)} degrees Celsius`
 
 /** Month slider: real rain and temperature averages, and the satellite picture behind it. */
 export default function YearPanel({ month, onMonth }) {
+  const locale = useLocale()
+  const c = useT({ ...valleyCopy.year, valueText: valueTextEn }, hi.valleyCopy.year, 'valleyCopy.year')
+  const pictures = useT(picturesEn, hi.pictures, 'pictures')
+  const months = locale === 'hi' ? monthsEn.map((x, i) => ({ ...x, name: hi.monthNames[i] })) : monthsEn
   const m = months[month]
   const pic = pictures[m.picture]
   return (
@@ -42,7 +48,7 @@ export default function YearPanel({ month, onMonth }) {
           value={month}
           onChange={(e) => onMonth(Number(e.target.value))}
           aria-label={c.control}
-          aria-valuetext={`${m.name}: ${m.rain.toFixed(1)} millimetres of rain a day, ${m.temp.toFixed(1)} degrees Celsius`}
+          aria-valuetext={c.valueText(m)}
           className="year-range"
         />
       </div>

@@ -53,7 +53,7 @@ export function websiteLd(lang = 'en-IN') {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: company.name,
-    url: `${company.domain}/`,
+    url: lang === 'hi' ? `${company.domain}/hi` : `${company.domain}/`,
     inLanguage: lang,
     publisher: { '@id': ORG_ID },
   }
@@ -97,7 +97,8 @@ export function articleLd(a, path) {
 }
 
 /** Mokari Gobindbhog Rice: a pre-order product. Prices only once set in rice.js. */
-export function riceLd() {
+export function riceLd(locale = 'en') {
+  const url = `${company.domain}${locale === 'hi' ? '/hi' : ''}${rice.path}`
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -106,13 +107,13 @@ export function riceLd() {
     description:
       'Gobindbhog, a short-grain aromatic rice, from KVI Greens. Named for Mokari village in Kaimur, India. In pre-launch, with 500 g and 1 kg packs planned.',
     image: `${company.domain}${rice.image}`,
-    url: `${company.domain}${rice.path}`,
+    url,
     manufacturer: { '@id': ORG_ID },
     offers: rice.packs.map((p) => ({
       '@type': 'Offer',
       name: `${p.label} pack`,
       availability: 'https://schema.org/PreOrder',
-      url: `${company.domain}${rice.path}`,
+      url,
       seller: { '@id': ORG_ID },
       ...(p.price ? { price: String(p.price), priceCurrency: rice.currency } : {}),
     })),

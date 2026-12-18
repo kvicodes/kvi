@@ -51,8 +51,10 @@ export default {
         'gold-light': v('--gold-light'),
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Archivo Variable', 'Archivo', 'Arial', 'sans-serif'],
+        // Noto Sans Devanagari is loaded only on Hindi pages (SiteLayout);
+        // elsewhere the browser falls through to its own Devanagari font.
+        sans: ['Inter', 'Noto Sans Devanagari', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Archivo Variable', 'Archivo', 'Noto Sans Devanagari', 'Arial', 'sans-serif'],
       },
       maxWidth: {
         content: '1200px',

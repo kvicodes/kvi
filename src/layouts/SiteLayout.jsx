@@ -2,11 +2,26 @@ import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
-import { ui } from '../data/content.js'
+import { ui as uiEn } from '../data/content.js'
+import { ui as uiHi } from '../i18n/hi/ui.js'
+import { useLocale, useT } from '../lib/locale.js'
+
+// Devanagari letters for Hindi pages, self-hosted, fetched only once a Hindi page opens.
+const loadDevanagari = () =>
+  Promise.all([
+    import('@fontsource/noto-sans-devanagari/devanagari-400.css'),
+    import('@fontsource/noto-sans-devanagari/devanagari-500.css'),
+    import('@fontsource/noto-sans-devanagari/devanagari-600.css'),
+  ])
 
 /** App shell: skip link, header, routed content, footer, scroll handling. */
 export default function SiteLayout() {
   const { pathname, hash } = useLocation()
+  const ui = useT(uiEn, uiHi, 'ui')
+  const locale = useLocale()
+  useEffect(() => {
+    if (locale === 'hi') loadDevanagari()
+  }, [locale])
 
   useEffect(() => {
     if (hash) {

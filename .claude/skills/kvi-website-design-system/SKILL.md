@@ -29,6 +29,9 @@ Semantic landmarks, one h1 per page, visible focus, keyboard-operable menus (Esc
 ## SEO
 Every route has an entry in `src/data/seo.js` (unique title, description, canonical) and is listed in `pages` in `scripts/prerender-meta.mjs`, which writes each page's static metadata and JSON-LD and generates `sitemap.xml` at build. Site-wide JSON-LD (one Organization + LocalBusiness node) comes from `src/lib/structuredData.js`; the email is set only in `src/data/company.js`. Structured data only for facts the site already states. New product pages and articles are picked up from their data files.
 
+## Hindi
+Hindi pages live at `/hi` (home, products, each product, rice, contact; list in `src/lib/locale.js`). Text is read through `useT(english, hindi)`; Hindi copy is in `src/i18n/hi/*.js` in the same shape, and a missing string falls back to English. Use `Link`/`NavLink` from `src/components/Link.jsx`, never from react-router directly, so links stay in Hindi. After changing Hindi copy, regenerate `HINDI_REVIEW.md` with `scripts/i18n/review.mjs`. Never use letter-spacing on Devanagari.
+
 ## Adding things
 - Page: component in `src/pages`, route in `src/App.jsx`, `seo.js` (the sitemap follows), `ROUTES` in the tests, nav if primary.
 - Product: entry in `products.js`; only add a `url` and `listed: true` once verified.

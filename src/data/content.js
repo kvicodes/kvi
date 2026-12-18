@@ -206,8 +206,12 @@ export const home = {
       title: 'FarmGrid',
       body: 'Runs a farm as units (a field, an orchard block, a shed, a pond), each with its own activities, inputs, labour, costs and output, rolling up into one farm view.',
       visit: 'Visit FarmGrid',
+      visitLabel: 'Visit FarmGrid (opens the FarmGrid website)',
       details: { label: 'Product details', to: '/products/farmgrid' },
+      units: ['Field', 'Orchard', 'Shed', 'Pond'],
+      oneView: 'One farm view',
     },
+    others: 'The same approach, on other businesses',
     // Products shown with a real screen (first screen in products.js), then the rest as a list.
     showcase: ['dinegrid', 'buildgrid', 'bhattagrid', 'billgrid'],
     // Products in the grid, in this order. Each card shows the product's own
@@ -401,6 +405,7 @@ export const ricePage = {
   tradeTitle: 'Buying for a shop, kitchen or institution?',
   tradeBody: 'Distributors, retailers, restaurants and institutional buyers can register interest before launch.',
   tradeCta: 'Talk to KVI Greens',
+  farms: 'Kaimur Farms',
 }
 
 /* ---------------------------------------------------------------- Infra */

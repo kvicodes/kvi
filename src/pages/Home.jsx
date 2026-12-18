@@ -1,6 +1,6 @@
 import Img from '../components/Img.jsx'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../components/Link.jsx'
 import FarmPin from '../components/FarmPin.jsx'
 import PouchMock from '../components/PouchMock.jsx'
 import RicePreorder from '../components/RicePreorder.jsx'
@@ -9,14 +9,21 @@ import { diaryPath, hasDiary } from '../data/diary/index.js'
 import { proofCopy } from '../data/proof.js'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
-import { agriProduct, allProducts, company, greens, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
-import { seo } from '../data/seo.js'
-import { valleyCopy } from '../data/valley.js'
+import { agriProduct, allProducts, company, greens, hasPage, home as homeEn, productPath, projects, whatsappUrl } from '../data/content.js'
+import { seo as seoEn } from '../data/seo.js'
+import { valleyCopy as valleyCopyEn } from '../data/valley.js'
+import * as hi from '../i18n/hi/home.js'
+import { products as hiProducts } from '../i18n/hi/products.js'
+import { seo as seoHi } from '../i18n/hi/ui.js'
+import { LANG, useLocale, useT } from '../lib/locale.js'
 import ValleyStage from '../components/valley/ValleyStage.jsx'
 import YearPanel from '../components/valley/YearPanel.jsx'
 import { kaimurMonth, kaimurTime, sunAltitude } from '../lib/kaimurSun.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 import { websiteLd } from '../lib/structuredData.js'
+
+const useHome = () => useT(homeEn, hi.home, 'home')
+const useValley = () => useT(valleyCopyEn, hi.valleyCopy, 'valleyCopy')
 
 /** Kaimur's clock and whether its sun is up. Worked out in the browser; nothing is fetched. */
 function KaimurNow() {
@@ -26,7 +33,7 @@ function KaimurNow() {
     return () => clearInterval(id)
   }, [])
   const alt = sunAltitude(now)
-  const { place, up, down } = valleyCopy.hud
+  const { place, up, down } = useValley().hud
   return (
     <p className="flex items-center gap-2.5 text-[15px] text-ink">
       <span aria-hidden="true" className={`h-2 w-2 rounded-full ${alt > 0 ? 'bg-gold-light' : 'bg-sky'}`} />
@@ -37,7 +44,7 @@ function KaimurNow() {
 
 /* "What brings you here?": four ways in, one row on desktop, 2 x 2 on phones. */
 function Audience() {
-  const c = home.audience
+  const c = useHome().audience
   return (
     <nav aria-labelledby="audience-title" className="shell relative pb-6">
       <p id="audience-title" className="eyebrow">{c.title}</p>
@@ -58,7 +65,8 @@ function Audience() {
 
 /* 1. Hero: the valley itself. */
 function Hero() {
-  const c = home.hero
+  const c = useHome().hero
+  const valleyCopy = useValley()
   return (
     <section data-stage="0" className="on-dark relative flex min-h-[100svh] flex-col justify-end text-bone">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(5_11_8)_0%,rgb(5_11_8/0.75)_38%,transparent_74%)] lg:bg-[linear-gradient(to_right,rgb(5_11_8/0.92)_0%,rgb(5_11_8/0.6)_38%,transparent_66%)]" />
@@ -87,7 +95,8 @@ const STEP_CAPTION = ['grow', 'build', 'run', null]
 
 /* 2. The model: grow, build, run, offer, each with its own view of the valley. */
 function Model() {
-  const c = home.model
+  const c = useHome().model
+  const valleyCopy = useValley()
   return (
     <section id="model" aria-labelledby="model-title">
       <div data-stage="1" className="relative flex min-h-[100svh] items-center">
@@ -137,8 +146,13 @@ function Valley() {
 
 /* 3. Kaimur Farms: each farm gets a whole screen of its own ground. */
 function Farm() {
-  const c = home.farm
-  const scenes = c.scenes.map((f) => ({ ...f, film: greens.kaimurFarms.farms.find((x) => x.film && x.title.endsWith(f.name))?.film }))
+  const c = useHome().farm
+  const locale = useLocale()
+  const filmFor = (name) => {
+    const film = greens.kaimurFarms.farms.find((x) => x.film && x.title.endsWith(name))?.film
+    return film && locale === 'hi' && hi.films[name] ? { ...film, ...hi.films[name] } : film
+  }
+  const scenes = c.scenes.map((f) => ({ ...f, film: filmFor(f.name) }))
   return (
     <section aria-labelledby="farm-title" className="on-dark relative bg-paper text-bone">
       <div className="band shell">
@@ -190,7 +204,7 @@ function Farm() {
 
 /* 4. From the farm: the first product under our own name. */
 function Rice() {
-  const c = home.rice
+  const c = useHome().rice
   return (
     <section aria-labelledby="rice-title" className="band relative bg-paper-2">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
@@ -222,7 +236,6 @@ function Rice() {
 }
 
 /* 5. KVI Tech: tested on our ground first. */
-const FARM_UNITS = ['Field', 'Orchard', 'Shed', 'Pond']
 
 function ShowcaseCard({ p }) {
   const shot = SCREENS[p.screens[0].key]
@@ -238,12 +251,14 @@ function ShowcaseCard({ p }) {
 }
 
 function Tech() {
-  const c = home.tech
+  const c = useHome().tech
   const f = c.featured
+  const locale = useLocale()
   const byId = (id) => allProducts.find((p) => p.id === id)
   // Each product's one-line promise, from its own file in data/products/.
-  const showcase = c.showcase.map((id) => ({ ...byId(id), line: byId(id).promise })).filter((p) => p.listed && p.screens)
-  const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: byId(x.id).promise })).filter((p) => p.listed)
+  const promise = (id) => (locale === 'hi' && hiProducts[id]?.promise) || byId(id).promise
+  const showcase = c.showcase.map((id) => ({ ...byId(id), line: promise(id) })).filter((p) => p.listed && p.screens)
+  const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: promise(x.id) })).filter((p) => p.listed)
   return (
     <section aria-labelledby="tech-title" className="band overflow-hidden">
       <div className="shell">
@@ -261,7 +276,7 @@ function Tech() {
             <h3 className="h2 mt-4">{f.title}</h3>
             <p className="mt-5 max-w-[52ch] text-bone/90">{f.body}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href={agriProduct.url} external variant="light" aria-label={`${f.visit} (opens the FarmGrid website)`}>
+              <Button href={agriProduct.url} external variant="light" aria-label={f.visitLabel}>
                 {f.visit} <span aria-hidden="true" className="ml-1.5">→</span>
               </Button>
               <TextLink to={f.details.to} arrow>{f.details.label}</TextLink>
@@ -269,15 +284,15 @@ function Tech() {
           </div>
           <div aria-hidden="true" className="lg:col-span-5 lg:col-start-8">
             <div className="grid grid-cols-2 gap-2.5">
-              {FARM_UNITS.map((u) => (
+              {f.units.map((u) => (
                 <span key={u} className="rounded-lg bg-field-2 px-3 py-5 text-center text-sm font-medium text-bone">{u}</span>
               ))}
             </div>
-            <div className="mt-2.5 rounded-lg bg-harvest-light py-3 text-center text-sm font-semibold text-night">One farm view</div>
+            <div className="mt-2.5 rounded-lg bg-harvest-light py-3 text-center text-sm font-semibold text-night">{f.oneView}</div>
           </div>
         </Reveal>
 
-        <p className="eyebrow mt-14">The same approach, on other businesses</p>
+        <p className="eyebrow mt-14">{c.others}</p>
         <ul className="deck mt-5">
           {showcase.map((p) => (
             <li key={p.id}><ShowcaseCard p={p} /></li>
@@ -313,8 +328,12 @@ function Tech() {
 const VERTICAL_INK = { greens: 'text-leaf-ink', infra: 'text-clay-ink', tech: 'text-sky-ink' }
 
 function Work() {
-  const c = home.work
-  const rows = c.slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
+  const c = useHome().work
+  const locale = useLocale()
+  const rows = c.slugs
+    .map((s) => projects.find((p) => p.slug === s))
+    .filter(Boolean)
+    .map((p) => (locale === 'hi' && hi.projectTitles[p.slug] ? { ...p, title: hi.projectTitles[p.slug] } : p))
   return (
     <section aria-labelledby="work-title" className="band bg-paper-2">
       <div className="shell grid gap-10 lg:grid-cols-12">
@@ -345,7 +364,7 @@ function Work() {
 
 /* 7. Closing call to action. */
 function Closing() {
-  const c = home.closing
+  const c = useHome().closing
   return (
     <section aria-labelledby="closing-title" className="band bg-harvest text-night">
       <div className="shell">
@@ -363,9 +382,11 @@ function Closing() {
 }
 
 export default function Home() {
+  const locale = useLocale()
+  const seo = useT(seoEn.home, seoHi.home, 'seo.home')
   useDocumentMeta({
-    ...seo.home,
-    jsonLd: websiteLd(),
+    ...seo,
+    jsonLd: websiteLd(LANG[locale]),
   })
   return (
     <>

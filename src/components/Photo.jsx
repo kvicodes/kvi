@@ -2,6 +2,8 @@ import Img from './Img.jsx'
 import { media, video } from '../data/media.js'
 import { useEffect, useRef, useState } from 'react'
 import useReducedMotion from '../lib/useReducedMotion.js'
+import { useLocale } from '../lib/locale.js'
+import { mediaAlt } from '../i18n/hi/media.js'
 
 // Files that exist at build time. A slot with none falls back to its plate.
 const files = import.meta.glob('../assets/photos/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -69,7 +71,9 @@ function Plate({ variant, alt }) {
 
 /** A slot from data/media.js: the photograph if present, otherwise its plate. */
 export default function Photo({ slot, sizes = '100vw', className = '', eager = false }) {
-  const item = media.find((m) => m.slot === slot)
+  const found = media.find((m) => m.slot === slot)
+  const locale = useLocale()
+  const item = locale === 'hi' && mediaAlt[slot] ? { ...found, alt: mediaAlt[slot] } : found
   const small = fileFor(slot, 960)
   const large = fileFor(slot, 1920)
 

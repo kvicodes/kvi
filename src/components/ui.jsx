@@ -1,6 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link.jsx'
 import useReveal from '../lib/useReveal.js'
-import { statuses } from '../data/projects.js'
+import { statuses as statusesEn } from '../data/projects.js'
+import { statuses as statusesHi } from '../i18n/hi/ui.js'
+import { useLocale } from '../lib/locale.js'
 
 /**
  * Pill button, as a router link (`to`), an anchor (`href`) or a <button>.
@@ -76,6 +78,7 @@ const STATUS_STYLE = {
 }
 
 export function StatusLabel({ status, className = '' }) {
+  const statuses = useLocale() === 'hi' ? statusesHi : statusesEn
   return (
     <span className={`inline-block rounded-full px-3 py-1 text-sm font-medium ${STATUS_STYLE[status]} ${className}`}>
       {statuses[status].label}

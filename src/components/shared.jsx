@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link } from './Link.jsx'
+import * as hiP from '../i18n/hi/products.js'
+import { ui as uiHi } from '../i18n/hi/ui.js'
+import { useLocale, useT } from '../lib/locale.js'
 import { Button, Eyebrow, StatusLabel, TextLink, VerticalMark } from './ui.jsx'
 import VerticalLogo from './VerticalLogo.jsx'
 import {
@@ -10,7 +13,7 @@ import {
   partnerships,
   productPath,
   statuses,
-  ui,
+  ui as uiEn,
   verticalById,
   whatsappUrl,
 } from '../data/content.js'
@@ -109,10 +112,20 @@ export function Surfaces({ items }) {
 }
 
 /** Products beyond the farm, as a ruled table: it is reference information. */
+const portfolioEn = {
+  website: (p) => `${p.name} website`,
+  development: 'In development',
+  notPublic: 'Site not currently public',
+}
+
 export function Portfolio() {
+  const locale = useLocale()
+  const c = useT(portfolioEn, hiP.portfolio, 'portfolio')
+  const ui = useT(uiEn, uiHi, 'ui')
+  const list = locale === 'hi' ? adjacentProducts.map((p) => ({ ...p, ...hiP.products[p.id] })) : adjacentProducts
   return (
     <ul className="ruled">
-      {adjacentProducts.map((p) => (
+      {list.map((p) => (
         <li key={p.id} className="grid gap-x-6 gap-y-1 py-5 lg:grid-cols-12 lg:items-baseline">
           <div className="h3 lg:col-span-3">
             {hasPage(p) ? <Link to={productPath(p)} className="underline-offset-4 hover:underline">{p.name}</Link> : p.name}
@@ -121,9 +134,9 @@ export function Portfolio() {
           <p className="text-base lg:col-span-4">{p.summary}</p>
           <p className="small mt-1 lg:col-span-2 lg:mt-0 lg:text-right">
             {p.listed ? (
-              <a href={p.url} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center" aria-label={`${p.name} website`}>{ui.visitWebsite}</a>
+              <a href={p.url} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center" aria-label={c.website(p)}>{ui.visitWebsite}</a>
             ) : (
-              <span className="text-muted">{p.status === 'development' ? 'In development' : 'Site not currently public'}</span>
+              <span className="text-muted">{p.status === 'development' ? c.development : c.notPublic}</span>
             )}
           </p>
         </li>
@@ -146,7 +159,7 @@ export function Partnerships() {
           </div>
           <p className="small mt-6 flex flex-wrap items-center gap-x-4 text-muted">
             <a href={`tel:${company.phoneE164}`} className="tlink inline-flex min-h-[44px] items-center font-normal">{company.phone}</a>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center font-normal">{ui.whatsapp}</a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className="tlink inline-flex min-h-[44px] items-center font-normal">{uiEn.whatsapp}</a>
           </p>
         </div>
         <ul className="ruled lg:col-span-5 lg:col-start-8 lg:mt-2">
