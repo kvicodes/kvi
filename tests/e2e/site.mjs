@@ -392,6 +392,25 @@ async function productChecks(browser) {
   await ctx.close()
 }
 
+// Home "What brings you here?": four links to the right places.
+async function audienceChecks(browser) {
+  const want = ['/products/farmgrid', '/products', '/greens/mokari-gobindbhog-rice', '/contact?enquiry=general#enquiry']
+  const bad = []
+  for (const vp of ['desktop', 'mobile']) {
+    const ctx = await newContext(browser, VIEWPORTS[vp])
+    const page = await ctx.newPage()
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    const nav = page.getByRole('navigation', { name: 'What brings you here?' })
+    const hrefs = await nav.locator('a.audience-link').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+    if (hrefs.join(' ') !== want.join(' ')) bad.push(`${vp} links ${hrefs.join(' ')}`)
+    const boxes = await nav.locator('li').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => Math.round(r.top)))
+    const rows = new Set(boxes).size
+    if ((vp === 'desktop' && rows !== 1) || (vp === 'mobile' && rows !== 2)) bad.push(`${vp} ${rows} rows`)
+    await ctx.close()
+  }
+  check(bad.length === 0, 'home "What brings you here?" links farm, business, produce and work-with-us; one row on desktop, two on phones', `audience: ${bad.join('; ')}`)
+}
+
 // Rice: the pack chosen goes into the WhatsApp pre-order message.
 async function riceChecks(browser) {
   const ctx = await newContext(browser, VIEWPORTS.mobile)
@@ -483,6 +502,7 @@ try {
   await mobileNavChecks(browser)
   await productChecks(browser)
   await riceChecks(browser)
+  await audienceChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

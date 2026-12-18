@@ -32,6 +32,27 @@ function KaimurNow() {
   )
 }
 
+/* "What brings you here?": four ways in, one row on desktop, 2 x 2 on phones. */
+function Audience() {
+  const c = home.audience
+  return (
+    <nav aria-labelledby="audience-title" className="shell relative pb-6">
+      <p id="audience-title" className="eyebrow">{c.title}</p>
+      <ul className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        {c.options.map((o) => (
+          <li key={o.label} className="audience-tile">
+            <Link to={o.to} className="audience-link">
+              <span className="block font-medium text-ink">{o.label}<span aria-hidden="true" className="arrow ml-1.5">→</span></span>
+              <span className="small mt-0.5 block text-muted">{o.note}</span>
+            </Link>
+            {o.also && <Link to={o.also.to} className="audience-also">{o.also.label}</Link>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
 /* 1. Hero: the valley itself. */
 function Hero() {
   const c = home.hero
@@ -49,6 +70,7 @@ function Hero() {
           <Button href={c.secondary.href} external variant="secondary-light">{c.secondary.label}</Button>
         </div>
       </div>
+      <Audience />
       <div className="shell relative flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pb-7">
         <KaimurNow />
         <p className="ground-note small hidden text-muted md:block">{valleyCopy.caption.ground}</p>

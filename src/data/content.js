@@ -16,6 +16,7 @@
 // ---------------------------------------------------------------------------
 
 import { company, whatsappUrl } from './company.js'
+import { contactPath } from './contact.js'
 import { farmPhotos, dhangarhaPhotos } from './farmPhotos.js'
 import { farmViews } from './valley.js'
 import dhangarhaFilm from '../assets/video/dhangarha-tilling.mp4'
@@ -85,6 +86,16 @@ export const partnerships = {
 /* ---------------------------------------------------------------- Home */
 
 export const home = {
+  // "What brings you here?": one link per kind of visitor, at the foot of the hero.
+  audience: {
+    title: 'What brings you here?',
+    options: [
+      { label: 'I run a farm', note: 'FarmGrid', to: '/products/farmgrid', also: { label: 'or partner with KVI Greens', to: contactPath('agri-partnership') } },
+      { label: 'I run a business', note: 'Our software', to: '/products' },
+      { label: 'I want to buy produce', note: 'Mokari Gobindbhog Rice', to: '/greens/mokari-gobindbhog-rice' },
+      { label: 'I want to work with KVI', note: 'Partner or get in touch', to: contactPath('general') },
+    ],
+  },
   hero: {
     eyebrow: 'A farm company · Kaimur, India',
     titleLines: ['It starts', 'on the farm.'],

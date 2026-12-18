@@ -327,6 +327,34 @@
 .valley-flat.is-on {
   opacity: 0.45;
 }
+/* Home "What brings you here?" tiles: solid, bordered, no blur. */
+.audience-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 14px;
+  background: rgb(var(--paper) / 0.92);
+}
+.audience-link {
+  display: block;
+  min-height: 44px;
+  flex: 1;
+  padding: 0.8rem 1rem 0.75rem;
+  border-radius: 14px;
+}
+.audience-link:hover span:first-child {
+  color: rgb(var(--forest));
+}
+.audience-also {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin: -0.5rem 1rem 0.1rem;
+  font-size: 14px;
+  color: rgb(var(--ink));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 /* Pack size choice (RicePreorder): a real radio, drawn as a pill. */
 .pack-option {
   position: relative;
