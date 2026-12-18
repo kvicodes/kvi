@@ -17,9 +17,13 @@ function setMeta(selector, attr, value) {
 
 /**
  * Per-route document metadata without a helmet dependency. Takes an entry from
- * data/seo.js, or the same shape. `jsonLd` adds page-level structured data.
+ * data/seo.js, or the same shape. `jsonLd` adds page-level structured data
+ * (one object or an array); `image` is the page's preview image path.
+ *
+ * Prerendered pages already carry their own JSON-LD (data-page). It is removed
+ * here and written again, so a page never holds it twice.
  */
-export default function useDocumentMeta({ title, description, path, robots, jsonLd } = {}) {
+export default function useDocumentMeta({ title, description, path, robots, jsonLd, image } = {}) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : null
 
   useEffect(() => {
@@ -33,6 +37,9 @@ export default function useDocumentMeta({ title, description, path, robots, json
     setMeta('meta[name="twitter:title"]', 'content', full)
     setMeta('meta[name="twitter:description"]', 'content', desc)
     setMeta('meta[name="robots"]', 'content', robots || 'index, follow')
+    const img = `${company.domain}${image || '/og.png'}`
+    setMeta('meta[property="og:image"]', 'content', img)
+    setMeta('meta[name="twitter:image"]', 'content', img)
 
     if (path) {
       const url = `${company.domain}${path}`
@@ -46,6 +53,7 @@ export default function useDocumentMeta({ title, description, path, robots, json
       canonical.setAttribute('href', url)
     }
 
+    document.head.querySelectorAll('script[data-page]').forEach((n) => n.remove())
     if (ld) {
       const node = document.createElement('script')
       node.type = 'application/ld+json'
@@ -54,5 +62,5 @@ export default function useDocumentMeta({ title, description, path, robots, json
       document.head.appendChild(node)
       return () => node.remove()
     }
-  }, [title, description, path, robots, ld])
+  }, [title, description, path, robots, ld, image])
 }

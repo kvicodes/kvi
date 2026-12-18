@@ -4,8 +4,9 @@ import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
 import { PageHero, Surfaces } from '../components/shared.jsx'
 import ProductScreens from '../components/ProductScreens.jsx'
-import { company, contactPath, productBySlug, productPage, productPath, scenes } from '../data/content.js'
+import { contactPath, productBySlug, productPage, productPath, scenes } from '../data/content.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
+import { softwareLd } from '../lib/structuredData.js'
 import billgridDesktopIcon from '../assets/billgrid-desktop-icon.png'
 
 const DESKTOP_ICONS = { billgrid: billgridDesktopIcon }
@@ -84,15 +85,8 @@ function ProductView({ product: p }) {
     title: `${p.name}: ${p.category}`,
     description: p.summary,
     path: productPath(p),
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: p.name,
-      applicationCategory: 'BusinessApplication',
-      description: p.summary,
-      url: p.url,
-      publisher: { '@type': 'Organization', name: company.legalName },
-    },
+    image: `/og/${p.id}.jpg`,
+    jsonLd: softwareLd(p, productPath(p)),
   })
 
   return (

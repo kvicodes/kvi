@@ -15,6 +15,9 @@ export const company = {
   positioning: 'A farm company from Kaimur, India',
   summary:
     'KVI is a farm company from Kaimur. We grow, build what the farm needs, and write the software that runs it.',
+  // The one place the email address is set. Everything (pages, structured
+  // data, the no-JavaScript notice in index.html) reads it from here. To move
+  // to a domain address such as hello@kvinnovations.in, change it here only.
   email: 'kaimurvalleyinnovations@gmail.com',
   phone: '+91 87559 48184',
   phoneE164: '+918755948184',
@@ -22,6 +25,11 @@ export const company = {
   // Identity is the place, Kaimur, never the state.
   region: 'India',
   domain: 'https://kvinnovations.in',
+  // Social accounts, as supplied by KVI.
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/kvinnovations' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@kvinnovations' },
+  ],
 }
 
 export const whatsappUrl = `https://wa.me/${company.phoneE164.replace('+', '')}`

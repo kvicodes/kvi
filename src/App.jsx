@@ -12,6 +12,7 @@ const Products = lazy(() => import('./pages/Products.jsx'))
 const Product = lazy(() => import('./pages/Product.jsx'))
 const Innovation = lazy(() => import('./pages/Innovation.jsx'))
 const Insights = lazy(() => import('./pages/Insights.jsx'))
+const Article = lazy(() => import('./pages/Article.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Credits = lazy(() => import('./pages/Credits.jsx'))
 const Legal = lazy(() => import('./pages/Legal.jsx'))
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/products/:slug" element={<Product />} />
           <Route path="/innovation" element={<Innovation />} />
           <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:slug" element={<Article />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/credits" element={<Credits />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />

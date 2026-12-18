@@ -583,6 +583,10 @@ export const insightsPage = {
   lead: 'Articles and updates from the KVI farm.',
   empty: 'No articles yet. For current work, see',
   emptyLink: 'projects and initiatives',
+  filter: 'Filter articles by topic',
+  all: 'All',
+  hindi: 'हिंदी',
+  back: 'All articles',
 }
 
 /* ---------------------------------------------------------------- Contact */

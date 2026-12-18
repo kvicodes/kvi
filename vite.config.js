@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { company } from './src/data/company.js'
+import { organizationLd } from './src/lib/structuredData.js'
 
 // https://vite.dev/config/
 //
@@ -20,8 +22,18 @@ const preloadFonts = () => ({
   },
 })
 
+// Fills index.html from the data files, so the email and the site-wide
+// structured data are set in one place (src/data/company.js).
+const fillHtml = () => ({
+  name: 'kvi-fill-html',
+  transformIndexHtml: (html) =>
+    html
+      .replace('<!--kvi:organization-ld-->', `<script type="application/ld+json">${JSON.stringify(organizationLd())}</script>`)
+      .replaceAll('<!--kvi:email-->', company.email),
+})
+
 export default defineConfig({
-  plugins: [react(), preloadFonts()],
+  plugins: [react(), preloadFonts(), fillHtml()],
   base: '/',
   build: {
     target: 'es2020',

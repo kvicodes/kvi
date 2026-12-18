@@ -84,7 +84,7 @@ export const seo = {
   insights: {
     path: '/insights',
     title: 'Insights',
-    description: 'Articles and updates from the KVI farm in Kaimur, India.',
+    description: 'Articles and updates from KVI in Kaimur, India: farming, software and farm infrastructure.',
     robots: 'noindex, follow',
   },
 }

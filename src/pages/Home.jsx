@@ -12,6 +12,7 @@ import ValleyStage from '../components/valley/ValleyStage.jsx'
 import YearPanel from '../components/valley/YearPanel.jsx'
 import { kaimurMonth, kaimurTime, sunAltitude } from '../lib/kaimurSun.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
+import { websiteLd } from '../lib/structuredData.js'
 
 /** Kaimur's clock and whether its sun is up. Worked out in the browser; nothing is fetched. */
 function KaimurNow() {
@@ -343,12 +344,7 @@ function Closing() {
 export default function Home() {
   useDocumentMeta({
     ...seo.home,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: company.name,
-      url: `${company.domain}/`,
-    },
+    jsonLd: websiteLd(),
   })
   return (
     <>

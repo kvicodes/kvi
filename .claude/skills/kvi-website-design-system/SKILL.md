@@ -27,10 +27,10 @@ Pages are thin: `PageHero`, then bands (`.band`, `.band-sm`) inside `.shell`. Pu
 Semantic landmarks, one h1 per page, visible focus, keyboard-operable menus (Escape closes), 44 px touch targets, alt text on images, labelled form fields, `prefers-reduced-motion` honoured, WCAG 2.2 AA contrast. Closed menus must not hold focusable content.
 
 ## SEO
-Every route has an entry in `src/data/seo.js` (unique title, description, canonical) and a line in `public/sitemap.xml`. `scripts/prerender-meta.mjs` writes static metadata at build. Structured data only for facts the site already states. New product pages are picked up from `products.js`.
+Every route has an entry in `src/data/seo.js` (unique title, description, canonical) and is listed in `pages` in `scripts/prerender-meta.mjs`, which writes each page's static metadata and JSON-LD and generates `sitemap.xml` at build. Site-wide JSON-LD (one Organization + LocalBusiness node) comes from `src/lib/structuredData.js`; the email is set only in `src/data/company.js`. Structured data only for facts the site already states. New product pages and articles are picked up from their data files.
 
 ## Adding things
-- Page: component in `src/pages`, route in `src/App.jsx`, `seo.js`, sitemap, `ROUTES` in the tests, nav if primary.
+- Page: component in `src/pages`, route in `src/App.jsx`, `seo.js` (the sitemap follows), `ROUTES` in the tests, nav if primary.
 - Product: entry in `products.js`; only add a `url` and `listed: true` once verified.
 - Dependencies: none for decoration. No UI kit, no animation library.
 

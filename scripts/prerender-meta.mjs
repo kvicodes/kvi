@@ -3,9 +3,13 @@
 // Post-build step. The site is a single-page app, so one index.html serves every
 // route. Crawlers and link previews that do not run JavaScript would all see the
 // homepage's title. This writes dist/<route>/index.html for each known route with
-// that route's title, description, canonical URL and Open Graph tags. nginx
-// serves these through `try_files $uri/index.html`. dist/index.html stays as it is: it
-// is also the fallback for unknown paths, so it carries no canonical URL.
+// that route's title, description, canonical URL, Open Graph tags and its own
+// JSON-LD. nginx serves these through `try_files $uri/index.html`.
+// dist/index.html stays as it is: it is also the fallback for unknown paths, so
+// it carries no canonical URL.
+//
+// It also writes dist/sitemap.xml from the same list (indexable pages only),
+// so a new page, product or article is in the sitemap without a second edit.
 // ---------------------------------------------------------------------------
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -14,13 +18,34 @@ import { fileURLToPath } from 'node:url'
 import { company } from '../src/data/company.js'
 import { fullTitle, seo } from '../src/data/seo.js'
 import { productPath, products } from '../src/data/products.js'
+import { articlePath, articles } from '../src/data/insights.js'
+import { articleLd, softwareLd, websiteLd } from '../src/lib/structuredData.js'
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '../dist')
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
-const pages = [
-  ...Object.values(seo).filter((p) => p.path !== '/'),
-  ...products.map((p) => ({ path: productPath(p), title: `${p.name}: ${p.category}`, description: p.summary })),
+// Sitemap priority by path; anything unlisted gets 0.5.
+const PRIORITY = { '/': '1.0', '/greens': '0.9', '/tech': '0.9', '/infra': '0.9', '/about': '0.8', '/projects': '0.8', '/greens/mokari-gobindbhog-rice': '0.8' }
+
+export const pages = [
+  { ...seo.home, jsonLd: websiteLd() },
+  ...Object.values(seo)
+    .filter((p) => p.path !== '/')
+    .map((p) => (p.path === '/insights' && articles.length ? { ...p, robots: 'index, follow' } : p)),
+  ...products.map((p) => ({
+    path: productPath(p),
+    title: `${p.name}: ${p.category}`,
+    description: p.summary,
+    image: `/og/${p.id}.jpg`,
+    jsonLd: softwareLd(p, productPath(p)),
+  })),
+  ...articles.map((a) => ({
+    path: articlePath(a),
+    title: a.title,
+    description: a.excerpt,
+    image: a.image || undefined,
+    jsonLd: articleLd(a, articlePath(a)),
+  })),
 ]
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8')
@@ -28,22 +53,39 @@ const template = await readFile(join(DIST, 'index.html'), 'utf8')
 const metaContent = (html, attr, name, value) =>
   html.replace(new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`), `$1${esc(value)}$2`)
 
+const ldTag = (ld) =>
+  [].concat(ld || []).map((x) => `<script type="application/ld+json" data-page="true">${JSON.stringify(x).replaceAll('<', '\\u003c')}</script>`).join('\n    ')
+
+let written = 0
 for (const page of pages) {
+  if (page.path === '/') continue
   const title = fullTitle(page.title)
   const url = `${company.domain}${page.path}`
+  const image = `${company.domain}${page.image || '/og.png'}`
   let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`).replace(/\s*<link[^>]*data-home-only[^>]*>/g, '')
   html = metaContent(html, 'name', 'description', page.description)
   html = metaContent(html, 'property', 'og:title', title)
   html = metaContent(html, 'property', 'og:description', page.description)
   html = metaContent(html, 'name', 'twitter:title', title)
   html = metaContent(html, 'name', 'twitter:description', page.description)
+  html = metaContent(html, 'property', 'og:image', image)
+  html = metaContent(html, 'name', 'twitter:image', image)
   html = html.replace(
     '</head>',
-    `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta name="robots" content="${page.robots || 'index, follow'}" />\n  </head>`,
+    `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta name="robots" content="${page.robots || 'index, follow'}" />\n    ${ldTag(page.jsonLd)}\n  </head>`,
   )
   const dir = join(DIST, page.path.slice(1))
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, 'index.html'), html)
+  written++
 }
 
-console.log(`prerender-meta: wrote ${pages.length} route files`)
+const indexable = pages.filter((p) => !(p.robots || '').includes('noindex'))
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexable.map((p) => `  <url><loc>${company.domain}${p.path}</loc><priority>${PRIORITY[p.path] || '0.5'}</priority></url>`).join('\n')}
+</urlset>
+`
+await writeFile(join(DIST, 'sitemap.xml'), sitemap)
+
+console.log(`prerender-meta: wrote ${written} route files and a sitemap of ${indexable.length} pages`)

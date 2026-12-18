@@ -15,6 +15,9 @@
 import { spawn } from 'node:child_process'
 import { chromium } from 'playwright'
 import { allProducts } from '../../src/data/products.js'
+import { company } from '../../src/data/company.js'
+
+const SOCIAL = company.social.map((x) => x.href)
 
 const PREVIEW_PORT = 4317
 let BASE = process.env.BASE_URL
@@ -169,7 +172,7 @@ async function routeChecks(browser) {
   ok(`${internal.size} distinct internal link targets resolve to known routes`)
   const missing = LIVE_PRODUCT_LINKS.filter((u) => !external.has(u))
   check(missing.length === 0, `all ${LIVE_PRODUCT_LINKS.length} live product sites are linked (hrefs only, not fetched)`, `missing product links: ${missing.join(', ')}`)
-  const unexpected = [...external].filter((u) => !LIVE_PRODUCT_LINKS.includes(u) && !u.startsWith('https://wa.me/') && !CREDIT_LINK.test(u))
+  const unexpected = [...external].filter((u) => !LIVE_PRODUCT_LINKS.includes(u) && !u.startsWith('https://wa.me/') && !CREDIT_LINK.test(u) && !SOCIAL.includes(u))
   check(unexpected.length === 0, 'no other external links', `unexpected external links: ${unexpected.join(', ')}`)
 }
 
@@ -365,6 +368,40 @@ async function contactChecks(browser, vp) {
   await ctx.close()
 }
 
+// What crawlers see without JavaScript: the prerendered HTML of each route.
+async function staticChecks() {
+  const seen = { title: new Map(), description: new Map() }
+  for (const route of ROUTES) {
+    const html = await (await fetch(BASE + route)).text()
+    const title = html.match(/<title>(.*?)<\/title>/s)?.[1]
+    const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1]
+    for (const [k, v] of [['title', title], ['description', description]]) {
+      if (!v) fail(`static ${route} has no ${k}`)
+      else if (seen[k].has(v)) fail(`static ${route} repeats the ${k} of ${seen[k].get(v)}`)
+      else seen[k].set(v, route)
+    }
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map((m) => m[1])
+    let parsed = []
+    try {
+      parsed = blocks.map((b) => JSON.parse(b))
+    } catch (e) {
+      fail(`static ${route} has JSON-LD that does not parse: ${e.message}`)
+    }
+    const orgs = parsed.filter((x) => [].concat(x['@type']).includes('Organization'))
+    if (orgs.length !== 1) fail(`static ${route} has ${orgs.length} Organization JSON-LD nodes`)
+    if (/^\/products\/./.test(route) && !parsed.some((x) => x['@type'] === 'SoftwareApplication')) fail(`static ${route} lacks SoftwareApplication JSON-LD`)
+    if (!html.includes('kaimurvalleyinnovations@gmail.com') && !/<!--kvi:email-->/.test(html)) fail(`static ${route} lost the contact email`)
+    if (html.includes('<!--kvi:')) fail(`static ${route} has an unfilled template marker`)
+  }
+  check(true, `${ROUTES.length} prerendered routes have unique titles and descriptions, valid JSON-LD and one Organization node`)
+  const sitemap = await (await fetch(BASE + '/sitemap.xml')).text()
+  const locs = [...sitemap.matchAll(/<loc>https:\/\/kvinnovations\.in([^<]*)<\/loc>/g)].map((m) => m[1])
+  const indexable = ROUTES.filter((r) => !['/insights', '/credits'].includes(r))
+  const missing = indexable.filter((r) => !locs.includes(r))
+  const extra = locs.filter((l) => ['/insights', '/credits'].includes(l))
+  check(missing.length === 0 && extra.length === 0, `sitemap lists all ${indexable.length} indexable routes and no noindex page`, `sitemap missing ${missing.join(', ')}; noindex listed ${extra.join(', ')}`)
+}
+
 async function mobileNavChecks(browser) {
   const ctx = await newContext(browser, VIEWPORTS.mobile)
   const page = await ctx.newPage()
@@ -400,6 +437,7 @@ try {
   await contactChecks(browser, 'desktop')
   await contactChecks(browser, 'mobile')
   await mobileNavChecks(browser)
+  await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))
   check(

@@ -68,6 +68,9 @@ export default function Footer() {
               <li><a href={`mailto:${company.email}`} className={`break-words ${LINK} [overflow-wrap:anywhere] xl:[overflow-wrap:normal]`}>{company.email}</a></li>
               <li><a href={`tel:${company.phoneE164}`} className={LINK}>{company.phone}</a></li>
               <li><a href={whatsappUrl} target="_blank" rel="noreferrer noopener" className={LINK}>{ui.whatsapp}</a></li>
+              {company.social.map((s) => (
+                <li key={s.href}><a href={s.href} target="_blank" rel="noreferrer noopener me" className={LINK}>{s.label}</a></li>
+              ))}
             </ul>
           </div>
         </div>
