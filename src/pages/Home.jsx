@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FarmPin from '../components/FarmPin.jsx'
 import PouchMock from '../components/PouchMock.jsx'
+import RicePreorder from '../components/RicePreorder.jsx'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
 import { agriProduct, allProducts, company, greens, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
@@ -162,7 +163,6 @@ function Farm() {
 /* 4. From the farm: the first product under our own name. */
 function Rice() {
   const c = home.rice
-  const message = `${whatsappUrl}?text=${encodeURIComponent(c.cta.message)}`
   return (
     <section aria-labelledby="rice-title" className="band relative bg-paper-2">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
@@ -185,15 +185,8 @@ function Rice() {
           <p className="inline-block rounded-full bg-harvest-tint px-3.5 py-1.5 text-sm font-medium text-gold-light">{c.chip}</p>
           <h2 id="rice-title" className="h2 mt-5">{c.title}</h2>
           <p className="lead mt-5 max-w-[40ch]">{c.body}</p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {c.chips.map((x) => (
-              <li key={x} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-medium text-ink">{x}</li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href={message} external>{c.cta.label}</Button>
-            <TextLink to={c.more.to} arrow>{c.more.label}</TextLink>
-          </div>
+          <RicePreorder className="mt-7" />
+          <p className="mt-6"><TextLink to={c.more.to} arrow>{c.more.label}</TextLink></p>
         </Reveal>
       </div>
     </section>

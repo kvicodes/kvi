@@ -1,3 +1,5 @@
+import { riceLd } from '../lib/structuredData.js'
+
 // Per-page metadata. Used at runtime by useDocumentMeta and at build time by
 // scripts/prerender-meta.mjs, so crawlers that do not run JavaScript see the
 // same title, description and canonical URL as everyone else.
@@ -26,6 +28,7 @@ export const seo = {
     title: 'Mokari Gobindbhog Rice from KVI Greens',
     description:
       'Mokari Gobindbhog Rice is a short-grain aromatic rice from KVI Greens, grown in Mokari, Kaimur, India. In pre-launch, with 500 g and 1 kg packs planned.',
+    jsonLd: riceLd(),
   },
   tech: {
     path: '/tech',

@@ -327,6 +327,36 @@
 .valley-flat.is-on {
   opacity: 0.45;
 }
+/* Pack size choice (RicePreorder): a real radio, drawn as a pill. */
+.pack-option {
+  position: relative;
+  display: inline-flex;
+}
+.pack-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pack-option span {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line-strong));
+  padding: 0 1.1rem;
+  font-weight: 500;
+  color: rgb(var(--ink));
+}
+.pack-option input:checked + span {
+  border-color: rgb(var(--forest));
+  background: rgb(var(--forest));
+  color: rgb(var(--night));
+}
+.pack-option input:focus-visible + span {
+  outline: 2px solid rgb(var(--forest));
+  outline-offset: 3px;
+}
 /* <picture> (AVIF with WebP fallback, see Img.jsx) must not change layout. */
 picture {
   display: contents;

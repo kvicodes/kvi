@@ -392,6 +392,26 @@ async function productChecks(browser) {
   await ctx.close()
 }
 
+// Rice: the pack chosen goes into the WhatsApp pre-order message.
+async function riceChecks(browser) {
+  const ctx = await newContext(browser, VIEWPORTS.mobile)
+  const page = await ctx.newPage()
+  const bad = []
+  for (const path of ['/greens/mokari-gobindbhog-rice', '/']) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' })
+    const msg = async () => new URL(await page.getByRole('link', { name: /Pre-order the .* pack on WhatsApp/ }).first().getAttribute('href'))
+    const first = await msg()
+    await page.getByLabel('500 g').first().check()
+    const second = await msg()
+    if (first.origin + first.pathname !== 'https://wa.me/918755948184') bad.push(`${path} number ${first}`)
+    if (!/1 kg pack/.test(first.searchParams.get('text')) || !/500 g pack/.test(second.searchParams.get('text'))) bad.push(`${path} message ${first.searchParams.get('text')} -> ${second.searchParams.get('text')}`)
+  }
+  const html = await (await fetch(BASE + '/greens/mokari-gobindbhog-rice')).text()
+  if (!/"@type":"Product".*PreOrder/.test(html) || /"price"/.test(html)) bad.push('rice JSON-LD should be a Product with PreOrder offers and no price')
+  check(bad.length === 0, 'rice pre-order: pack choice goes into the WhatsApp message (home and rice page); Product JSON-LD is PreOrder with no price', `rice: ${bad.join('; ')}`)
+  await ctx.close()
+}
+
 // What crawlers see without JavaScript: the prerendered HTML of each route.
 async function staticChecks() {
   const seen = { title: new Map(), description: new Map() }
@@ -462,6 +482,7 @@ try {
   await contactChecks(browser, 'mobile')
   await mobileNavChecks(browser)
   await productChecks(browser)
+  await riceChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

@@ -3,6 +3,7 @@ import Photo from '../components/Photo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
 import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
+import RicePreorder from '../components/RicePreorder.jsx'
 import { contactPath, featuredProduct, ricePack, ricePage, scenes } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
@@ -21,10 +22,8 @@ export default function Rice() {
             <h1 className="h1 mt-6 text-balance">{featuredProduct.name}</h1>
             <p className="h3 mt-5 italic">{c.line}</p>
             <p className="lead mt-6 max-w-[42ch]">{featuredProduct.body}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button to={ENQUIRY}>{c.cta}</Button>
-              <Button to="/greens" variant="secondary">{c.back}</Button>
-            </div>
+            <RicePreorder interestTo={ENQUIRY} className="mt-9" />
+            <p className="mt-8"><TextLink to="/greens" arrow>{c.back}</TextLink></p>
           </div>
           <PhotoSlot photo={ricePack} eager captioned ratio="aspect-[814/1312]" sizes="(min-width:560px) 500px, 100vw" className="mx-auto w-full max-w-[500px] lg:col-span-6" />
         </div>

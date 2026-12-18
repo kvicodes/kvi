@@ -180,14 +180,10 @@ export const home = {
     chip: 'Pre-launch · first harvest',
     title: 'Mokari Gobindbhog Rice',
     body: 'A fragrant, short-grain aromatic rice named for Mokari village in Kaimur. The first product our farm sends out under our own name.',
-    chips: ['500 g pack', '1 kg pack', 'Grown in Mokari'],
     // The pack picture. Set to null to show the drawn pouch instead.
     image: ricePack,
     drawn: { name: 'Gobindbhog Rice', weight: 'Net weight 1 kg' },
-    cta: {
-      label: 'Register interest',
-      message: 'Hello KVI, I would like to know about Mokari Gobindbhog Rice and the first harvest.',
-    },
+    // Pack choice and pre-order: data/rice.js.
     more: { label: 'See the rice', to: '/greens/mokari-gobindbhog-rice' },
   },
   tech: {
@@ -374,7 +370,6 @@ export const greens = {
 export const ricePage = {
   eyebrow: 'KVI Greens · Pre-launch',
   line: 'The fragrance of Mokari.',
-  cta: 'Register interest',
   back: 'All of KVI Greens',
   factsTitle: 'The product',
   facts: [
