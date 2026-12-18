@@ -1,10 +1,11 @@
 import { useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
-import { PhotoBand } from '../components/Scenes.jsx'
 import { Button, Eyebrow, TextLink } from '../components/ui.jsx'
 import { PageHero, Surfaces } from '../components/shared.jsx'
 import ProductScreens from '../components/ProductScreens.jsx'
-import { contactPath, productBySlug, productPage, productPath, scenes } from '../data/content.js'
+import { contactPath, productBySlug, productPage, productPath } from '../data/content.js'
+import { statusLabels } from '../data/products.js'
+import { whatsappLink } from '../lib/whatsapp.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
 import { softwareLd } from '../lib/structuredData.js'
 import billgridDesktopIcon from '../assets/billgrid-desktop-icon.png'
@@ -80,6 +81,31 @@ function DeviceApps({ product: p }) {
   )
 }
 
+/** Shown when a product has no screens yet: a quiet frame, never an empty gallery. */
+function NoScreens({ product: p }) {
+  return (
+    <section aria-labelledby="screens-title" className="band bg-paper-2">
+      <div className="shell">
+        <h2 id="screens-title" className="h2">{productPage.noScreensTitle(p)}</h2>
+        <div className="mt-10 overflow-hidden rounded-xl border border-line bg-[#0D0D0D]">
+          <div aria-hidden="true" className="flex items-center gap-2 border-b border-line px-4 py-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="ml-3 truncate text-sm text-muted">{p.url.replace(/^https:\/\//, '').replace(/\/$/, '')}</span>
+          </div>
+          <div className="grid min-h-[260px] place-items-center px-6 py-14 text-center md:min-h-[360px]">
+            <div>
+              <p className="font-display text-[clamp(36px,6vw,72px)] leading-none text-ink">{p.name}</p>
+              <p className="mx-auto mt-5 max-w-[46ch] text-muted">{productPage.noScreens(p)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function ProductView({ product: p }) {
   useDocumentMeta({
     title: `${p.name}: ${p.category}`,
@@ -91,12 +117,29 @@ function ProductView({ product: p }) {
 
   return (
     <>
-      <PageHero eyebrow={<Eyebrow>{productPage.attribution(p)}</Eyebrow>} title={p.name} lede={p.summary} />
+      <PageHero
+        eyebrow={
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Eyebrow>{productPage.attribution(p)}</Eyebrow>
+            <span className="rounded-full border border-line-strong px-3 py-1 text-sm font-medium text-ink">{statusLabels[p.status]}</span>
+          </div>
+        }
+        title={p.name}
+        lede={p.promise}
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href={whatsappLink(p.demoMessage)} external aria-label={productPage.demoLabel(p)}>{productPage.demo}</Button>
+          <Button href={p.url} external variant="secondary" aria-label={productPage.openLabel(p)}>
+            {productPage.open(p)} <span aria-hidden="true" className="ml-1.5">↗</span>
+          </Button>
+        </div>
+        {p.pricingNote && <p className="mt-4 font-medium text-ink">{p.pricingNote}</p>}
+      </PageHero>
 
-      {p.screens ? (
+      {p.screens?.length ? (
         <ProductScreens screens={p.screens} title={productPage.screensTitle} note={p.screensNote} />
       ) : (
-        scenes[p.id] && <PhotoBand scene={scenes[p.id]} />
+        <NoScreens product={p} />
       )}
 
       {p.surfaces && (
@@ -119,17 +162,16 @@ function ProductView({ product: p }) {
               </>
             )}
             {p.connection && <p className="mt-6 text-muted">{p.connection}</p>}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={p.url} external aria-label={`${p.name} website`}>{productPage.visit(p)}</Button>
-              <Button to={contactPath('technology', { product: p.id })} variant="secondary">{productPage.ask(p)}</Button>
-              {p.deviceApps && <Button href="#devices" variant="secondary">{productPage.devicesLink}</Button>}
-              {p.desktopApp && <Button href="#desktop" variant="secondary">{productPage.windowsApp}</Button>}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <TextLink to={contactPath('technology', { product: p.id })} arrow>{productPage.ask(p)}</TextLink>
+              {p.deviceApps && <TextLink href="#devices" arrow>{productPage.devicesLink}</TextLink>}
+              {p.desktopApp && <TextLink href="#desktop" arrow>{productPage.windowsApp}</TextLink>}
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <h2 className="eyebrow">{productPage.covers}</h2>
+            <h2 className="eyebrow">{productPage.features}</h2>
             <ul className="ruled mt-3">
-              {p.modules.map((m) => <li key={m} className="py-2.5">{m}</li>)}
+              {p.features.map((m) => <li key={m} className="py-2.5">{m}</li>)}
             </ul>
             {p.scope && <p className="small mt-4 text-muted">{p.scope}</p>}
           </div>
@@ -143,6 +185,20 @@ function ProductView({ product: p }) {
                 <li key={step} className="rounded-full border border-line-strong bg-paper-2 px-3.5 py-1.5 text-base text-ink">{step}</li>
               ))}
             </ol>
+          </div>
+        )}
+
+        {p.faq?.length > 0 && (
+          <div className="shell mt-14 max-w-3xl">
+            <h2 className="h3">{productPage.faqTitle}</h2>
+            <div className="ruled mt-4">
+              {p.faq.map((f) => (
+                <details key={f.q} className="py-4">
+                  <summary className="min-h-[44px] cursor-pointer py-2 font-medium text-ink">{f.q}</summary>
+                  <p className="mt-2">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         )}
 

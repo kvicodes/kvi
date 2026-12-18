@@ -220,9 +220,9 @@ function Tech() {
   const c = home.tech
   const f = c.featured
   const byId = (id) => allProducts.find((p) => p.id === id)
-  const lines = Object.fromEntries(c.products.map((x) => [x.id, x.line]))
-  const showcase = c.showcase.map((id) => ({ ...byId(id), line: lines[id] })).filter((p) => p.listed && p.screens)
-  const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: x.line })).filter((p) => p.listed)
+  // Each product's one-line promise, from its own file in data/products/.
+  const showcase = c.showcase.map((id) => ({ ...byId(id), line: byId(id).promise })).filter((p) => p.listed && p.screens)
+  const rest = c.products.filter((x) => !c.showcase.includes(x.id)).map((x) => ({ ...byId(x.id), line: byId(x.id).promise })).filter((p) => p.listed)
   return (
     <section aria-labelledby="tech-title" className="band overflow-hidden">
       <div className="shell">

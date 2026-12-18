@@ -368,6 +368,30 @@ async function contactChecks(browser, vp) {
   await ctx.close()
 }
 
+// Product pages: demo on WhatsApp first, the product's own site second, and a
+// placeholder (never an empty gallery) when there are no screens.
+async function productChecks(browser) {
+  const ctx = await newContext(browser, VIEWPORTS.desktop)
+  const page = await ctx.newPage()
+  const bad = []
+  for (const p of allProducts.filter((x) => x.listed && x.page !== false)) {
+    await page.goto(`${BASE}/products/${p.id}`, { waitUntil: 'networkidle' })
+    const demo = page.getByRole('link', { name: new RegExp(`Book a demo of ${p.name} on WhatsApp`) })
+    const href = (await demo.count()) ? await demo.first().getAttribute('href') : ''
+    const url = href ? new URL(href) : null
+    const text = url?.searchParams.get('text') || ''
+    if (!url || url.origin + url.pathname !== 'https://wa.me/918755948184' || !text.includes(p.name)) bad.push(`${p.id} demo link ${href}`)
+    const open = page.getByRole('link', { name: new RegExp(`Open ${p.name}`) })
+    if ((await open.count()) === 0 || (await open.first().getAttribute('href')) !== p.url) bad.push(`${p.id} open link`)
+    const shots = await page.locator('#screens-title').count()
+    const imgs = await page.locator('section[aria-labelledby=screens-title] img').count()
+    if (!shots || (p.screens?.length ? imgs === 0 : imgs !== 0)) bad.push(`${p.id} screens/placeholder`)
+    if (p.features.length < 4 || p.features.length > 6) bad.push(`${p.id} has ${p.features.length} features`)
+  }
+  check(bad.length === 0, 'every product page books a demo on WhatsApp (918755948184, message names the product), opens the product, and shows screens or a placeholder', `product pages: ${bad.join('; ')}`)
+  await ctx.close()
+}
+
 // What crawlers see without JavaScript: the prerendered HTML of each route.
 async function staticChecks() {
   const seen = { title: new Map(), description: new Map() }
@@ -437,6 +461,7 @@ try {
   await contactChecks(browser, 'desktop')
   await contactChecks(browser, 'mobile')
   await mobileNavChecks(browser)
+  await productChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

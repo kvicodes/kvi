@@ -203,16 +203,9 @@ export const home = {
     },
     // Products shown with a real screen (first screen in products.js), then the rest as a list.
     showcase: ['dinegrid', 'buildgrid', 'bhattagrid', 'billgrid'],
-    // One-liners for the product grid, in this order. BuildGrid
-    // reuses its existing category line from products.js.
-    products: [
-      { id: 'dinegrid', line: 'New: restaurants, from counter billing to kitchen display and online ordering' },
-      { id: 'billgrid', line: 'Billing, accounts and GST' },
-      { id: 'campusgrid', line: 'Schools and colleges' },
-      { id: 'bhattagrid', line: 'Brick kilns, from Pathai to collection' },
-      { id: 'contractoros', line: 'Contractors' },
-      { id: 'buildgrid', line: 'Interior design & project management' },
-    ],
+    // Products in the grid, in this order. Each card shows the product's own
+    // one-line promise (data/products/<id>.js).
+    products: ['dinegrid', 'billgrid', 'campusgrid', 'bhattagrid', 'contractoros', 'buildgrid'].map((id) => ({ id })),
   },
   work: {
     title: 'Work under way.',
@@ -492,6 +485,14 @@ export const productsPage = {
 
 export const productPage = {
   attribution: (p) => `A KVI Tech product. ${p.category}.`,
+  demo: 'Book a demo on WhatsApp',
+  demoLabel: (p) => `Book a demo of ${p.name} on WhatsApp (opens WhatsApp)`,
+  open: (p) => `Open ${p.name}`,
+  openLabel: (p) => `Open ${p.name} (its own website, opens in a new tab)`,
+  features: 'Key features',
+  noScreensTitle: (p) => `${p.name} on screen.`,
+  noScreens: (p) => `Screens from ${p.name} are being prepared. Open ${p.name} to see it as it is today, or ask us for a demo.`,
+  faqTitle: 'Questions',
   builtFor: 'Built for',
   visit: (p) => `Visit ${p.name}`,
   ask: (p) => `Ask about ${p.name}`,

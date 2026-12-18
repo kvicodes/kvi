@@ -40,7 +40,7 @@ export default function Tech() {
           <div className="lg:col-span-5 lg:col-start-8">
             <h3 className="eyebrow !text-gold-light">{tech.farmgrid.coversTitle}</h3>
             <ul className="mt-4 border-t border-bone/50">
-              {agriProduct.modules.map((m) => <li key={m} className="border-b border-bone/20 py-2.5">{m}</li>)}
+              {agriProduct.features.map((m) => <li key={m} className="border-b border-bone/20 py-2.5">{m}</li>)}
             </ul>
           </div>
         </div>
