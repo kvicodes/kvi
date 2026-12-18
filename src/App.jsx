@@ -1,24 +1,28 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import SiteLayout from './layouts/SiteLayout.jsx'
 import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
-import Greens from './pages/Greens.jsx'
-import Rice from './pages/Rice.jsx'
-import Tech from './pages/Tech.jsx'
-import Infra from './pages/Infra.jsx'
-import Projects from './pages/Projects.jsx'
-import Products from './pages/Products.jsx'
-import Product from './pages/Product.jsx'
-import Innovation from './pages/Innovation.jsx'
-import Insights from './pages/Insights.jsx'
-import Contact from './pages/Contact.jsx'
-import Credits from './pages/Credits.jsx'
-import Legal from './pages/Legal.jsx'
-import NotFound from './pages/NotFound.jsx'
+const About = lazy(() => import('./pages/About.jsx'))
+const Greens = lazy(() => import('./pages/Greens.jsx'))
+const Rice = lazy(() => import('./pages/Rice.jsx'))
+const Tech = lazy(() => import('./pages/Tech.jsx'))
+const Infra = lazy(() => import('./pages/Infra.jsx'))
+const Projects = lazy(() => import('./pages/Projects.jsx'))
+const Products = lazy(() => import('./pages/Products.jsx'))
+const Product = lazy(() => import('./pages/Product.jsx'))
+const Innovation = lazy(() => import('./pages/Innovation.jsx'))
+const Insights = lazy(() => import('./pages/Insights.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const Credits = lazy(() => import('./pages/Credits.jsx'))
+const Legal = lazy(() => import('./pages/Legal.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 // BrowserRouter (clean URLs), with the SPA fallback in nginx.conf. Renamed
 // routes are 301s in nginx.conf for crawlers; the <Navigate> routes cover
 // in-app and cached links.
+//
+// Every page but the home page is loaded when it is first opened, so the home
+// page does not download and run the code of the whole site.
 export default function App() {
   return (
     <BrowserRouter>

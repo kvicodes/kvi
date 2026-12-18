@@ -1,3 +1,4 @@
+import Img from './Img.jsx'
 /**
  * A place for a real KVI photograph. Pass a `photo` entry from content.js
  * ({ src, srcSet?, alt, caption }). With no `src`, it renders a striped
@@ -13,7 +14,7 @@ export default function PhotoSlot({ photo, className = '', ratio = '', eager = f
     return (
       <figure className={`flex min-w-0 flex-col ${className}`}>
         <div className={`overflow-hidden rounded-img bg-paper-2 ${ratio}`}>
-          <img
+          <Img
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? sizes : undefined}

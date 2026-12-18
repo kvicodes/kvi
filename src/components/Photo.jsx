@@ -1,3 +1,4 @@
+import Img from './Img.jsx'
 import { media, video } from '../data/media.js'
 import { useEffect, useRef, useState } from 'react'
 import useReducedMotion from '../lib/useReducedMotion.js'
@@ -75,7 +76,7 @@ export default function Photo({ slot, sizes = '100vw', className = '', eager = f
   return (
     <div className={`overflow-hidden bg-paper-2 ${className}`}>
       {small ? (
-        <img
+        <Img
           src={small}
           srcSet={`${small} 960w${large ? `, ${large} 1920w` : ''}`}
           sizes={sizes}

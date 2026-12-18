@@ -31,7 +31,7 @@ const metaContent = (html, attr, name, value) =>
 for (const page of pages) {
   const title = fullTitle(page.title)
   const url = `${company.domain}${page.path}`
-  let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`)
+  let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`).replace(/\s*<link[^>]*data-home-only[^>]*>/g, '')
   html = metaContent(html, 'name', 'description', page.description)
   html = metaContent(html, 'property', 'og:title', title)
   html = metaContent(html, 'property', 'og:description', page.description)

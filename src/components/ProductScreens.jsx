@@ -1,3 +1,4 @@
+import Img from './Img.jsx'
 import { SCREENS } from '../lib/screens.js'
 
 function Shot({ shot, sizes, eager }) {
@@ -5,7 +6,7 @@ function Shot({ shot, sizes, eager }) {
   return (
     <figure className="flex h-full flex-col">
       <div className="overflow-hidden rounded-xl border border-line bg-[#0D0D0D]">
-        <img
+        <Img
           src={s.src}
           srcSet={s.srcSet}
           sizes={sizes}

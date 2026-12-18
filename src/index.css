@@ -327,6 +327,15 @@
 .valley-flat.is-on {
   opacity: 0.45;
 }
+/* <picture> (AVIF with WebP fallback, see Img.jsx) must not change layout. */
+picture {
+  display: contents;
+}
+/* The still of the opening view, under the canvas until the 3D takes over. */
+.valley-flat.valley-poster {
+  opacity: 1;
+  transition: none;
+}
 .valley-label {
   position: absolute;
   left: 0;
@@ -537,7 +546,8 @@
   min-height: 92svh;
   background: rgb(var(--paper));
 }
-.farm-scene > img {
+.farm-scene > img,
+.farm-scene > picture > img {
   position: absolute;
   inset: 0;
   z-index: -2;

@@ -1,3 +1,4 @@
+import Img from '../components/Img.jsx'
 import FarmPin from '../components/FarmPin.jsx'
 import GreensLogo from '../components/GreensLogo.jsx'
 import PhotoSlot from '../components/PhotoSlot.jsx'
@@ -71,7 +72,7 @@ export default function Greens() {
               {farm.view && (
                 <figure className="mt-8">
                   <div className="relative aspect-square overflow-hidden rounded-img sm:aspect-[16/9] lg:aspect-[21/9]">
-                    <img
+                    <Img
                       src={farm.view.src}
                       srcSet={farm.view.srcSet}
                       sizes="100vw"

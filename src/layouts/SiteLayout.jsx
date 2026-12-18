@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
@@ -30,7 +30,9 @@ export default function SiteLayout() {
       </a>
       <Nav />
       <main id="main" key={pathname} className="page-enter flex-1">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[100svh]" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

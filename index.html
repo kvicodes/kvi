@@ -6,6 +6,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#050B08" />
+    <!-- The header logo, on every page. -->
+    <link rel="preload" as="image" href="/brand/kv-mark-white-100.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/brand/kv-wordmark-white-330.webp" fetchpriority="high" />
+    <!-- The home page's first picture, the still of the 3D valley. Removed from
+         every other page by scripts/prerender-meta.mjs. -->
+    <link rel="preload" as="image" href="/valley/hero-tall.webp" media="(max-width: 1023px)" fetchpriority="high" data-home-only />
+    <link rel="preload" as="image" href="/valley/hero-wide.webp" media="(min-width: 1024px)" fetchpriority="high" data-home-only />
 
     <title>Kaimur Valley Innovations | A farm company from Kaimur, India</title>
     <meta

@@ -1,3 +1,4 @@
+import Img from '../components/Img.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FarmPin from '../components/FarmPin.jsx'
@@ -122,7 +123,7 @@ function Farm() {
       </div>
       {scenes.map((f) => (
         <article key={f.name} className="farm-scene">
-          <img src={(f.cover ?? f.view).src} srcSet={(f.cover ?? f.view).srcSet} sizes="100vw" alt={(f.cover ?? f.view).alt} loading="lazy" decoding="async" style={{ objectPosition: f.focus ?? f.view.pin.join(' ') }} />
+          <Img src={(f.cover ?? f.view).src} srcSet={(f.cover ?? f.view).srcSet} sizes="100vw" alt={(f.cover ?? f.view).alt} loading="lazy" decoding="async" style={{ objectPosition: f.focus ?? f.view.pin.join(' ') }} />
           {f.view && <FarmPin name={f.name} at={f.view.pin} />}
           <div className="shell pb-10 pt-[42vh] lg:pb-14">
             <h3 className="h1 !text-[clamp(44px,9vw,136px)]">{f.name}</h3>
@@ -144,7 +145,7 @@ function Farm() {
                 {f.photos && <ul className="grid grid-cols-3 gap-2.5">
                   {f.photos.map((p) => (
                     <li key={p.src} className="overflow-hidden rounded-xl">
-                      <img src={p.src} srcSet={p.srcSet} sizes="(min-width:1024px) 16vw, 32vw" alt={p.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
+                      <Img src={p.src} srcSet={p.srcSet} sizes="(min-width:1024px) 16vw, 32vw" alt={p.alt} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
                     </li>
                   ))}
                 </ul>}
@@ -166,7 +167,7 @@ function Rice() {
       <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
         <Reveal className="flex h-[520px] items-center justify-center overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_45%,rgb(240_196_106/0.30),rgb(15_29_21)_68%)] lg:col-span-6">
           {c.image ? (
-            <img
+            <Img
               src={c.image.src}
               srcSet={c.image.srcSet}
               sizes="(min-width:1024px) 280px, 60vw"
@@ -205,7 +206,7 @@ function ShowcaseCard({ p }) {
   const shot = SCREENS[p.screens[0].key]
   return (
     <Link to={productPath(p)} className="deck-card">
-      <img src={shot.src} srcSet={shot.srcSet} sizes="(min-width:1024px) 480px, 100vw" width={shot.w} height={shot.h} alt="" loading="lazy" decoding="async" className="aspect-[16/11] w-full object-cover object-top" />
+      <Img src={shot.src} srcSet={shot.srcSet} sizes="(min-width:1024px) 480px, 100vw" width={shot.w} height={shot.h} alt="" loading="lazy" decoding="async" className="aspect-[16/11] w-full object-cover object-top" />
       <span className="block border-t border-line p-5">
         <span className="h3 block">{p.name}</span>
         <span className="small mt-1.5 block text-muted">{p.line}</span>

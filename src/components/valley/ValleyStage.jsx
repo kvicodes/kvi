@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import heightsUrl from '../../assets/valley/kaimur-elevation.bin?url'
 import { farms, months, pictures, valleyCopy } from '../../data/valley.js'
 import { sunAltitude } from '../../lib/kaimurSun.js'
+import { canRun3D, whenEngaged } from '../../lib/deviceTier.js'
 import useReducedMotion from '../../lib/useReducedMotion.js'
 
 // One camera position and one set of layers per scroll stage. The sections of
@@ -39,8 +40,13 @@ const loadImage = (src) => new Promise((done, fail) => {
  * its label: all content is in the sections that scroll over it.
  *
  * It draws only while on screen. With reduced motion it makes no movement of
- * its own and steps between stages. Without WebGL2 (or if anything fails to
- * load) the flat satellite picture stands in.
+ * its own and steps between stages.
+ *
+ * Until the visitor first moves, touches, scrolls or types, a still of the
+ * opening view stands in (public/valley/hero-*.webp, rendered from this scene;
+ * see docs/VALLEY.md), so loading the page does not pay for WebGL. On low-end
+ * devices, with Save-Data, without WebGL2 or if anything fails to load, the
+ * still and then the flat satellite pictures stay.
  */
 export default function ValleyStage({ root, month }) {
   const canvasRef = useRef(null)
@@ -49,7 +55,7 @@ export default function ValleyStage({ root, month }) {
   const monthRef = useRef(month)
   const kickRef = useRef(() => {})
   const reduced = useReducedMotion()
-  const [state, setState] = useState('loading') // loading | live | flat
+  const [state, setState] = useState(() => (canRun3D() ? 'loading' : 'flat')) // loading | live | flat
   const [pastHero, setPastHero] = useState(false)
 
   useEffect(() => {
@@ -77,7 +83,7 @@ export default function ValleyStage({ root, month }) {
     let frames = 0
     let calm = reduced
 
-    const stageNow = () => {
+    function stageNow() {
       const mid = window.innerHeight * 0.5
       const c = stops.map((el) => {
         const r = el.getBoundingClientRect()
@@ -88,6 +94,15 @@ export default function ValleyStage({ root, month }) {
         if (c[i + 1] >= mid) return i + smooth(Math.min(1, Math.max(0, (mid - c[i]) / (c[i + 1] - c[i]))))
       }
       return c.length - 1
+    }
+
+    // No 3D on this device: only track whether the hero is behind us, so the
+    // flat picture can follow the year.
+    if (!canRun3D()) {
+      const onScroll = () => setPastHero(stageNow() > 0.6)
+      onScroll()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      return () => window.removeEventListener('scroll', onScroll)
     }
 
     const want = (key) => {
@@ -227,7 +242,7 @@ export default function ValleyStage({ root, month }) {
     document.addEventListener('visibilitychange', kick)
     canvas.addEventListener('webglcontextlost', lost)
 
-    Promise.all([
+    const begin = () => Promise.all([
       fetch(heightsUrl).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('elevation')))),
       import('./gl.js'),
       import('../../data/kaimurMap.json'),
@@ -238,9 +253,11 @@ export default function ValleyStage({ root, month }) {
       size()
       setState('live')
     }).catch(() => !dead && setState('flat'))
+    const stopWaiting = whenEngaged(begin)
 
     return () => {
       dead = true
+      stopWaiting()
       cancelAnimationFrame(raf)
       io.disconnect()
       ro.disconnect()
@@ -253,8 +270,12 @@ export default function ValleyStage({ root, month }) {
 
   return (
     <div ref={boxRef} role="img" aria-label={valleyCopy.stageAlt} data-valley={state} className="valley-stage">
-      {state !== 'live' && (
-        <img src={pictures[state === 'flat' && pastHero ? months[month].picture : 'oct'].small} alt="" className={`valley-flat ${state === 'flat' ? 'is-on' : ''}`} />
+      <picture>
+        <source media="(min-width: 1024px)" srcSet="/valley/hero-wide.webp" />
+        <img src="/valley/hero-tall.webp" alt="" fetchPriority="high" decoding="async" className="valley-flat valley-poster" style={{ opacity: state !== 'live' && pastHero ? 0 : 1 }} />
+      </picture>
+      {state !== 'live' && pastHero && (
+        <img src={pictures[state === 'flat' ? months[month].picture : 'oct'].small} alt="" className="valley-flat is-on" />
       )}
       <canvas ref={canvasRef} aria-hidden="true" className={`valley-canvas ${state === 'live' ? 'is-on' : ''}`} />
       <div aria-hidden="true">

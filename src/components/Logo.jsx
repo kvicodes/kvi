@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import mark from '../assets/brand/kv-mark-white.webp'
 import stackedLogo from '../assets/brand/kv-stacked.webp'
 import stackedWhite from '../assets/brand/kv-stacked-white.webp'
-import wordmark from '../assets/brand/kv-wordmark-white.webp'
 import { company } from '../data/company.js'
 
 /**
@@ -12,7 +10,12 @@ import { company } from '../data/company.js'
  * its white version, for dark green backgrounds.
  * The header art is cut from the supplied white logo.
  * The artwork is raster and supplied by KVI: do not recolour or redraw it.
+ * The header files are the same art resized for twice the header size. They
+ * live in public/brand/ under fixed names so index.html can preload them.
  */
+const mark = '/brand/kv-mark-white-100.webp'
+const wordmark = '/brand/kv-wordmark-white-330.webp'
+
 export default function Logo({ onClick, stacked = false, reverse = false, className = '' }) {
   return (
     <Link
@@ -22,11 +25,11 @@ export default function Logo({ onClick, stacked = false, reverse = false, classN
       className={`inline-flex min-h-[44px] items-center gap-2.5 ${className}`}
     >
       {stacked ? (
-        <img src={reverse ? stackedWhite : stackedLogo} width={640} height={reverse ? 318 : 336} alt="" className="h-auto w-full max-w-[260px]" />
+        <img src={reverse ? stackedWhite : stackedLogo} width={640} height={reverse ? 318 : 336} alt="" loading="lazy" className="h-auto w-full max-w-[260px]" />
       ) : (
         <>
-          <img src={mark} width={257} height={206} alt="" className="h-9 w-auto shrink-0 sm:h-10" />
-          <img src={wordmark} width={575} height={56} alt="" className="h-[14px] w-auto sm:h-4" />
+          <img src={mark} width={100} height={80} alt="" fetchPriority="high" className="h-9 w-auto shrink-0 sm:h-10" />
+          <img src={wordmark} width={330} height={32} alt="" fetchPriority="high" className="h-[14px] w-auto sm:h-4" />
         </>
       )}
     </Link>

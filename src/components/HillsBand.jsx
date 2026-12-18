@@ -1,3 +1,4 @@
+import Img from './Img.jsx'
 /**
  * The landscape at the foot of the home hero: sun, two Kaimur ridges, a paddy
  * field with crop rows, and a pond. It is a drawing, not a photograph, and
@@ -11,7 +12,7 @@ export default function HillsBand({ photo = null, className = '' }) {
   if (photo?.src) {
     return (
       <div className={box}>
-        <img
+        <Img
           src={photo.src}
           srcSet={photo.srcSet}
           sizes="100vw"

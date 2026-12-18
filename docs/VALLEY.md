@@ -20,3 +20,6 @@ Licence wording shown to visitors is `dataCredits` in `src/data/valley.js`, on `
 
 ## Rebuild
 `scripts/valley/geo.sh` fetches elevation and satellite pictures (run in `ghcr.io/osgeo/gdal:ubuntu-small-latest` with a work folder at `/w`). `scripts/valley/prep.py` turns those and an Overpass export saved as `osm.json` into the files above. Convert the PNGs to WebP at 1536 and 1024 px.
+
+## Hero stills
+`public/valley/hero-wide.webp` (1600 x 1000) and `hero-tall.webp` (824 x 1784) are screenshots of the live scene at stage 0, taken at noon IST with reduced motion and the page text, header and place labels hidden. They show until the visitor first interacts with the page, and stay on low-end devices (`src/lib/deviceTier.js`). Retake them whenever the scene's look or the stage 0 camera changes.
