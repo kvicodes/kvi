@@ -1,3 +1,4 @@
+import InfraProjects from '../components/InfraProjects.jsx'
 import SitePlan from '../components/SitePlan.jsx'
 import { Typology } from '../components/Drawings.jsx'
 import Photo from '../components/Photo.jsx'
@@ -118,6 +119,8 @@ export default function Infra() {
           <Button to={contactPath('infrastructure')} className="mt-10">{infra.stagesCta}</Button>
         </div>
       </section>
+
+      <InfraProjects />
 
       <Partnerships />
     </>

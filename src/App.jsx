@@ -16,6 +16,9 @@ const Article = lazy(() => import('./pages/Article.jsx'))
 const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Credits = lazy(() => import('./pages/Credits.jsx'))
 const Legal = lazy(() => import('./pages/Legal.jsx'))
+const Work = lazy(() => import('./pages/Work.jsx'))
+const WorkItem = lazy(() => import('./pages/WorkItem.jsx'))
+const FarmDiary = lazy(() => import('./pages/FarmDiary.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 // BrowserRouter (clean URLs), with the SPA fallback in nginx.conf. Renamed
@@ -45,6 +48,10 @@ export default function App() {
           <Route path="/credits" element={<Credits />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
+          {/* Proof pages: each renders NotFound until it has published entries. */}
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:slug" element={<WorkItem />} />
+          <Route path="/farms/:farm/diary" element={<FarmDiary />} />
           <Route path="/farms" element={<Navigate to="/greens" replace />} />
           <Route path="/businesses" element={<Navigate to="/about#verticals" replace />} />
           <Route path="*" element={<NotFound />} />

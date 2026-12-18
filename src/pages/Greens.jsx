@@ -16,6 +16,8 @@ import {
 } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
+import { diaryPath, hasDiary } from '../data/diary/index.js'
+import { proofCopy } from '../data/proof.js'
 
 export default function Greens() {
   useDocumentMeta(seo.greens)
@@ -67,7 +69,10 @@ export default function Greens() {
             <div key={farm.id} id={`kaimur-farms-${farm.id}`} className="mt-16 scroll-mt-20 border-t border-line-strong pt-8">
               <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <h3 className="h3 lg:col-span-6 !text-3xl">{farm.title}</h3>
-                <p className="lead lg:col-span-5 lg:col-start-8">{farm.body}</p>
+                <div className="lg:col-span-5 lg:col-start-8">
+                  <p className="lead">{farm.body}</p>
+                  {hasDiary(farm.id) && <p className="mt-3"><TextLink to={diaryPath(farm.id)} arrow>{proofCopy.diary.link}</TextLink></p>}
+                </div>
               </div>
               {farm.view && (
                 <figure className="mt-8">

@@ -19,6 +19,9 @@ import { company } from '../src/data/company.js'
 import { fullTitle, seo } from '../src/data/seo.js'
 import { productPath, products } from '../src/data/products.js'
 import { articlePath, articles } from '../src/data/insights.js'
+import { caseStudies, workPath } from '../src/data/work/index.js'
+import { diaries, diaryPath, farmNames, hasDiary } from '../src/data/diary/index.js'
+import { proofCopy } from '../src/data/proof.js'
 import { articleLd, softwareLd, websiteLd } from '../src/lib/structuredData.js'
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '../dist')
@@ -39,6 +42,12 @@ export const pages = [
     image: `/og/${p.id}.jpg`,
     jsonLd: softwareLd(p, productPath(p)),
   })),
+  // Proof pages exist only once they have published entries.
+  ...(caseStudies.length ? [{ path: '/work', title: 'Case studies', description: proofCopy.work.lead }] : []),
+  ...caseStudies.map((w) => ({ path: workPath(w), title: w.title, description: w.problem, image: w.photos?.[0]?.src })),
+  ...Object.keys(diaries)
+    .filter(hasDiary)
+    .map((farm) => ({ path: diaryPath(farm), title: proofCopy.diary.title(farmNames[farm]), description: proofCopy.diary.lead(farmNames[farm]) })),
   ...articles.map((a) => ({
     path: articlePath(a),
     title: a.title,

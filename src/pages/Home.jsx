@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom'
 import FarmPin from '../components/FarmPin.jsx'
 import PouchMock from '../components/PouchMock.jsx'
 import RicePreorder from '../components/RicePreorder.jsx'
+import NumbersStrip from '../components/NumbersStrip.jsx'
+import { diaryPath, hasDiary } from '../data/diary/index.js'
+import { proofCopy } from '../data/proof.js'
 import { SCREENS } from '../lib/screens.js'
 import { Button, Eyebrow, Reveal, StatusLabel, TextLink } from '../components/ui.jsx'
 import { agriProduct, allProducts, company, greens, hasPage, home, productPath, projects, whatsappUrl } from '../data/content.js'
@@ -154,7 +157,10 @@ function Farm() {
             <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="lead max-w-[40ch]">{f.body}</p>
-                <p className="mt-4"><TextLink to={f.to} arrow>{f.cta}</TextLink></p>
+                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <TextLink to={f.to} arrow>{f.cta}</TextLink>
+                  {hasDiary(f.name.toLowerCase()) && <TextLink to={diaryPath(f.name.toLowerCase())} arrow>{proofCopy.diary.link}</TextLink>}
+                </p>
               </div>
               <div className="lg:col-span-6 lg:col-start-7">
                 {f.film && (
@@ -364,6 +370,7 @@ export default function Home() {
   return (
     <>
       <Valley />
+      <NumbersStrip />
       <Farm />
       <Rice />
       <Tech />

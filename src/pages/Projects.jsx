@@ -5,6 +5,9 @@ import { PageHero, Partnerships, ProjectEntry, StatusKey } from '../components/s
 import { projects, projectsPage, verticals } from '../data/content.js'
 import { seo } from '../data/seo.js'
 import useDocumentMeta from '../lib/useDocumentMeta.js'
+import { TextLink } from '../components/ui.jsx'
+import { proofCopy } from '../data/proof.js'
+import { caseStudies } from '../data/work/index.js'
 
 const FILTERS = [{ id: 'all', name: projectsPage.all }, ...verticals]
 
@@ -18,6 +21,7 @@ export default function Projects() {
       <PageHero title={projectsPage.title} lede={projectsPage.lead} art={<PhotoSlot photo={farmPhotos.landscape} eager captioned ratio="aspect-[4/3]" />} />
       <section className="band">
         <div className="shell">
+          {caseStudies.length > 0 && <p className="mb-10"><TextLink to="/work" arrow>{proofCopy.work.link}</TextLink></p>}
           <StatusKey />
           <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label={projectsPage.filterLabel}>
             {FILTERS.map((f) => (

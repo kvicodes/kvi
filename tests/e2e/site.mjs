@@ -16,6 +16,11 @@ import { spawn } from 'node:child_process'
 import { chromium } from 'playwright'
 import { allProducts } from '../../src/data/products.js'
 import { company } from '../../src/data/company.js'
+import { caseStudies, workPath } from '../../src/data/work/index.js'
+import { diaries, diaryPath, hasDiary } from '../../src/data/diary/index.js'
+import { numbers } from '../../src/data/numbers.js'
+import workExample from '../../src/data/work/_example.js'
+import { infraProjects } from '../../src/data/infraProjects.js'
 
 const SOCIAL = company.social.map((x) => x.href)
 
@@ -28,6 +33,9 @@ const ROUTES = [
   '/products/farmgrid', '/products/dinegrid', '/products/billgrid', '/products/campusgrid',
   '/products/bhattagrid', '/products/contractoros', '/products/buildgrid', '/innovation', '/insights', '/contact',
   '/privacy', '/terms', '/credits',
+  // Proof pages join once they hold published entries.
+  ...(caseStudies.length ? ['/work', ...caseStudies.map(workPath)] : []),
+  ...Object.keys(diaries).filter(hasDiary).map(diaryPath),
 ]
 const NOT_FOUND = ['/products/famgrid', '/products/athletixgrid', '/does-not-exist']
 const KNOWN = new Set(ROUTES)
@@ -223,7 +231,7 @@ async function interactionChecks(browser) {
 
   // Every briefed homepage headline, in order.
   const headings = (await page.locator('main h2').allTextContents()).map((t) => t.toLowerCase())
-  const wanted = ['farm first. everything else grows from it.', 'a year in kaimur.', 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
+  const wanted = ['farm first. everything else grows from it.', 'a year in kaimur.', ...(numbers.length ? ['kvi in numbers'] : []), 'our farm, in kaimur.', 'mokari gobindbhog rice', 'tested on our ground first.', 'work under way.', 'have land, a farm or an operation to plan?']
   check(wanted.length === headings.length && wanted.every((w, i) => headings[i] === w), 'homepage sections appear in the briefed order', `homepage h2s: ${headings.join(' / ')}`)
   const h1 = (await page.locator('main h1').innerText()).replace(/\s+/g, ' ').trim()
   check(h1 === 'It starts on the farm.', 'homepage H1 is "It starts on the farm."', `homepage h1: ${h1}`)
@@ -411,6 +419,30 @@ async function audienceChecks(browser) {
   check(bad.length === 0, 'home "What brings you here?" links farm, business, produce and work-with-us; one row on desktop, two on phones', `audience: ${bad.join('; ')}`)
 }
 
+// Proof sections stay hidden until they hold real, published entries.
+async function proofChecks(browser) {
+  const ctx = await newContext(browser, VIEWPORTS.desktop)
+  const page = await ctx.newPage()
+  const bad = []
+  const hidden = ['/work/no-such-case', '/farms/nowhere/diary', ...(workExample.draft ? [`/work/${workExample.slug}`] : []), ...(caseStudies.length ? [] : ['/work']), ...Object.keys(diaries).filter((f) => !hasDiary(f)).map(diaryPath)]
+  for (const path of hidden) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' })
+    const h1 = await page.locator('h1').first().textContent()
+    if (!/not found|isn.t here|no page/i.test(h1 || '') && !(await page.locator('[data-not-found]').count())) bad.push(`${path} shows "${h1}"`)
+  }
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+  if (!numbers.length && (await page.locator('#numbers-title').count())) bad.push('numbers strip shown while numbers.js is empty')
+  if (!Object.keys(diaries).some(hasDiary) && (await page.locator('a[href*="/diary"]').count())) bad.push('diary link on home with no entries')
+  await page.goto(BASE + '/infra', { waitUntil: 'networkidle' })
+  if (!infraProjects.length && (await page.locator('#infra-projects-title').count())) bad.push('infra project list shown while empty')
+  await page.goto(BASE + '/projects', { waitUntil: 'networkidle' })
+  if (!caseStudies.length && (await page.locator('a[href="/work"]').count())) bad.push('case studies link with no case studies')
+  const sitemap = await (await fetch(BASE + '/sitemap.xml')).text()
+  if (/no-such-case|nowhere/.test(sitemap) || (!caseStudies.length && /\/work/.test(sitemap))) bad.push('sitemap lists hidden proof pages')
+  check(bad.length === 0, 'proof sections (case studies, numbers, Infra projects, farm diaries) stay hidden and out of the sitemap while empty or draft', `proof: ${bad.join('; ')}`)
+  await ctx.close()
+}
+
 // Rice: the pack chosen goes into the WhatsApp pre-order message.
 async function riceChecks(browser) {
   const ctx = await newContext(browser, VIEWPORTS.mobile)
@@ -503,6 +535,7 @@ try {
   await productChecks(browser)
   await riceChecks(browser)
   await audienceChecks(browser)
+  await proofChecks(browser)
   await staticChecks()
   await browser.close()
   const extra = [...thirdPartyHosts].filter((h) => !ALLOWED_THIRD_PARTY.has(h))

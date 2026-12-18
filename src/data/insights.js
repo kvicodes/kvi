@@ -13,6 +13,8 @@
 // with `draft: true` are never shown in a production build.
 // ---------------------------------------------------------------------------
 
+import { isPublished } from './publish.js'
+
 /** Tags shown as filters on the listing, in this order. */
 export const insightTags = ['Farming', 'Software', 'Infra']
 
@@ -34,7 +36,7 @@ export const articleShape = {
 const all = []
 
 export const articles = all
-  .filter((a) => !(a.draft && import.meta.env?.PROD !== false))
+  .filter(isPublished)
   .sort((a, b) => b.date.localeCompare(a.date))
 
 export const articlePath = (a) => `/insights/${a.slug}`
