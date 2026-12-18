@@ -1,9 +1,10 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
 import { ui as uiEn } from '../data/content.js'
 import { ui as uiHi } from '../i18n/hi/ui.js'
+import { hindiReady, loadHindi } from '../i18n/hi/load.js'
 import { useLocale, useT } from '../lib/locale.js'
 
 // Devanagari letters for Hindi pages, self-hosted, fetched only once a Hindi page opens.
@@ -19,8 +20,12 @@ export default function SiteLayout() {
   const { pathname, hash } = useLocation()
   const ui = useT(uiEn, uiHi, 'ui')
   const locale = useLocale()
+  // Hindi text and letters come in their own chunks, only for Hindi pages.
+  const [, setLoaded] = useState(0)
   useEffect(() => {
-    if (locale === 'hi') loadDevanagari()
+    if (locale !== 'hi') return
+    loadDevanagari()
+    loadHindi().then(() => setLoaded((n) => n + 1))
   }, [locale])
 
   useEffect(() => {
@@ -34,6 +39,8 @@ export default function SiteLayout() {
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
+
+  if (locale === 'hi' && !hindiReady()) return <div className="min-h-screen bg-paper" />
 
   return (
     <div className="flex min-h-screen flex-col">

@@ -13,12 +13,12 @@ const contact = await import(R + 'data/contact.js')
 const seo = await import(R + 'data/seo.js')
 const media = await import(R + 'data/media.js')
 const verticals = await import(R + 'data/verticals.js')
-const hiUi = await import(R + 'i18n/hi/ui.js')
-const hiHome = await import(R + 'i18n/hi/home.js')
-const hiP = await import(R + 'i18n/hi/products.js')
-const hiR = await import(R + 'i18n/hi/rice.js')
-const hiC = await import(R + 'i18n/hi/contact.js')
-const hiM = await import(R + 'i18n/hi/media.js')
+const hiUi = await import(R + 'i18n/hi/text/ui.js')
+const hiHome = await import(R + 'i18n/hi/text/home.js')
+const hiP = await import(R + 'i18n/hi/text/products.js')
+const hiR = await import(R + 'i18n/hi/text/rice.js')
+const hiC = await import(R + 'i18n/hi/text/contact.js')
+const hiM = await import(R + 'i18n/hi/text/media.js')
 
 const sample = { name: 'DineGrid', category: 'Restaurant ERP', label: '1 kg', version: '0.1.0', released: '9 December 2026', size: '1.8 MB', installer: 'Setup.exe', rain: 0.4, temp: 16.2 }
 const show = (v, args = [sample, sample]) => {
@@ -49,30 +49,30 @@ const section = (title, file, pairs) => {
   for (const [name, en, hi] of pairs) walk(en, hi, name)
   sections.push(`## ${title}\n\nFile: \`${file}\`\n\n| Where | English | Hindi |\n|---|---|---|\n${rows.map((r) => `| ${r.map(cell).join(' | ')} |`).join('\n')}\n`)
 }
-section('Header, footer and shared', 'src/i18n/hi/ui.js', [
-  ['ui', c.ui, hiUi.ui], ['langSwitch', {}, hiUi.langSwitch], ['primaryNav', nav.primaryNav, hiUi.primaryNav], ['navCta', nav.navCta, hiUi.navCta],
+section('Header, footer and shared', 'src/i18n/hi/text/ui.js', [
+  ['ui', c.ui, hiUi.ui], ['primaryNav', nav.primaryNav, hiUi.primaryNav], ['navCta', nav.navCta, hiUi.navCta],
   ['footerNav', nav.footerNav, hiUi.footerNav], ['footer', c.footer, hiUi.footer], ['registrationText', reg.registrationText, hiUi.registrationText],
   ['company', c.company, hiUi.company], ['statuses', proj.statuses, hiUi.statuses], ['statusLabels', prods.statusLabels, hiUi.statusLabels],
   ['notFound', c.notFound, hiUi.notFound], ['seo', seo.seo, hiUi.seo],
 ])
-section('Home page', 'src/i18n/hi/home.js', [
+section('Home page', 'src/i18n/hi/text/home.js', [
   ['home', c.home, hiHome.home], ['projectTitles', Object.fromEntries(proj.projects.map((p) => [p.slug, p.title])), hiHome.projectTitles],
   ['valleyCopy', valley.valleyCopy, hiHome.valleyCopy], ['monthNames', valley.months.map((m) => m.name), hiHome.monthNames],
   ['pictures', valley.pictures, hiHome.pictures], ['films.Dhangarha', c.greens.kaimurFarms.farms.find((f) => f.film)?.film, hiHome.films.Dhangarha],
 ])
-section('Products and product pages', 'src/i18n/hi/products.js', [
+section('Products and product pages', 'src/i18n/hi/text/products.js', [
   ['productsPage', c.productsPage, hiP.productsPage], ['productsNote', c.productsNote, hiP.productsNote], ['productPage', c.productPage, hiP.productPage],
   ['portfolio', { website: (p) => `${p.name} website`, development: 'In development', notPublic: 'Site not currently public' }, hiP.portfolio],
   ...Object.keys(hiP.products).map((id) => [`products.${id}`, prods.allProducts.find((p) => p.id === id), hiP.products[id]]),
 ])
-section('Rice page and pre-order', 'src/i18n/hi/rice.js', [
+section('Rice page and pre-order', 'src/i18n/hi/text/rice.js', [
   ['ricePage', c.ricePage, hiR.ricePage], ['featuredProduct', verticals.featuredProduct, hiR.featuredProduct], ['ricePack', c.ricePack, hiR.ricePack],
   ['riceHarvest', c.scenes.riceHarvest, hiR.riceHarvest], ['riceCopy', rice.riceCopy, hiR.riceCopy], ['packs', rice.rice.packs, hiR.packs],
 ])
-section('Contact page and form', 'src/i18n/hi/contact.js', [
+section('Contact page and form', 'src/i18n/hi/text/contact.js', [
   ['contactPage', c.contactPage, hiC.contactPage], ['contactForm', c.contactForm, hiC.contactForm], ['enquiryTypes', contact.enquiryTypes, hiC.enquiryTypes],
 ])
-section('Photo descriptions', 'src/i18n/hi/media.js', [['mediaAlt', Object.fromEntries(media.media.map((m) => [m.slot, m.alt])), hiM.mediaAlt]])
+section('Photo descriptions', 'src/i18n/hi/text/media.js', [['mediaAlt', Object.fromEntries(media.media.map((m) => [m.slot, m.alt])), hiM.mediaAlt]])
 
 writeFileSync('/app/HINDI_REVIEW.md', `# Hindi review
 

@@ -38,5 +38,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
+    // Read by scripts/prerender-meta.mjs to preload the Hindi text on /hi pages.
+    manifest: true,
   },
 })

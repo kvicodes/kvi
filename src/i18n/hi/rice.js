@@ -1,62 +1,18 @@
-// Hindi for the rice page and the pre-order: data/content.js `ricePage`,
-// `ricePack` and `scenes.riceHarvest`, data/verticals.js `featuredProduct`
-// and data/rice.js `riceCopy` and pack labels.
-// Same shape as the English; anything left out shows in English.
+// Stand-in for text/rice.js. Its Hindi arrives with the Hindi chunk (see
+// load.js); until then these are empty and pages show English.
+// Generated with the other stand-ins; add an export here when text/rice.js gains one.
+export let ricePage = {}
+export let featuredProduct = {}
+export let ricePack = {}
+export let riceHarvest = {}
+export let riceCopy = {}
+export let packs = {}
 
-export const ricePage = {
-  eyebrow: 'KVI Greens · लॉन्च से पहले',
-  line: 'मोकरी की ख़ुशबू।',
-  back: 'KVI Greens के बारे में सब',
-  factsTitle: 'प्रोडक्ट',
-  facts: [
-    ['क़िस्म', 'गोविंदभोग, छोटे दाने वाला ख़ुशबूदार चावल'],
-    ['कहाँ उगता है', 'मोकरी, कैमूर, भारत'],
-    ['आने वाले पैक', '500 ग्राम और 1 किलो'],
-    ['स्थिति', 'लॉन्च से पहले, अभी बिक्री शुरू नहीं'],
-    ['किसकी ओर से', 'KVI Greens, KV Innovations का हिस्सा'],
-  ],
-  usesEyebrow: 'रसोई में',
-  usesTitle: 'छोटा दाना, बड़ी ख़ुशबू।',
-  usesNote: 'उदाहरण के लिए फ़ोटो। दिखाए गए व्यंजन मोकरी गोविंदभोग चावल से नहीं बने हैं।',
-  uses: [
-    { title: 'खीर', body: 'गोविंदभोग जिसके लिए पारंपरिक रूप से जाना जाता है: छोटा दाना दूध में नरम पकता है।' },
-    { title: 'पुलाव', body: 'ख़ुशबूदार पुलाव, जिसमें चावल ख़ुद अपनी पहचान बनाता है।' },
-    { title: 'त्योहार के पकवान', body: 'त्योहारों की ख़ास रसोई के लिए सही चावल।' },
-  ],
-  tradeTitle: 'दुकान, रसोई या संस्थान के लिए ख़रीदना है?',
-  tradeBody: 'डिस्ट्रीब्यूटर, दुकानदार, रेस्टोरेंट और संस्थान लॉन्च से पहले अपनी रुचि दर्ज करा सकते हैं।',
-  tradeCta: 'KVI Greens से बात करें',
-  farms: 'Kaimur Farms',
+export function fill(m) {
+  ricePage = m.ricePage
+  featuredProduct = m.featuredProduct
+  ricePack = m.ricePack
+  riceHarvest = m.riceHarvest
+  riceCopy = m.riceCopy
+  packs = m.packs
 }
-
-export const featuredProduct = {
-  name: 'मोकरी गोविंदभोग चावल',
-  status: 'लॉन्च से पहले',
-  body: 'KVI Greens का एक बढ़िया ख़ुशबूदार चावल, जो गोविंदभोग की ख़ास ख़ुशबू और रसोई की पुरानी परंपरा को सामने लाता है। यह चावल पारंपरिक रूप से खीर जैसे पकवानों में इस्तेमाल होता है।',
-  variety:
-    'गोविंदभोग छोटे दाने वाला ख़ुशबूदार चावल है, जिसे पूर्वी भारत में पारंपरिक रूप से बहुत पसंद किया जाता है। इस प्रोडक्ट का नाम कैमूर के मोकरी गाँव से है, जो लंबे समय से गोविंदभोग चावल के लिए जाना जाता है।',
-  availability:
-    'अभी बिक्री शुरू नहीं हुई है। लॉन्च पर दाम और ख़रीदने की जानकारी यहीं दी जाएगी। डिस्ट्रीब्यूटर, दुकानदार और संस्थान अभी अपनी रुचि दर्ज करा सकते हैं।',
-}
-
-export const ricePack = {
-  alt: 'KVI Greens के 1 किलो मोकरी गोविंदभोग चावल के पैक का डिज़ाइन: खिड़की वाला क्राफ़्ट पेपर पाउच जिसमें छोटे सफ़ेद दाने दिखते हैं, पास में चावल का कटोरा और बोरी',
-  caption: 'पैक का डिज़ाइन, 1 किलो। अभी बिक्री शुरू नहीं हुई; असली पैक अलग हो सकता है।',
-}
-
-export const riceHarvest = {
-  line: 'हर दाना एक फ़सल से शुरू होता है।',
-  note: 'रायचूर, कर्नाटक में धान की कटाई।',
-}
-
-export const riceCopy = {
-  packLegend: 'पैक का साइज़',
-  preorder: 'WhatsApp पर प्री-ऑर्डर करें',
-  preorderLabel: (pack) => `${pack.label} का पैक WhatsApp पर प्री-ऑर्डर करें (WhatsApp खुलेगा)`,
-  note: 'अभी कोई भुगतान नहीं। पहली फ़सल पैक होते ही हम आपको मैसेज करेंगे।',
-  interest: 'इसके बजाय रुचि दर्ज करें',
-  message: (pack) => `नमस्ते KVI, मुझे मोकरी गोविंदभोग चावल का ${pack.label} पैक प्री-ऑर्डर करना है। पहली फ़सल पैक होने पर मुझे मैसेज करें।`,
-}
-
-// Pack labels, in the order of data/rice.js.
-export const packs = [{ label: '500 ग्राम' }, { label: '1 किलो' }]

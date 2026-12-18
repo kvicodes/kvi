@@ -6,7 +6,8 @@ import Logo from './Logo.jsx'
 import { company, whatsappUrl } from '../data/company.js'
 import { ui as uiEn } from '../data/content.js'
 import { navCta as navCtaEn, primaryNav as primaryNavEn } from '../data/navigation.js'
-import { langSwitch, navCta as navCtaHi, primaryNav as primaryNavHi, ui as uiHi } from '../i18n/hi/ui.js'
+import { navCta as navCtaHi, primaryNav as primaryNavHi, ui as uiHi } from '../i18n/hi/ui.js'
+import { langSwitch } from '../i18n/hi/switch.js'
 import { englishPath, hasHindi, hindiPath, useLocale, useT } from '../lib/locale.js'
 
 const LINK =

@@ -12,7 +12,7 @@
 // so a new page, product or article is in the sitemap without a second edit.
 // ---------------------------------------------------------------------------
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { company } from '../src/data/company.js'
@@ -24,8 +24,8 @@ import { diaries, diaryPath, farmNames, hasDiary } from '../src/data/diary/index
 import { proofCopy } from '../src/data/proof.js'
 import { articleLd, riceLd, softwareLd, websiteLd } from '../src/lib/structuredData.js'
 import { hindiPages, hindiPath } from '../src/lib/locale.js'
-import { seo as seoHi } from '../src/i18n/hi/ui.js'
-import { products as productsHi } from '../src/i18n/hi/products.js'
+import { seo as seoHi } from '../src/i18n/hi/text/ui.js'
+import { products as productsHi } from '../src/i18n/hi/text/products.js'
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '../dist')
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -90,6 +90,15 @@ const hreflang = (alt) =>
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8')
 
+const manifest = JSON.parse(await readFile(join(DIST, '.vite/manifest.json'), 'utf8'))
+const hindiChunks = Object.entries(manifest)
+  .filter(([src]) => src.startsWith('src/i18n/hi/text/'))
+  .map(([, m]) => m.file)
+if (hindiChunks.length !== 6) throw new Error('prerender-meta: Hindi text chunks not found in the build manifest')
+// Only the small text chunks. The Devanagari font is not preloaded: on a slow
+// phone it would compete with the app itself, and it swaps in when it arrives.
+const hindiPreloads = hindiChunks.map((f) => `<link rel="modulepreload" href="/${f}" />`).join('\n    ')
+
 const metaContent = (html, attr, name, value) =>
   html.replace(new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*(")`), `$1${esc(value)}$2`)
 
@@ -105,7 +114,11 @@ for (const page of pages) {
   let html = template.replace(/<title>.*?<\/title>/s, `<title>${esc(title)}</title>`)
   // The hero stills are preloaded on the home page only, English or Hindi.
   if (page.path !== '/hi') html = html.replace(/\s*<link[^>]*data-home-only[^>]*>/g, '')
-  if (page.lang === 'hi') html = html.replace('<html lang="en-IN">', '<html lang="hi">')
+  if (page.lang === 'hi') {
+    html = html.replace('<html lang="en-IN">', '<html lang="hi">')
+    // Fetch the Hindi text and letters alongside the app, not after it.
+    html = html.replace('</head>', `  ${hindiPreloads}\n  </head>`)
+  }
   html = metaContent(html, 'name', 'description', page.description)
   html = metaContent(html, 'property', 'og:title', title)
   html = metaContent(html, 'property', 'og:description', page.description)
@@ -139,5 +152,7 @@ ${indexable
 </urlset>
 `
 await writeFile(join(DIST, 'sitemap.xml'), sitemap)
+// The build manifest was only needed here; it is not part of the site.
+await rm(join(DIST, '.vite'), { recursive: true, force: true })
 
 console.log(`prerender-meta: wrote ${written} route files and a sitemap of ${indexable.length} pages`)

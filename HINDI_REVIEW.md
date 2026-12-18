@@ -33,7 +33,7 @@ string that is removed falls back to English on the page; nothing breaks.
 
 ## Header, footer and shared
 
-File: `src/i18n/hi/ui.js`
+File: `src/i18n/hi/text/ui.js`
 
 | Where | English | Hindi |
 |---|---|---|
@@ -46,10 +46,6 @@ File: `src/i18n/hi/ui.js`
 | ui.illustrativePhoto | Illustrative photograph, not a KVI project. | उदाहरण के लिए फ़ोटो, KVI का प्रोजेक्ट नहीं। |
 | ui.photoCredit | Photo credit | फ़ोटो सौजन्य |
 | ui.illustrativePhotos | Illustrative photographs, not KVI farms or projects. | उदाहरण के लिए फ़ोटो, KVI के फ़ार्म या प्रोजेक्ट नहीं। |
-| langSwitch.toHindi.label |  | हिंदी |
-| langSwitch.toHindi.aria |  | यह पेज हिंदी में पढ़ें |
-| langSwitch.toEnglish.label |  | English |
-| langSwitch.toEnglish.aria |  | Read this page in English |
 | primaryNav[0].label | Our farm | हमारा फ़ार्म |
 | primaryNav[1].label | How we work | हम कैसे काम करते हैं |
 | primaryNav[2].label | Products | प्रोडक्ट |
@@ -110,7 +106,7 @@ File: `src/i18n/hi/ui.js`
 
 ## Home page
 
-File: `src/i18n/hi/home.js`
+File: `src/i18n/hi/text/home.js`
 
 | Where | English | Hindi |
 |---|---|---|
@@ -232,7 +228,7 @@ File: `src/i18n/hi/home.js`
 
 ## Products and product pages
 
-File: `src/i18n/hi/products.js`
+File: `src/i18n/hi/text/products.js`
 
 | Where | English | Hindi |
 |---|---|---|
@@ -415,7 +411,7 @@ File: `src/i18n/hi/products.js`
 
 ## Rice page and pre-order
 
-File: `src/i18n/hi/rice.js`
+File: `src/i18n/hi/text/rice.js`
 
 | Where | English | Hindi |
 |---|---|---|
@@ -461,7 +457,7 @@ File: `src/i18n/hi/rice.js`
 
 ## Contact page and form
 
-File: `src/i18n/hi/contact.js`
+File: `src/i18n/hi/text/contact.js`
 
 | Where | English | Hindi |
 |---|---|---|
@@ -502,7 +498,7 @@ File: `src/i18n/hi/contact.js`
 
 ## Photo descriptions
 
-File: `src/i18n/hi/media.js`
+File: `src/i18n/hi/text/media.js`
 
 | Where | English | Hindi |
 |---|---|---|
